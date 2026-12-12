@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tin học 12 – Bài 11: Chèn tệp tin đa phương tiện và khung nội tuyến</title>
+<style>
+:root{--blue:#174ea6;--blue2:#eaf2ff;--gold:#fff2a8;--red:#c62828;--green:#16834a;--ink:#243247}
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(135deg,#eef5ff,#f8fbff 55%,#fff9e8);font-family:Arial,sans-serif;color:var(--ink);line-height:1.65}
+.container{max-width:980px;margin:28px auto;padding:0 16px 40px}
+header{background:linear-gradient(120deg,#174ea6,#3978d5);color:white;padding:28px;border-radius:20px;box-shadow:0 10px 26px #174ea633}
+header h1{margin:0 0 6px;font-size:clamp(24px,4vw,35px);line-height:1.3}
+header p{margin:8px 0 0;opacity:.95}
+section{background:white;border-radius:16px;padding:22px;margin:20px 0;box-shadow:0 5px 18px #19365b12;border:1px solid #e4ecf7}
+.section-title{display:flex;align-items:center;gap:10px;color:var(--blue);font-size:22px;margin:0 0 18px;padding-bottom:10px;border-bottom:2px solid #dce9ff}
+.section-title span{display:inline-grid;place-items:center;background:var(--blue);color:#fff;width:34px;height:34px;border-radius:10px;font-size:17px;flex:none}
+.topic{border-left:5px solid #3978d5;background:#f5f8ff;padding:14px 17px;border-radius:0 12px 12px 0;margin:14px 0;transition:.25s}
+.topic:hover{background:#eaf2ff;transform:translateX(3px)}
+.topic h3{color:#174ea6;margin:0 0 7px;font-size:18px}
+.key{font-weight:bold;color:#a04b00;background:#fff0bd;padding:1px 5px;border-radius:4px}
+code{background:#edf2f8;padding:2px 6px;border-radius:5px;color:#8a2c74}
+pre{background:#17243a;color:#f4f7ff;padding:15px;border-radius:10px;overflow:auto;line-height:1.5}
+pre code{background:none;color:inherit;padding:0}
+ul{padding-left:23px}
+.question{padding:17px;border:1px solid #dfe8f5;border-radius:13px;margin:16px 0;background:#fcfdff}
+.question h3{font-size:16px;margin:0 0 12px;color:#263b5b}
+.option{display:flex;gap:10px;align-items:flex-start;padding:9px 11px;margin:7px 0;border:1px solid #e2e8f0;border-radius:9px;cursor:pointer;transition:.2s}
+.option:hover{background:#f1f6ff;border-color:#9bbbea}
+.option input{margin-top:5px;accent-color:#245db5}
+.option.wrong{background:#ffe4e4!important;border-color:#e6a0a0;color:#a52222}
+.option.reveal{background:#fff2a8!important;border-color:#e0b400;color:#c62828;font-weight:bold}
+.feedback{font-weight:bold;margin-top:9px;min-height:24px}
+.feedback.good{color:#16834a}.feedback.bad{color:#c62828}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+button{border:0;border-radius:10px;padding:12px 18px;font-weight:bold;cursor:pointer;font-size:15px;transition:.2s}
+button:hover{transform:translateY(-2px);filter:brightness(1.04)}
+.primary{background:#174ea6;color:white}.secondary{background:#e8eef8;color:#24436e}
+#result{font-size:19px;font-weight:bold;margin-top:16px;padding:14px;border-radius:10px;background:#f0f5ff;display:none}
+.note{font-size:14px;color:#5b6b82}
+@media(max-width:600px){section{padding:16px}.section-title{font-size:19px}.option{padding:8px}}
+</style>
+</head>
+<body>
+<div class="container">
+<header>
+<h1>BÀI 11. CHÈN TỆP TIN ĐA PHƯƠNG TIỆN VÀ KHUNG NỘI TUYẾN VÀO TRANG WEB</h1>
+<p>Tin học 12 – Kết nối tri thức với cuộc sống</p>
+</header>
+
+<section>
+<h2 class="section-title"><span>I</span> KIẾN THỨC TRỌNG TÂM</h2>
+<div class="topic">
+<h3>1. Chèn hình ảnh vào trang web</h3>
+<ul>
+<li>Dùng thẻ đơn <span class="key">&lt;img&gt;</span> để chèn ảnh. Thuộc tính <span class="key">src</span> (bắt buộc) chỉ đường dẫn đến tệp ảnh; <span class="key">alt</span> cung cấp văn bản thay thế khi ảnh không hiển thị.</li>
+<li>Các định dạng ảnh thường được trình duyệt hỗ trợ: PNG, JPEG, GIF, JPEG-XR, WebP. Một số định dạng như TIFF, EPS có thể cần chuyển đổi.</li>
+<li>Dùng <span class="key">width</span> và <span class="key">height</span> để đặt kích thước ảnh theo pixel. Nếu chỉ đặt một thuộc tính, trình duyệt tự tính kích thước còn lại theo tỉ lệ ảnh gốc.</li>
+<li>Nên dùng đường dẫn tương đối và chú ý dung lượng ảnh để trang web tải nhanh.</li>
+</ul>
+</div>
+<div class="topic">
+<h3>2. Chèn âm thanh và video</h3>
+<ul>
+<li>Dùng thẻ <span class="key">&lt;audio&gt;</span> để chèn âm thanh; các định dạng phổ biến là MP3, WAV, OGG.</li>
+<li>Dùng thẻ <span class="key">&lt;video&gt;</span> để chèn video; các định dạng phổ biến là MP4, WebM.</li>
+<li>Thuộc tính <span class="key">src</span> chỉ đường dẫn đến tệp đa phương tiện; <span class="key">controls</span> hiển thị các nút điều khiển phát, tạm dừng và âm lượng; <span class="key">autoplay</span> yêu cầu tự phát.</li>
+<li>Với video, <span class="key">width</span> và <span class="key">height</span> đặt kích thước khung; <span class="key">poster</span> chỉ ảnh đại diện hiển thị trước khi video chạy; <span class="key">muted</span> tắt tiếng.</li>
+<li>Thẻ <code>&lt;audio&gt;</code> không có các thuộc tính <code>width</code>, <code>height</code> và <code>poster</code> như thẻ <code>&lt;video&gt;</code>. Khi có nhiều định dạng, có thể đặt thẻ <code>&lt;source&gt;</code> bên trong <code>&lt;video&gt;</code> hoặc <code>&lt;audio&gt;</code> để trình duyệt chọn định dạng phù hợp.</li>
+<li>Nên ưu tiên <span class="key">controls</span> để người xem chủ động. Trình duyệt có thể hạn chế autoplay.</li>
+</ul>
+</div>
+<div class="topic">
+<h3>3. Tạo khung nội tuyến – iframe</h3>
+<ul>
+<li><span class="key">Khung nội tuyến</span> là khung nhìn chứa một trang web hoặc tài nguyên web khác ngay trong trang hiện tại. Dùng thẻ <span class="key">&lt;iframe&gt;</span> để tạo khung.</li>
+<li>Thuộc tính <span class="key">src</span> chỉ địa chỉ nội dung cần nhúng; <span class="key">width</span> và <span class="key">height</span> xác định chiều rộng, chiều cao khung.</li>
+<li>Có thể nhúng trang HTML khác, video YouTube hoặc bản đồ. Một số website có thể chặn hiển thị trong iframe; cần chọn nguồn phù hợp.</li>
+</ul>
+</div>
+<div class="topic">
+<h3>4. Kết hợp liên kết với iframe</h3>
+<ul>
+<li>Đặt thuộc tính <span class="key">name</span> cho iframe, ví dụ <code>name="khung"</code>.</li>
+<li>Đặt thuộc tính <span class="key">target</span> của liên kết <code>&lt;a&gt;</code> trùng với <span class="key">name</span> của iframe, ví dụ <code>target="khung"</code>. Khi nháy liên kết, trang đích sẽ mở bên trong iframe đó.</li>
+<li>Có thể tạo nhiều liên kết cùng <span class="key">target</span> để thay đổi nội dung trong cùng một khung. Nên đặt các liên kết phía trên iframe để người dùng dễ lựa chọn.</li>
+</ul>
+</div>
+</section>
+
+<section>
+<h2 class="section-title"><span>II</span> BÀI TẬP TRẮC NGHIỆM</h2>
+<p class="note">Chọn một phương án trả lời đúng cho mỗi câu hỏi. Đáp án đúng đang được ẩn.</p>
+
+<div class="question" data-answer="B">
+<h3>Câu 1. (NB) Khi xây dựng trang web giới thiệu lớp học, em cần chèn một tệp ảnh có sẵn trong thư mục images. Thẻ HTML nào được dùng để đưa hình ảnh vào nội dung trang web?</h3>
+<label class="option"><input type="radio" name="q1" value="A"> A. &lt;video&gt;</label>
+<label class="option"><input type="radio" name="q1" value="B"> B. &lt;img&gt;</label>
+<label class="option"><input type="radio" name="q1" value="C"> C. &lt;audio&gt;</label>
+<label class="option"><input type="radio" name="q1" value="D"> D. &lt;iframe&gt;</label>
+<div class="feedback"></div>
+</div>
+
+<div class="question" data-answer="C">
+<h3>Câu 2. (NB) Khi chuẩn bị một đoạn phim giới thiệu hoạt động ngoại khóa để chèn vào trang web, em cần chọn định dạng tệp video phổ biến được trình duyệt hỗ trợ. Định dạng nào sau đây phù hợp?</h3>
+<label class="option"><input type="radio" name="q2" value="A"> A. MP3.</label>
+<label class="option"><input type="radio" name="q2" value="B"> B. WAV.</label>
+<label class="option"><input type="radio" name="q2" value="C"> C. WebM.</label>
+<label class="option"><input type="radio" name="q2" value="D"> D. OGG.</label>
+<div class="feedback"></div>
+</div>
+
+<div class="question" data-answer="C">
+<h3>Câu 3. (TH) Một bạn muốn chèn tệp nhạc MP3 vào trang web và dự định đặt thêm width, height, poster cho thẻ dùng để phát nhạc. Nhận xét nào mô tả đúng đặc điểm của thẻ &lt;audio&gt;?</h3>
+<label class="option"><input type="radio" name="q3" value="A"> A. Có width và height như video.</label>
+<label class="option"><input type="radio" name="q3" value="B"> B. Có poster để hiện ảnh đại diện.</label>
+<label class="option"><input type="radio" name="q3" value="C"> C. Không có width, height và poster.</label>
+<label class="option"><input type="radio" name="q3" value="D"> D. Chỉ dùng được với tệp WAV.</label>
+<div class="feedback"></div>
+</div>
+
+<div class="question" data-answer="B">
+<h3>Câu 4. (VD) Ảnh gốc có kích thước 720 × 450 pixel. Khi chèn ảnh, em chỉ đặt width="600" trong thẻ &lt;img&gt; và không khai báo height. Trình duyệt sẽ hiển thị ảnh với kích thước nào nếu giữ nguyên tỉ lệ ảnh?</h3>
+<label class="option"><input type="radio" name="q4" value="A"> A. 600 × 450 pixel.</label>
+<label class="option"><input type="radio" name="q4" value="B"> B. 600 × 375 pixel.</label>
+<label class="option"><input type="radio" name="q4" value="C"> C. 720 × 600 pixel.</label>
+<label class="option"><input type="radio" name="q4" value="D"> D. 375 × 600 pixel.</label>
+<div class="feedback"></div>
+</div>
+
+<div class="question" data-answer="B">
+<h3>Câu 5. (VD) Khi tạo trang web có video, để video có thể phát trên nhiều trình duyệt hỗ trợ các định dạng khác nhau, người thiết kế cần viết mã HTML như thế nào để trình duyệt có thể lựa chọn tệp video phù hợp?</h3>
+<label class="option"><input type="radio" name="q5" value="A"> A. Đặt nhiều thuộc tính poster trong một thẻ &lt;video&gt;</label>
+<label class="option"><input type="radio" name="q5" value="B"> B. Đặt các thẻ &lt;source&gt; bên trong cặp thẻ &lt;video&gt;</label>
+<label class="option"><input type="radio" name="q5" value="C"> C. Đặt thẻ &lt;img&gt; bên trong thẻ &lt;audio&gt;</label>
+<label class="option"><input type="radio" name="q5" value="D"> D. Dùng thuộc tính alt thay cho src</label>
+<div class="feedback"></div>
+</div>
+</section>
+
+<section>
+<h2 class="section-title"><span>III</span> CÂU HỎI TRẮC NGHIỆM ĐÚNG – SAI</h2>
+<p><b>Câu 6. Cho đoạn mã HTML sau:</b></p>
+<pre><code>&lt;video src="gioithieu.mp4" controls poster="anhbia.jpg"&gt;&lt;/video&gt;
+&lt;a href="thethao.html" target="khung"&gt;Câu lạc bộ thể thao&lt;/a&gt;
+&lt;iframe name="noidung" width="600" height="400"&gt;&lt;/iframe&gt;</code></pre>
+<p>Dựa vào đoạn mã trên, hãy xác định mỗi nhận định sau là Đúng hay Sai:</p>
+<div class="question tf" data-answer="F">
+<h3>a) (NB) Thuộc tính src của thẻ &lt;video&gt; dùng để khai báo chiều rộng khung video.</h3>
+<label class="option"><input type="radio" name="q6a" value="T"> Đúng</label>
+<label class="option"><input type="radio" name="q6a" value="F"> Sai</label>
+<div class="feedback"></div>
+</div>
+<div class="question tf" data-answer="T">
+<h3>b) (TH) Thuộc tính poster chỉ đường dẫn đến ảnh hiển thị trước khi video chạy.</h3>
+<label class="option"><input type="radio" name="q6b" value="T"> Đúng</label>
+<label class="option"><input type="radio" name="q6b" value="F"> Sai</label>
+<div class="feedback"></div>
+</div>
+<div class="question tf" data-answer="F">
+<h3>c) (VD) Khi nháy liên kết “Câu lạc bộ thể thao”, trang thethao.html sẽ mở bên trong iframe có name="noidung".</h3>
+<label class="option"><input type="radio" name="q6c" value="T"> Đúng</label>
+<label class="option"><input type="radio" name="q6c" value="F"> Sai</label>
+<div class="feedback"></div>
+</div>
+<div class="question tf" data-answer="T">
+<h3>d) (VD) Nếu đổi target="khung" thành target="noidung", trang thethao.html sẽ được mở trong iframe đã khai báo.</h3>
+<label class="option"><input type="radio" name="q6d" value="T"> Đúng</label>
+<label class="option"><input type="radio" name="q6d" value="F"> Sai</label>
+<div class="feedback"></div>
+</div>
+<div class="actions">
+<button class="primary" onclick="gradeQuiz()">Kiểm tra kết quả</button>
+<button class="secondary" onclick="resetQuiz()">Làm lại</button>
+</div>
+<div id="result" aria-live="polite"></div>
+</section>
+</div>
+<script>
+let graded=false;
+function playTone(correct){
+  try{
+    const ctx=new (window.AudioContext||window.webkitAudioContext)();
+    const now=ctx.currentTime;
+    const notes=correct?[660,880,1100]:[260,190];
+    notes.forEach((freq,i)=>{
+      const osc=ctx.createOscillator(),gain=ctx.createGain();
+      osc.type=correct?'sine':'triangle';osc.frequency.value=freq;
+      gain.gain.setValueAtTime(.0001,now+i*.14);
+      gain.gain.exponentialRampToValueAtTime(.16,now+i*.14+.025);
+      gain.gain.exponentialRampToValueAtTime(.0001,now+i*.14+.17);
+      osc.connect(gain);gain.connect(ctx.destination);
+      osc.start(now+i*.14);osc.stop(now+i*.14+.19);
+    });
+    setTimeout(()=>ctx.close(),900);
+  }catch(e){}
+}
+function gradeQuiz(){
+  if(graded)return;
+  let score=0,total=9,answered=0;
+  document.querySelectorAll('.question').forEach(block=>{
+    const answer=block.dataset.answer;
+    const groups=[...new Set([...block.querySelectorAll('input')].map(x=>x.name))];
+    groups.forEach(name=>{
+      const correct=answer.split(',')[groups.indexOf(name)];
+      const chosen=block.querySelector('input[name="'+name+'"]:checked');
+      const options=[...block.querySelectorAll('input[name="'+name+'"]')];
+      options.forEach(input=>{
+        if(input.value===correct)input.closest('.option').classList.add('reveal');
+        if(chosen&&input===chosen&&input.value!==correct)input.closest('.option').classList.add('wrong');
+      });
+      const feedback=block.querySelector('.feedback');
+      if(chosen){
+        answered++;
+        if(chosen.value===correct){score++;feedback.textContent='Chính xác!';feedback.className='feedback good';}
+        else{feedback.textContent='Chưa chính xác. Hãy xem đáp án được tô vàng.';feedback.className='feedback bad';}
+      }else{
+        feedback.textContent='Bạn chưa chọn đáp án. Đáp án đúng đã được đánh dấu.';
+        feedback.className='feedback bad';
+      }
+    });
+  });
+  graded=true;
+  const result=document.getElementById('result');
+  result.style.display='block';
+  result.textContent='Kết quả: '+score+'/'+total+' ý đúng. '+(score===total?'Xuất sắc! Bạn đã hoàn thành chính xác toàn bộ bài tập.':'Hãy xem lại những câu chưa chính xác và ôn tập kiến thức trọng tâm nhé.');
+  playTone(score>=5);
+}
+function resetQuiz(){
+  document.querySelectorAll('input[type=radio]').forEach(x=>x.checked=false);
+  document.querySelectorAll('.option').forEach(x=>x.classList.remove('wrong','reveal'));
+  document.querySelectorAll('.feedback').forEach(x=>{x.textContent='';x.className='feedback';});
+  const result=document.getElementById('result');result.style.display='none';result.textContent='';
+  graded=false;
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tin học 12 – Bài 12: Tạo biểu mẫu</title>
+<style>
+:root{--blue:#174ea6;--gold:#fff2a8;--red:#c62828;--green:#16834a;--ink:#243247}
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(135deg,#eef5ff,#f8fbff 55%,#fff9e8);font-family:Arial,sans-serif;color:var(--ink);line-height:1.65}
+.container{max-width:980px;margin:28px auto;padding:0 16px 40px}
+header{background:linear-gradient(120deg,#174ea6,#3978d5);color:white;padding:28px;border-radius:20px;box-shadow:0 10px 26px #174ea633}
+header h1{margin:0 0 6px;font-size:clamp(25px,4vw,36px)}
+header p{margin:0;opacity:.95}
+section{background:white;border-radius:16px;padding:22px;margin:20px 0;box-shadow:0 5px 18px #19365b12;border:1px solid #e4ecf7}
+.section-title{display:flex;align-items:center;gap:10px;color:var(--blue);font-size:22px;margin:0 0 18px;padding-bottom:10px;border-bottom:2px solid #dce9ff}
+.section-title span{display:inline-grid;place-items:center;background:var(--blue);color:#fff;width:34px;height:34px;border-radius:10px;font-size:17px;flex:none}
+.topic{border-left:5px solid #3978d5;background:#f5f8ff;padding:14px 17px;border-radius:0 12px 12px 0;margin:14px 0;transition:.25s}
+.topic:hover{background:#eaf2ff;transform:translateX(3px)}
+.topic h3{color:#174ea6;margin:0 0 7px;font-size:18px}
+.key{font-weight:bold;color:#a04b00;background:#fff0bd;padding:1px 5px;border-radius:4px}
+code{background:#edf2f8;padding:2px 6px;border-radius:5px;color:#8a2c74}
+pre{background:#17243a;color:#f4f7ff;padding:15px;border-radius:10px;overflow:auto;line-height:1.5}
+pre code{background:none;color:inherit;padding:0}
+ul{padding-left:23px}
+.question{padding:17px;border:1px solid #dfe8f5;border-radius:13px;margin:16px 0;background:#fcfdff}
+.question h3{font-size:16px;margin:0 0 12px;color:#263b5b}
+.option{display:flex;gap:10px;align-items:flex-start;padding:9px 11px;margin:7px 0;border:1px solid #e2e8f0;border-radius:9px;cursor:pointer;transition:.2s}
+.option:hover{background:#f1f6ff;border-color:#9bbbea}
+.option input{margin-top:5px;accent-color:#245db5}
+.option.wrong{background:#ffe4e4!important;border-color:#e6a0a0;color:#a52222}
+.option.reveal{background:#fff2a8!important;border-color:#e0b400;color:#c62828;font-weight:bold}
+.feedback{font-weight:bold;margin-top:9px;min-height:24px}
+.feedback.good{color:#16834a}.feedback.bad{color:#c62828}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+button{border:0;border-radius:10px;padding:12px 18px;font-weight:bold;cursor:pointer;font-size:15px;transition:.2s}
+button:hover{transform:translateY(-2px);filter:brightness(1.04)}
+.primary{background:#174ea6;color:white}.secondary{background:#e8eef8;color:#24436e}
+#result{font-size:19px;font-weight:bold;margin-top:16px;padding:14px;border-radius:10px;background:#f0f5ff;display:none}
+.note{font-size:14px;color:#5b6b82}
+@media(max-width:600px){section{padding:16px}.section-title{font-size:19px}.option{padding:8px}}
+</style>
+</head>
+<body>
+<div class="container">
+<header>
+<h1>BÀI 12. TẠO BIỂU MẪU</h1>
+<p>Tin học 12 – Kết nối tri thức với cuộc sống</p>
+</header>
+
+<section>
+<h2 class="section-title"><span>I</span> KIẾN THỨC TRỌNG TÂM</h2>
+<div class="topic">
+<h3>1. Khái niệm và cấu trúc biểu mẫu web</h3>
+<ul>
+<li><span class="key">Biểu mẫu web (form)</span> là công cụ giúp thu thập thông tin do người dùng nhập vào, thường dùng khi đăng kí tài khoản, khảo sát, tìm kiếm hoặc đặt hàng.</li>
+<li>Một biểu mẫu web đầy đủ gồm hai phần: phần hiển thị để người dùng nhập và gửi thông tin (được tạo bằng HTML); phần ứng dụng hoặc tập lệnh trên máy chủ tiếp nhận và xử lí dữ liệu.</li>
+<li>Tạo biểu mẫu bằng cặp thẻ <span class="key">&lt;form&gt;...&lt;/form&gt;</span>. Cấu trúc khái quát:</li>
+</ul>
+<pre><code>&lt;form action="diachi_xuly" method="post"&gt;
+  ...
+&lt;/form&gt;</code></pre>
+<ul>
+<li><span class="key">action</span> chỉ địa chỉ/trang xử lí dữ liệu; <span class="key">method</span> xác định phương thức gửi dữ liệu. GET thường gửi dữ liệu qua URL; POST gửi dữ liệu trong phần thân yêu cầu.</li>
+</ul>
+</div>
+
+<div class="topic">
+<h3>2. Các phần tử thường dùng trong biểu mẫu</h3>
+<ul>
+<li><span class="key">&lt;label&gt;</span>: tạo nhãn mô tả trường nhập. Thuộc tính <code>for</code> của label liên kết với thuộc tính <code>id</code> tương ứng của phần tử nhập.</li>
+<li><span class="key">&lt;input&gt;</span>: tạo vùng nhập dữ liệu. Thuộc tính <code>type</code> xác định kiểu dữ liệu/điều khiển; <code>name</code> đặt tên để tham chiếu dữ liệu khi gửi hoặc xử lí.</li>
+<li>Một số kiểu input:</li>
+</ul>
+<div class="topic" style="background:#fffaf0;border-left-color:#e0a52b">
+<p><b>text</b> (văn bản), <b>password</b> (mật khẩu), <b>date</b> (ngày), <b>email</b> (địa chỉ email), <b>number</b> (số), <b>radio</b> (chọn một phương án trong nhóm), <b>checkbox</b> (có thể chọn nhiều phương án), <b>file</b> (chọn tệp), <b>submit</b> (nút gửi biểu mẫu), <b>button</b> (nút thông thường).</p>
+</div>
+<ul>
+<li><span class="key">&lt;select&gt;</span> kết hợp với các thẻ <code>&lt;option&gt;</code> để tạo danh sách thả xuống, cho phép chọn một lựa chọn.</li>
+<li><span class="key">&lt;textarea&gt;</span> tạo vùng nhập văn bản nhiều dòng; có thể dùng <code>rows</code> và <code>cols</code> để xác định số dòng và số cột hiển thị.</li>
+<li><span class="key">&lt;fieldset&gt;</span> nhóm các phần tử có liên quan trong biểu mẫu; <span class="key">&lt;legend&gt;</span> đặt tiêu đề cho nhóm.</li>
+</ul>
+</div>
+
+<div class="topic">
+<h3>3. Phân biệt một số phần tử lựa chọn</h3>
+<ul>
+<li><span class="key">Radio:</span> thường dùng khi người dùng chỉ được chọn một phương án trong một nhóm; các nút cùng nhóm cần có chung thuộc tính <code>name</code>.</li>
+<li><span class="key">Checkbox:</span> dùng khi người dùng có thể chọn nhiều phương án độc lập.</li>
+<li><span class="key">Select:</span> trình bày các phương án trong danh sách thả xuống; các lựa chọn được khai báo bằng <code>&lt;option&gt;</code>.</li>
+</ul>
+</div>
+
+<div class="topic">
+<h3>4. Nguyên lí hoạt động của biểu mẫu</h3>
+<ol>
+<li>Người dùng mở trang web, nhập thông tin vào các trường và nhấn nút gửi.</li>
+<li>Trình duyệt thu thập dữ liệu, gửi đến địa chỉ xử lí được chỉ định trong <code>action</code> theo phương thức <code>method</code>.</li>
+<li>Ứng dụng trên máy chủ tiếp nhận, kiểm tra và xử lí dữ liệu, có thể lưu vào cơ sở dữ liệu; sau đó gửi phản hồi để trình duyệt hiển thị cho người dùng.</li>
+<li>HTML tạo phần biểu mẫu hiển thị và cấu trúc nhập liệu; việc xử lí dữ liệu thường do ứng dụng hoặc tập lệnh phía máy chủ đảm nhiệm.</li>
+</ol>
+</div>
+
+<div class="topic">
+<h3>5. Lưu ý khi tạo biểu mẫu</h3>
+<ul>
+<li>Đặt <span class="key">name</span> cho các trường cần gửi dữ liệu; liên kết <code>label</code> và <code>input</code> bằng <code>for/id</code> để biểu mẫu dễ sử dụng.</li>
+<li>Đặt cùng <code>name</code> cho các nút radio thuộc một nhóm; dùng checkbox nếu cho phép chọn nhiều mục.</li>
+<li>Kiểm tra cú pháp, nhãn, kiểu dữ liệu và nút gửi bằng cách mở trang trên trình duyệt.</li>
+</ul>
+</div>
+</section>
+
+<section>
+<h2 class="section-title"><span>II</span> BÀI TẬP TRẮC NGHIỆM</h2>
+<p class="note">Chọn một phương án trả lời cho mỗi câu hỏi. Đáp án đúng đang được ẩn.</p>
+
+<div class="question" data-answer="B">
+<h3>Câu 1. (NB) Khi tạo biểu mẫu đăng kí trên website, người thiết kế cần khai báo nơi tiếp nhận và xử lí dữ liệu sau khi người dùng nhấn nút gửi. Thuộc tính nào của thẻ &lt;form&gt; dùng để chỉ định địa chỉ xử lí đó?</h3>
+<label class="option"><input type="radio" name="q1" value="A"> A. method</label>
+<label class="option"><input type="radio" name="q1" value="B"> B. action</label>
+<label class="option"><input type="radio" name="q1" value="C"> C. name</label>
+<label class="option"><input type="radio" name="q1" value="D"> D. type</label>
+<div class="feedback"></div>
+</div>
+
+<div class="question" data-answer="C">
+<h3>Câu 2. Trong biểu mẫu đăng nhập, trường mật khẩu cần hiển thị các kí tự đã nhập dưới dạng kí hiệu che thay vì hiện nguyên văn. Kiểu giá trị nào của thuộc tính type đáp ứng yêu cầu này?</h3>
+<label class="option"><input type="radio" name="q2" value="A"> A. text</label>
+<label class="option"><input type="radio" name="q2" value="B"> B. date</label>
+<label class="option"><input type="radio" name="q2" value="C"> C. password</label>
+<label class="option"><input type="radio" name="q2" value="D"> D. email</label>
+<div class="feedback"></div>
+</div>
+
+<div class="question" data-answer="A">
+<h3>Câu 3. Một biểu mẫu khảo sát hỏi người dùng về sở thích và cho phép đánh dấu nhiều mục như đọc sách, nghe nhạc, chơi thể thao. Vì sao nên dùng các ô checkbox cho nhóm câu hỏi này?</h3>
+<label class="option"><input type="radio" name="q3" value="A"> A. Cho phép chọn nhiều mục</label>
+<label class="option"><input type="radio" name="q3" value="B"> B. Chỉ cho phép chọn một mục</label>
+<label class="option"><input type="radio" name="q3" value="C"> C. Tạo vùng nhập nhiều dòng</label>
+<label class="option"><input type="radio" name="q3" value="D"> D. Tạo danh sách thả xuống</label>
+<div class="feedback"></div>
+</div>
+
+<div class="question" data-answer="B">
+<h3>Câu 4. Khi tạo biểu mẫu đăng kí, em muốn người dùng chọn ngày sinh bằng bộ chọn ngày có sẵn của trình duyệt thay vì tự gõ ngày tháng. Đoạn mã nào tạo trường nhập phù hợp?</h3>
+<label class="option"><input type="radio" name="q4" value="A"> A. &lt;input type="text"&gt;</label>
+<label class="option"><input type="radio" name="q4" value="B"> B. &lt;input type="date"&gt;</label>
+<label class="option"><input type="radio" name="q4" value="C"> C. &lt;input type="radio"&gt;</label>
+<label class="option"><input type="radio" name="q4" value="D"> D. &lt;textarea&gt;&lt;/textarea&gt;</label>
+<div class="feedback"></div>
+</div>
+
+<div class="question" data-answer="A">
+<h3>Câu 5. Một biểu mẫu yêu cầu người dùng chọn đúng một hình thức liên hệ trong ba phương án: email, điện thoại hoặc thư giấy. Để trình duyệt hiểu ba lựa chọn thuộc cùng một nhóm và chỉ chọn một phương án, cách viết nào phù hợp?</h3>
+<label class="option"><input type="radio" name="q5" value="A"> A. Ba input radio có cùng name</label>
+<label class="option"><input type="radio" name="q5" value="B"> B. Ba input checkbox có cùng id</label>
+<label class="option"><input type="radio" name="q5" value="C"> C. Ba textarea có cùng name</label>
+<label class="option"><input type="radio" name="q5" value="D"> D. Ba input text có cùng value</label>
+<div class="feedback"></div>
+</div>
+</section>
+
+<section>
+<h2 class="section-title"><span>III</span> CÂU HỎI TRẮC NGHIỆM ĐÚNG – SAI</h2>
+<p><b>Câu 6. Cho đoạn mã HTML sau:</b></p>
+<pre><code>&lt;form action="gui.php" method="post"&gt;
+  &lt;fieldset&gt;
+    &lt;legend&gt;Thông tin cá nhân&lt;/legend&gt;
+    &lt;label for="lop"&gt;Lớp:&lt;/label&gt;
+    &lt;input type="text" id="lop" name="lop"&gt;
+
+    &lt;input type="radio" name="gioitinh" value="nam"&gt; Nam
+    &lt;input type="radio" name="gioitinh" value="nu"&gt; Nữ
+
+    &lt;input type="checkbox" name="sothich" value="docsach"&gt; Đọc sách
+    &lt;textarea name="ghichu" rows="3" cols="30"&gt;&lt;/textarea&gt;
+  &lt;/fieldset&gt;
+&lt;/form&gt;</code></pre>
+<p>Dựa vào đoạn mã, hãy xác định mỗi nhận định sau là Đúng hay Sai:</p>
+
+<div class="question tf" data-answer="F">
+<h3>a) (NB) Thẻ &lt;textarea&gt; trong đoạn mã tạo một trường nhập văn bản chỉ có một dòng.</h3>
+<label class="option"><input type="radio" name="q6a" value="T"> Đúng</label>
+<label class="option"><input type="radio" name="q6a" value="F"> Sai</label>
+<div class="feedback"></div>
+</div>
+<div class="question tf" data-answer="T">
+<h3>b) (TH) Hai nút radio có cùng name="gioitinh" được đặt trong một nhóm lựa chọn.</h3>
+<label class="option"><input type="radio" name="q6b" value="T"> Đúng</label>
+<label class="option"><input type="radio" name="q6b" value="F"> Sai</label>
+<div class="feedback"></div>
+</div>
+<div class="question tf" data-answer="F">
+<h3>c) (VD) Người dùng có thể chọn đồng thời cả hai phương án Nam và Nữ trong nhóm radio trên.</h3>
+<label class="option"><input type="radio" name="q6c" value="T"> Đúng</label>
+<label class="option"><input type="radio" name="q6c" value="F"> Sai</label>
+<div class="feedback"></div>
+</div>
+<div class="question tf" data-answer="T">
+<h3>d) (VD) Nhãn “Lớp:” được liên kết với ô nhập có id="lop" thông qua thuộc tính for.</h3>
+<label class="option"><input type="radio" name="q6d" value="T"> Đúng</label>
+<label class="option"><input type="radio" name="q6d" value="F"> Sai</label>
+<div class="feedback"></div>
+</div>
+
+<div class="actions">
+<button class="primary" onclick="gradeQuiz()">Kiểm tra kết quả</button>
+<button class="secondary" onclick="resetQuiz()">Làm lại</button>
+</div>
+<div id="result" aria-live="polite"></div>
+</section>
+</div>
+<script>
+let graded=false;
+function playTone(correct){
+  try{
+    const ctx=new (window.AudioContext||window.webkitAudioContext)();
+    const now=ctx.currentTime;
+    const notes=correct?[660,880,1100]:[260,190];
+    notes.forEach((freq,i)=>{
+      const osc=ctx.createOscillator(),gain=ctx.createGain();
+      osc.type=correct?'sine':'triangle';osc.frequency.value=freq;
+      gain.gain.setValueAtTime(.0001,now+i*.14);
+      gain.gain.exponentialRampToValueAtTime(.16,now+i*.14+.025);
+      gain.gain.exponentialRampToValueAtTime(.0001,now+i*.14+.17);
+      osc.connect(gain);gain.connect(ctx.destination);
+      osc.start(now+i*.14);osc.stop(now+i*.14+.19);
+    });
+    setTimeout(()=>ctx.close(),900);
+  }catch(e){}
+}
+function gradeQuiz(){
+  if(graded)return;
+  let score=0,total=9;
+  document.querySelectorAll('.question').forEach(block=>{
+    const answer=block.dataset.answer;
+    const groups=[...new Set([...block.querySelectorAll('input')].map(x=>x.name))];
+    groups.forEach((name,idx)=>{
+      const correct=answer.split(',')[idx];
+      const chosen=block.querySelector('input[name="'+name+'"]:checked');
+      const options=[...block.querySelectorAll('input[name="'+name+'"]')];
+      options.forEach(input=>{
+        if(input.value===correct)input.closest('.option').classList.add('reveal');
+        if(chosen&&input===chosen&&input.value!==correct)input.closest('.option').classList.add('wrong');
+      });
+      const feedback=block.querySelector('.feedback');
+      if(chosen){
+        if(chosen.value===correct){score++;feedback.textContent='Chính xác!';feedback.className='feedback good';}
+        else{feedback.textContent='Chưa chính xác. Hãy xem đáp án được tô vàng.';feedback.className='feedback bad';}
+      }else{
+        feedback.textContent='Bạn chưa chọn đáp án. Đáp án đúng đã được đánh dấu.';
+        feedback.className='feedback bad';
+      }
+    });
+  });
+  graded=true;
+  const result=document.getElementById('result');
+  result.style.display='block';
+  result.textContent='Kết quả: '+score+'/'+total+' ý đúng. '+(score===total?'Xuất sắc! Bạn đã hoàn thành chính xác toàn bộ bài tập.':'Hãy xem lại những câu chưa chính xác và ôn tập kiến thức trọng tâm nhé.');
+  playTone(score>=5);
+}
+function resetQuiz(){
+  document.querySelectorAll('input[type=radio]').forEach(x=>x.checked=false);
+  document.querySelectorAll('.option').forEach(x=>x.classList.remove('wrong','reveal'));
+  document.querySelectorAll('.feedback').forEach(x=>{x.textContent='';x.className='feedback';});
+  const result=document.getElementById('result');result.style.display='none';result.textContent='';
+  graded=false;
+}
+</script>
+</body>
+</html>

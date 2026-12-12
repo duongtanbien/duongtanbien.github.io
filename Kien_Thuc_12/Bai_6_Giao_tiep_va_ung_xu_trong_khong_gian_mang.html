@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bài 6 - Giao tiếp và ứng xử trong không gian mạng</title>
+<style>
+:root{--purple:#6542a6;--purple2:#8b69c9;--ink:#263044;--muted:#657086;--paper:#fff;--bg:#f4f1fb;--line:#e5def2;--gold:#fff1a8;--green:#16834a;--red:#c62828}
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(135deg,#f7f4ff,#eef5ff);color:var(--ink);font:16px/1.65 "Segoe UI",Arial,sans-serif}
+header{background:linear-gradient(120deg,#4e318e,#8864c5);color:white;padding:38px 20px;text-align:center}
+header .tag{display:inline-block;border:1px solid #ffffff80;border-radius:30px;padding:4px 14px;font-size:13px;letter-spacing:.08em}
+header h1{max-width:900px;margin:12px auto 8px;font-size:clamp(25px,4vw,38px);line-height:1.2}
+header p{margin:0;color:#eee7ff}
+.container{max-width:1050px;margin:28px auto;padding:0 18px 50px}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:24px;margin:20px 0;box-shadow:0 8px 26px #46316c12}
+.section-title{display:flex;align-items:center;gap:12px;color:var(--purple);font-size:23px;margin:0 0 16px}
+.section-title .num{display:grid;place-items:center;flex:0 0 38px;height:38px;border-radius:12px;background:#eee7fb;color:var(--purple);font-weight:800}
+.subhead{font-weight:750;color:#56388d;margin:18px 0 7px}
+.key{background:#fff5c9;padding:1px 6px;border-radius:5px;font-weight:700;color:#8a5a00}
+.callout{border-left:5px solid #8b69c9;background:#f7f3ff;padding:13px 16px;border-radius:8px;margin:12px 0}
+.columns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.pro,.con{padding:16px;border-radius:13px}
+.pro{background:#effaf3;border:1px solid #cdebd7}.con{background:#fff4f1;border:1px solid #f2d6cf}
+.pro h3{color:#187346;margin:0 0 8px}.con h3{color:#b34b36;margin:0 0 8px}
+ul{padding-left:22px;margin:8px 0}li{margin:6px 0}
+.question{border:1px solid var(--line);border-radius:14px;padding:18px;margin:16px 0;background:#fff}
+.qhead{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-bottom:9px}
+.qtitle{font-weight:750}.level{font-size:12px;border-radius:20px;padding:3px 10px;background:#f0eafa;color:#6847a5;white-space:nowrap}
+.options{display:grid;gap:8px;margin-top:12px}
+.option{display:flex;gap:10px;align-items:flex-start;border:1px solid #ded9e8;border-radius:10px;padding:10px 12px;cursor:pointer;transition:.2s;background:#fff}
+.option:hover{border-color:#9879cf;background:#faf7ff}
+.option input{margin-top:5px;accent-color:#7652b6}
+.option.correct{background:#fff2a8;border:2px solid #e2b900;color:var(--red);font-weight:750}
+.option.wrong{background:#fff0f0;border:1px solid #df8c8c;color:#a12828}
+.feedback{display:none;margin-top:11px;padding:10px 13px;border-radius:9px;font-weight:650}
+.feedback.show{display:block}.feedback.good{background:#e8f8ee;color:#12683a}.feedback.bad{background:#fff0f0;color:#a12828}
+.tfrow{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid #eee}
+.tfrow:last-child{border:0}.tfcontrols{display:flex;gap:12px}
+.tfcontrols label{display:flex;align-items:center;gap:5px;cursor:pointer}
+.tfrow.correct{background:#fff2a8;color:var(--red);font-weight:750;border-radius:8px;padding:10px}
+.tfrow.wrong{background:#fff0f0;color:#a12828;border-radius:8px;padding:10px}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+button{border:0;border-radius:10px;padding:10px 17px;font-weight:700;cursor:pointer;font-size:15px}
+.check{background:#6542a6;color:white}.reset{background:#eee9f6;color:#513b78}
+button:hover{filter:brightness(.96);transform:translateY(-1px)}
+.score{display:none;margin-top:14px;padding:13px;border-radius:10px;background:#f2edfb;color:#50357f;font-weight:750}
+footer{text-align:center;color:var(--muted);font-size:13px;padding:15px}
+@media(max-width:700px){.columns{grid-template-columns:1fr}.panel{padding:17px}.tfrow{grid-template-columns:1fr}.tfcontrols{padding-left:4px}}
+</style>
+</head>
+<body>
+<header>
+  <span class="tag">TIN HỌC ỨNG DỤNG 12</span>
+  <h1>BÀI 6. GIAO TIẾP VÀ ỨNG XỬ<br>TRONG KHÔNG GIAN MẠNG</h1>
+  <p>Ôn tập kiến thức trọng tâm và luyện tập tương tác</p>
+</header>
+<main class="container">
+<section class="panel">
+  <h2 class="section-title"><span class="num">01</span> Giao tiếp trong không gian mạng</h2>
+  <div class="callout"><b>Khái niệm:</b> <span class="key">Không gian mạng (thế giới ảo)</span> là môi trường được tạo ra nhờ các mạng máy tính; <span class="key">Internet</span> là không gian mạng lớn nhất.</div>
+  <p class="subhead">Một số hình thức giao tiếp</p>
+  <ul><li>Mạng xã hội.</li><li>Thư điện tử.</li><li>Ứng dụng nhắn tin, gọi điện video.</li><li>Diễn đàn trực tuyến.</li><li>Nhật kí web (blog) và trang web cá nhân.</li></ul>
+</section>
+
+<section class="panel">
+  <h2 class="section-title"><span class="num">02</span> Ưu điểm và nhược điểm</h2>
+  <div class="columns">
+    <div class="pro"><h3>✓ ƯU ĐIỂM</h3><ul>
+      <li><b>Thuận tiện:</b> có thể giao tiếp mọi nơi, mọi lúc khi có kết nối mạng.</li>
+      <li>Tiết kiệm thời gian và chi phí đi lại.</li>
+      <li>Mở rộng kết nối xã hội, dễ liên hệ với nhiều người.</li>
+      <li>Công cụ giao tiếp đa dạng: nhắn tin, thư điện tử, gọi video, họp trực tuyến,…</li>
+    </ul></div>
+    <div class="con"><h3>! NHƯỢC ĐIỂM</h3><ul>
+      <li>Thiếu tín hiệu phi ngôn ngữ (nét mặt, cử chỉ, giọng nói), dễ gây hiểu lầm.</li>
+      <li>Có nguy cơ mất an toàn thông tin, xâm phạm quyền riêng tư.</li>
+      <li>Khó xây dựng mối quan hệ cá nhân chặt chẽ; có thể gặp thông tin giả mạo.</li>
+      <li>Phụ thuộc vào thiết bị, phần mềm và kết nối mạng; sự cố kĩ thuật có thể làm gián đoạn.</li>
+    </ul></div>
+  </div>
+</section>
+
+<section class="panel">
+  <h2 class="section-title"><span class="num">03</span> Thể hiện tính nhân văn trong không gian mạng</h2>
+  <p>Ứng xử nhân văn được thể hiện qua <span class="key">bốn khía cạnh chính</span>:</p>
+  <div class="columns">
+    <div class="callout"><b>1. Tôn trọng</b><br>Tôn trọng quyền riêng tư, không tự ý chia sẻ thông tin cá nhân; tôn trọng quan điểm và suy nghĩ của người khác.</div>
+    <div class="callout"><b>2. Lịch sự</b><br>Dùng ngôn từ đúng mực; không lăng mạ, châm chọc, xúc phạm hay phân biệt đối xử; chia sẻ thông tin chính xác, tránh tin đồn và thư rác.</div>
+    <div class="callout"><b>3. Thấu hiểu</b><br>Biết cảm thông, đặt mình vào hoàn cảnh của người khác để hiểu suy nghĩ, tình cảm và khó khăn của họ.</div>
+    <div class="callout"><b>4. Hỗ trợ</b><br>Sẵn sàng giúp đỡ, động viên, an ủi người khác khi họ gặp khó khăn.</div>
+  </div>
+</section>
+
+<section class="panel">
+  <h2 class="section-title"><span class="num">04</span> Cách hình thành thói quen ứng xử nhân văn</h2>
+  <ul>
+    <li><span class="key">Tự kiểm tra</span> và cải thiện hành vi trực tuyến của bản thân.</li>
+    <li>Bình tĩnh lắng nghe, tôn trọng ý kiến; nếu không đồng ý, phản hồi có lí lẽ và lịch sự.</li>
+    <li>Tìm kiếm sự giúp đỡ khi gặp tình huống khó xử.</li>
+    <li>Cẩn trọng với ngôn từ, cách viết để tránh gây hiểu nhầm hoặc khiêu khích.</li>
+    <li>Đối xử với người khác theo cách mình mong muốn được đối xử.</li>
+  </ul>
+</section>
+
+<section class="panel">
+  <h2 class="section-title"><span class="num">05</span> Ứng xử trong một số tình huống thường gặp</h2>
+  <ul>
+    <li><b>Khi thảo luận trên diễn đàn:</b> đọc kĩ ý kiến, giữ bình tĩnh, trao đổi lịch sự và tôn trọng quan điểm khác biệt.</li>
+    <li><b>Khi đọc tin trên mạng xã hội:</b> chọn lọc thông tin lành mạnh, bổ ích; không vội tin hoặc phát tán tin chưa kiểm chứng.</li>
+    <li><b>Khi chia sẻ thông tin:</b> kiểm tra độ chính xác, cân nhắc ảnh hưởng đến danh dự và quyền riêng tư của người khác.</li>
+    <li><b>Khi đăng ảnh, nhật kí hoặc thông tin cá nhân của người khác:</b> phải được họ đồng ý; không đăng nội dung làm tổn thương người khác.</li>
+    <li><b>Khi gọi video:</b> ăn mặc lịch sự, chú ý không gian và thái độ trong suốt cuộc trò chuyện.</li>
+    <li><b>Nên lan tỏa</b> gương người tốt, việc tốt và những nội dung tích cực.</li>
+  </ul>
+</section>
+
+<section class="panel" id="practice">
+  <h2 class="section-title"><span class="num">★</span> PHẦN BÀI TẬP TƯƠNG TÁC</h2>
+  <p>Chọn đáp án cho từng câu. Đáp án đúng được giữ kín cho đến khi em kiểm tra; hệ thống sẽ đổi màu và phát âm thanh thông báo.</p>
+  <div id="mcq"></div>
+  <div class="question">
+    <div class="qhead"><div class="qtitle">Câu 6. Xác định các nhận định sau là Đúng hay Sai</div><span class="level">NB · TH · VD</span></div>
+    <p>Trong quá trình tham gia các hoạt động giao tiếp trên không gian mạng như trao đổi thông tin qua mạng xã hội, diễn đàn trực tuyến, thư điện tử và các ứng dụng nhắn tin, mỗi người cần chú ý đến ngôn từ và cách diễn đạt của mình. Do giao tiếp trực tuyến thường thiếu các biểu hiện cảm xúc trực tiếp như nét mặt, cử chỉ và giọng nói nên lời nói, câu chữ đôi khi có thể gây hiểu lầm hoặc làm tổn thương người khác. Một học sinh nhận định rằng việc sử dụng ngôn từ phù hợp không chỉ thể hiện văn hóa giao tiếp mà còn góp phần xây dựng môi trường mạng an toàn, lành mạnh và nhân văn. Hãy xác định Đúng hay Sai:</p>
+    <div id="tf"></div>
+    <div class="actions"><button class="check" onclick="checkTF()">Kiểm tra câu 6</button><button class="reset" onclick="resetTF()">Làm lại câu 6</button></div>
+    <div class="feedback" id="tfFeedback"></div>
+  </div>
+  <div class="actions"><button class="check" onclick="checkAll()">Kiểm tra toàn bộ bài</button><button class="reset" onclick="resetAll()">Làm lại tất cả</button></div>
+  <div class="score" id="score"></div>
+</section>
+</main>
+<footer>Nội dung được trình bày dựa trên tài liệu Bài 6: Giao tiếp và ứng xử trong không gian mạng.</footer>
+<script>
+const questions=[
+ {q:"Câu 1. (NB) Một trong những nhược điểm của giao tiếp trong không gian mạng là gì?",a:["Tính tiện lợi.","Thiếu tín hiệu phi ngôn ngữ.","Sử dụng công cụ giao tiếp đa dạng.","Tiết kiệm thời gian."],k:1,why:"Giao tiếp trực tuyến thiếu nét mặt, cử chỉ và giọng nói nên dễ gây hiểu lầm."},
+ {q:"Câu 2. (NB) Khái niệm không gian mạng là gì?",a:["Môi trường truyền thông không dây.","Môi trường được tạo ra nhờ các mạng máy tính.","Môi trường giao tiếp thông qua điện thoại.","Môi trường chỉ dành cho việc chơi game."],k:1,why:"Không gian mạng là môi trường được tạo ra nhờ các mạng máy tính."},
+ {q:"Câu 3. (NB) Khi giao tiếp trong không gian mạng, tại sao nên đọc kĩ bài viết của người khác trước khi đưa ra ý kiến của mình?",a:["Để tránh lỗi chính tả.","Để hiểu rõ nội dung và tránh hiểu lầm.","Để làm bài viết của mình dài hơn.","Để có thể phản đối mạnh mẽ hơn."],k:1,why:"Đọc kĩ giúp hiểu rõ nội dung và tránh hiểu lầm khi trao đổi."},
+ {q:"Câu 4. (TH) Tại sao giao tiếp trong không gian mạng có thể khó xây dựng mối quan hệ chặt chẽ?",a:["Vì các công cụ giao tiếp hạn chế.","Vì thiếu tín hiệu phi ngôn ngữ và cảm xúc.","Vì chi phí cao.","Vì dễ bị lộ thông tin cá nhân."],k:1,why:"Thiếu tín hiệu phi ngôn ngữ và cảm xúc trực tiếp có thể làm hạn chế sự gắn kết."},
+ {q:"Câu 5. (VD) Khi gặp tình huống khó xử trong giao tiếp mạng, nên làm gì?",a:["Phớt lờ tình huống.","Phản ứng ngay lập tức.","Bình tĩnh và tôn trọng ý kiến người khác.","Gây tranh cãi để thu hút sự chú ý."],k:2,why:"Cần bình tĩnh, lắng nghe và tôn trọng ý kiến; khi phản hồi nên có lí lẽ, lịch sự."}
+];
+const mcq=document.getElementById("mcq");
+questions.forEach((q,i)=>{
+ const box=document.createElement("div");box.className="question";box.id="q"+i;
+ box.innerHTML=`<div class="qhead"><div class="qtitle">${q.q}</div><span class="level">${["NB","NB","NB","TH","VD"][i]}</span></div><div class="options">${q.a.map((a,j)=>`<label class="option" id="q${i}o${j}"><input type="radio" name="q${i}" value="${j}"><span>${"ABCD"[j]}. ${a}</span></label>`).join("")}</div><div class="feedback" id="f${i}"></div>`;
+ mcq.appendChild(box);
+});
+const tfItems=[
+ ["a) (NB) Cẩn trọng với ngôn từ khi giao tiếp trong không gian mạng là một biểu hiện của ứng xử lịch sự và văn minh.",true],
+ ["b) (TH) Sử dụng những từ ngữ khiếm nhã, xúc phạm người khác khi không đồng tình với ý kiến của họ là cách thể hiện chính kiến cá nhân trong giao tiếp trực tuyến.",false],
+ ["c) (VD) Khi tham gia thảo luận trên mạng xã hội, nếu không đồng ý với ý kiến của một người, em nên bình tĩnh trao đổi, sử dụng ngôn từ phù hợp và tôn trọng quan điểm của họ.",true],
+ ["d) (VD) Khi phát hiện một bình luận có nội dung xúc phạm bạn học, em nên chia sẻ bình luận đó lên các nhóm khác để nhiều người biết và cùng đưa ra ý kiến phê phán người viết.",false]
+];
+const tf=document.getElementById("tf");
+tfItems.forEach((item,i)=>{const row=document.createElement("div");row.className="tfrow";row.id="tf"+i;row.innerHTML=`<div>${item[0]}</div><div class="tfcontrols"><label><input type="radio" name="tf${i}" value="true"> Đúng</label><label><input type="radio" name="tf${i}" value="false"> Sai</label></div>`;tf.appendChild(row)});
+function sound(ok){
+ try{const C=window.AudioContext||window.webkitAudioContext;if(!C)return;const c=new C(),o=c.createOscillator(),g=c.createGain();o.connect(g);g.connect(c.destination);o.type="sine";o.frequency.setValueAtTime(ok?660:220,c.currentTime);if(ok)o.frequency.setValueAtTime(880,c.currentTime+.12);g.gain.setValueAtTime(.001,c.currentTime);g.gain.exponentialRampToValueAtTime(.18,c.currentTime+.025);g.gain.exponentialRampToValueAtTime(.001,c.currentTime+.28);o.start();o.stop(c.currentTime+.3);o.onended=()=>c.close()}catch(e){}
+}
+function checkQuestion(i){
+ const q=questions[i],chosen=document.querySelector(`input[name="q${i}"]:checked`),f=document.getElementById("f"+i);
+ document.querySelectorAll(`#q${i} .option`).forEach((el,j)=>{el.classList.remove("correct","wrong");if(j===q.k)el.classList.add("correct");if(chosen&&j===Number(chosen.value)&&j!==q.k)el.classList.add("wrong")});
+ f.className="feedback show "+(chosen&&Number(chosen.value)===q.k?"good":"bad");
+ f.textContent=chosen?(Number(chosen.value)===q.k?"✓ Chính xác! "+q.why:"✗ Chưa đúng. Đáp án đúng là "+ "ABCD"[q.k]+". "+q.why):"Em chưa chọn đáp án. Đáp án đúng là "+ "ABCD"[q.k]+". "+q.why;
+ sound(!!chosen&&Number(chosen.value)===q.k);return !!chosen&&Number(chosen.value)===q.k;
+}
+function checkTF(){
+ let count=0,answered=0;
+ tfItems.forEach((item,i)=>{const chosen=document.querySelector(`input[name="tf${i}"]:checked`),row=document.getElementById("tf"+i);row.classList.remove("correct","wrong");if(chosen){answered++;const ok=(chosen.value==="true")===item[1];if(ok)count++;row.classList.add(ok?"correct":"wrong")}else row.classList.add("wrong")});
+ const f=document.getElementById("tfFeedback");f.className="feedback show "+(count===4?"good":"bad");f.textContent=`Em trả lời đúng ${count}/4 ý. Đáp án: a) Đúng; b) Sai; c) Đúng; d) Sai.`;sound(count===4);return count;
+}
+function checkAll(){
+ let total=0;questions.forEach((q,i)=>{if(checkQuestion(i))total++});const t=checkTF();total+=t;
+ const s=document.getElementById("score");s.style.display="block";s.textContent=`Kết quả: ${total}/9 ý đúng (${total>=8?"Rất tốt!":total>=5?"Em hãy xem lại những câu chưa đúng nhé.":"Hãy đọc lại phần lý thuyết và thử lại nhé."})`;
+}
+function resetTF(){tfItems.forEach((_,i)=>{document.querySelectorAll(`input[name="tf${i}"]`).forEach(x=>x.checked=false);document.getElementById("tf"+i).classList.remove("correct","wrong")});const f=document.getElementById("tfFeedback");f.className="feedback";f.textContent=""}
+function resetAll(){questions.forEach((_,i)=>{document.querySelectorAll(`input[name="q${i}"]`).forEach(x=>x.checked=false);document.querySelectorAll(`#q${i} .option`).forEach(x=>x.classList.remove("correct","wrong"));const f=document.getElementById("f"+i);f.className="feedback";f.textContent=""});resetTF();document.getElementById("score").style.display="none"}
+</script>
+</body>
+</html>

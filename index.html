@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Website học liệu của thầy Dương Tấn Biên - Trường THPT Chu Văn An, Gia Lai.">
+  <meta name="theme-color" content="#243b70">
+  <title>Website học liệu - Thầy Dương Tấn Biên</title>
+
+  <!-- Favicon sử dụng logo Trường THPT Chu Văn An -->
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="apple-touch-icon" href="favicon.png">
+
+  <style>
+    :root {
+      --navy: #263b70;
+      --blue: #3d5b9b;
+      --blue-soft: #edf2fb;
+      --gold: #f2d51b;
+      --text: #263247;
+      --muted: #65738a;
+      --white: #ffffff;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--text);
+      background: #f4f6fb;
+      line-height: 1.6;
+    }
+
+    .top-line {
+      height: 7px;
+      background: linear-gradient(90deg, var(--navy), #536eae, var(--gold));
+    }
+
+    .site-header {
+      background: #fff;
+      border-bottom: 1px solid #e2e7f0;
+    }
+
+    .header-inner {
+      width: min(1120px, 92%);
+      margin: auto;
+      min-height: 118px;
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      padding: 16px 0;
+    }
+
+    .school-logo {
+      width: 92px;
+      height: 92px;
+      object-fit: contain;
+      flex: 0 0 auto;
+    }
+
+    .school-name {
+      margin: 0;
+      color: var(--navy);
+      font-family: "Segoe UI", Tahoma, Arial, sans-serif !important;
+      font-size: clamp(17px, 2.5vw, 23px);
+      font-style: normal;
+      font-weight: 800;
+      letter-spacing: .3px;
+      line-height: 1.35;
+      text-transform: uppercase;
+      unicode-bidi: normal;
+    }
+
+    /* Dùng font sans-serif có hỗ trợ tiếng Việt để tránh lỗi dấu và lỗi font. */
+    body, button, a, p, h1, h2, h3 {
+      font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+    }
+
+    .site-owner {
+      margin: 5px 0 0;
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .banner {
+      color: #fff;
+      text-align: center;
+      padding: 58px 18px 62px;
+      background:
+        radial-gradient(circle at 15% 20%, rgba(255,255,255,.13), transparent 28%),
+        linear-gradient(130deg, #24386b, #405b9b 65%, #6179b2);
+    }
+
+    .banner-content {
+      width: min(900px, 100%);
+      margin: auto;
+    }
+
+    .banner-label {
+      display: inline-block;
+      margin: 0 0 12px;
+      padding: 5px 14px;
+      border: 1px solid rgba(255,255,255,.45);
+      border-radius: 30px;
+      font-size: 13px;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+    }
+
+    .banner h1 {
+      margin: 0;
+      font-size: clamp(29px, 5vw, 46px);
+      line-height: 1.2;
+    }
+
+    .banner p {
+      margin: 15px auto 0;
+      max-width: 700px;
+      color: #edf1ff;
+      font-size: clamp(15px, 2vw, 18px);
+    }
+
+    .banner-accent {
+      width: 76px;
+      height: 4px;
+      margin: 23px auto 0;
+      border-radius: 5px;
+      background: var(--gold);
+    }
+
+    main {
+      width: min(1060px, 92%);
+      margin: 42px auto 56px;
+    }
+
+    .intro {
+      margin-bottom: 25px;
+      text-align: center;
+    }
+
+    .intro h2 {
+      margin: 0;
+      color: var(--navy);
+      font-size: clamp(23px, 3vw, 30px);
+    }
+
+    .intro p {
+      margin: 8px 0 0;
+      color: var(--muted);
+    }
+
+    .class-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .class-card {
+      display: flex;
+      flex-direction: column;
+      min-height: 220px;
+      padding: 25px 22px;
+      background: var(--white);
+      border: 1px solid #e0e6f0;
+      border-radius: 16px;
+      box-shadow: 0 8px 24px rgba(35, 55, 100, .06);
+      transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+    }
+
+    .class-card:hover {
+      transform: translateY(-5px);
+      border-color: #aebcdb;
+      box-shadow: 0 13px 28px rgba(35, 55, 100, .11);
+    }
+
+    .class-number {
+      display: grid;
+      place-items: center;
+      width: 48px;
+      height: 48px;
+      margin-bottom: 15px;
+      color: #fff;
+      background: var(--navy);
+      border-radius: 13px;
+      font-size: 22px;
+      font-weight: 800;
+    }
+
+    .class-card h3 {
+      margin: 0;
+      color: var(--navy);
+      font-size: 21px;
+    }
+
+    .class-card p {
+      margin: 7px 0 20px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .class-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      margin-top: auto;
+      padding: 11px 14px;
+      color: #fff;
+      background: var(--blue);
+      border-radius: 9px;
+      text-decoration: none;
+      font-weight: 700;
+      transition: background .2s ease;
+    }
+
+    .class-link:hover {
+      color: var(--navy);
+      background: var(--gold);
+    }
+
+    .class-link span { font-size: 18px; }
+
+    .site-footer {
+      padding: 23px 15px;
+      color: #e9edfa;
+      background: #202f59;
+      text-align: center;
+      font-size: 14px;
+    }
+
+    .site-footer strong { color: var(--gold); }
+
+    @media (max-width: 760px) {
+      .class-grid { grid-template-columns: 1fr; }
+      .class-card { min-height: 0; }
+      .header-inner { gap: 14px; }
+      .school-logo { width: 76px; height: 76px; }
+      .banner { padding: 45px 17px 49px; }
+      main { margin-top: 32px; }
+    }
+
+    @media (max-width: 420px) {
+      .header-inner { align-items: flex-start; }
+      .school-logo { width: 62px; height: 62px; }
+      .site-owner { font-size: 13px; }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="top-line"></div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <img
+        class="school-logo"
+        src="logo_truong_chu_van_an.webp"
+        alt="Logo Trường THPT Chu Văn An"
+      >
+      <div>
+        <p class="school-name">Trường THPT Chu Văn An</p>
+        <p class="site-owner">Website học liệu của thầy Dương Tấn Biên</p>
+      </div>
+    </div>
+  </header>
+
+  <section class="banner">
+    <div class="banner-content">
+      <p class="banner-label">Kho học liệu điện tử</p>
+      <h1>CHÀO MỪNG ĐẾN VỚI WEBSITE HỌC TẬP</h1>
+      <p>
+        Đây là website học liệu do thầy <strong>Dương Tấn Biên</strong>,
+        giáo viên Trường THPT Chu Văn An, xây dựng nhằm hỗ trợ học sinh
+        học tập, ôn luyện và củng cố kiến thức Tin học.
+      </p>
+      <div class="banner-accent"></div>
+    </div>
+  </section>
+
+  <main>
+    <section class="intro">
+      <h2>CHỌN KHỐI LỚP ĐỂ HỌC TẬP</h2>
+      <p>Truy cập nội dung kiến thức và tài liệu ôn tập theo từng khối lớp.</p>
+    </section>
+
+    <section class="class-grid" aria-label="Liên kết học liệu theo khối lớp">
+      <article class="class-card">
+        <div class="class-number">10</div>
+        <h3>Kiến thức lớp 10</h3>
+        <p>Tài liệu học tập và ôn luyện dành cho học sinh khối 10.</p>
+        <a class="class-link" href="Kien_Thuc_10/Trang_Chu_10.html">
+          Vào học lớp 10 <span aria-hidden="true">→</span>
+        </a>
+      </article>
+
+      <article class="class-card">
+        <div class="class-number">11</div>
+        <h3>Kiến thức lớp 11</h3>
+        <p>Tài liệu học tập và ôn luyện dành cho học sinh khối 11.</p>
+        <a class="class-link" href="Kien_Thuc_11/Trang_Chu_11.html">
+          Vào học lớp 11 <span aria-hidden="true">→</span>
+        </a>
+      </article>
+
+      <article class="class-card">
+        <div class="class-number">12</div>
+        <h3>Kiến thức lớp 12</h3>
+        <p>Tài liệu học tập và ôn luyện dành cho học sinh khối 12.</p>
+        <a class="class-link" href="Kien_Thuc_12/Trang_Chu_12.html">
+          Vào học lớp 12 <span aria-hidden="true">→</span>
+        </a>
+      </article>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div><strong>Thầy Dương Tấn Biên</strong> · Trường THPT Chu Văn An</div>
+    <div>Website học liệu phục vụ dạy và học</div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tin học 12 – Bài 10: Tạo liên kết</title>
+<style>
+:root{--blue:#174ea6;--blue2:#eaf2ff;--gold:#fff2a8;--red:#c62828;--green:#16834a;--ink:#243247}
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(135deg,#eef5ff,#f8fbff 55%,#fff9e8);font-family:Arial,sans-serif;color:var(--ink);line-height:1.65}
+.container{max-width:980px;margin:28px auto;padding:0 16px 40px}
+header{background:linear-gradient(120deg,#174ea6,#3978d5);color:white;padding:28px;border-radius:20px;box-shadow:0 10px 26px #174ea633}
+header h1{margin:0 0 6px;font-size:clamp(25px,4vw,36px)}
+header p{margin:0;opacity:.95}
+section{background:white;border-radius:16px;padding:22px;margin:20px 0;box-shadow:0 5px 18px #19365b12;border:1px solid #e4ecf7}
+.section-title{display:flex;align-items:center;gap:10px;color:var(--blue);font-size:22px;margin:0 0 18px;padding-bottom:10px;border-bottom:2px solid #dce9ff}
+.section-title span{display:inline-grid;place-items:center;background:var(--blue);color:#fff;width:34px;height:34px;border-radius:10px;font-size:17px}
+.topic{border-left:5px solid #3978d5;background:#f5f8ff;padding:14px 17px;border-radius:0 12px 12px 0;margin:14px 0;transition:.25s}
+.topic:hover{background:#eaf2ff;transform:translateX(3px)}
+.topic h3{color:#174ea6;margin:0 0 7px;font-size:18px}
+.key{font-weight:bold;color:#a04b00;background:#fff0bd;padding:1px 5px;border-radius:4px}
+code{background:#edf2f8;padding:2px 6px;border-radius:5px;color:#8a2c74}
+pre{background:#17243a;color:#f4f7ff;padding:15px;border-radius:10px;overflow:auto;line-height:1.5}
+pre code{background:none;color:inherit;padding:0}
+ul{padding-left:23px}
+.question{padding:17px;border:1px solid #dfe8f5;border-radius:13px;margin:16px 0;background:#fcfdff}
+.question h3{font-size:16px;margin:0 0 12px;color:#263b5b}
+.option{display:flex;gap:10px;align-items:flex-start;padding:9px 11px;margin:7px 0;border:1px solid #e2e8f0;border-radius:9px;cursor:pointer;transition:.2s}
+.option:hover{background:#f1f6ff;border-color:#9bbbea}
+.option input{margin-top:5px;accent-color:#245db5}
+.option.correct{background:#fff2a8!important;border-color:#e0b400;color:#c62828;font-weight:bold}
+.option.wrong{background:#ffe4e4!important;border-color:#e6a0a0;color:#a52222}
+.option.reveal{background:#fff2a8;border-color:#e0b400;color:#c62828;font-weight:bold}
+.feedback{font-weight:bold;margin-top:9px;min-height:24px}
+.feedback.good{color:#16834a}.feedback.bad{color:#c62828}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+button{border:0;border-radius:10px;padding:12px 18px;font-weight:bold;cursor:pointer;font-size:15px;transition:.2s}
+button:hover{transform:translateY(-2px);filter:brightness(1.04)}
+.primary{background:#174ea6;color:white}.secondary{background:#e8eef8;color:#24436e}
+#result{font-size:19px;font-weight:bold;margin-top:16px;padding:14px;border-radius:10px;background:#f0f5ff;display:none}
+.note{font-size:14px;color:#5b6b82}
+@media(max-width:600px){section{padding:16px}.section-title{font-size:19px}.option{padding:8px}}
+</style>
+</head>
+<body>
+<div class="container">
+<header>
+<h1>BÀI 10. TẠO LIÊN KẾT</h1>
+<p>Tin học 12 – Kết nối tri thức với cuộc sống</p>
+</header>
+
+<section>
+<h2 class="section-title"><span>I</span> KIẾN THỨC TRỌNG TÂM</h2>
+<div class="topic">
+<h3>1. Siêu văn bản và siêu liên kết</h3>
+<p><span class="key">Siêu văn bản</span> là văn bản không chỉ chứa chữ mà còn có thể chứa hình ảnh, âm thanh và các siêu liên kết tới siêu văn bản khác.</p>
+<p><span class="key">Siêu liên kết</span> là tham chiếu giúp người dùng chuyển từ vị trí đang xem tới một tài liệu hoặc vị trí khác. Liên kết có thể được tạo bằng chữ hoặc hình ảnh.</p>
+</div>
+<div class="topic">
+<h3>2. Tạo liên kết bằng HTML</h3>
+<p>Dùng thẻ <code>&lt;a&gt;</code> và thuộc tính <code>href</code> theo cú pháp:</p>
+<pre><code>&lt;a href="URL"&gt;Nội dung liên kết&lt;/a&gt;</code></pre>
+<ul>
+<li>Thẻ <span class="key">&lt;a&gt;</span> tạo liên kết.</li>
+<li><span class="key">href</span> chứa địa chỉ đích.</li>
+<li>Phần nội dung nằm giữa thẻ mở và thẻ đóng là phần người dùng có thể nháy vào.</li>
+</ul>
+</div>
+<div class="topic">
+<h3>3. Đường dẫn tuyệt đối và đường dẫn tương đối</h3>
+<ul>
+<li><span class="key">Đường dẫn tuyệt đối:</span> Là địa chỉ đầy đủ, thường có giao thức và tên miền; thường dùng khi liên kết tới tài nguyên trên Internet. Ví dụ: <code>https://www.nxbgd.vn/</code>.</li>
+<li><span class="key">Đường dẫn tương đối:</span> Mô tả vị trí tệp tính từ trang hiện tại, không cần giao thức và tên miền; thường dùng giữa các trang trong cùng website.</li>
+</ul>
+<p><b>Một số cách viết đường dẫn tương đối:</b></p>
+<ul>
+<li>Tệp cùng thư mục: <code>href="thong_tin.html"</code>.</li>
+<li>Tệp trong thư mục con: <code>href="BT/bai_tap_1.html"</code>.</li>
+<li>Tệp ở thư mục cha: <code>href="../index.html"</code>; kí hiệu <code>../</code> dùng để quay lên một cấp thư mục.</li>
+</ul>
+</div>
+<div class="topic">
+<h3>4. Một số cách tạo liên kết</h3>
+<ul>
+<li><span class="key">Liên kết ngoài:</span> dẫn từ website hiện tại tới một website khác trên Internet; thường sử dụng đường dẫn tuyệt đối.</li>
+<li><span class="key">Liên kết giữa các trang trong cùng website:</span> thường sử dụng đường dẫn tương đối.</li>
+<li><span class="key">Liên kết tới vị trí trong cùng trang:</span> gắn thuộc tính <code>id</code> duy nhất cho phần tử đích, sau đó dùng <code>href="#ten_id"</code> để liên kết tới vị trí đó.</li>
+<li><span class="key">Liên kết bằng hình ảnh:</span> đặt thẻ <code>&lt;img&gt;</code> bên trong thẻ <code>&lt;a&gt;</code>; <code>href</code> chỉ trang đích, còn <code>src</code> chỉ tệp hình ảnh.</li>
+</ul>
+</div>
+</section>
+
+<section id="quiz">
+<h2 class="section-title"><span>II</span> BÀI TẬP CỦNG CỐ – TRẮC NGHIỆM</h2>
+<p class="note">Chọn một phương án trả lời đúng cho mỗi câu hỏi. Đáp án đúng đang được ẩn.</p>
+
+<div class="question" data-answer="B">
+<h3>Câu 1. (NB) Khi đọc một trang giới thiệu trường học có văn bản, hình ảnh, video và các dòng chữ cho phép chuyển sang trang khác, em đang xem loại tài liệu nào?</h3>
+<label class="option"><input type="radio" name="q1" value="A"> A. Văn bản thuần túy.</label>
+<label class="option"><input type="radio" name="q1" value="B"> B. Siêu văn bản.</label>
+<label class="option"><input type="radio" name="q1" value="C"> C. Tệp bảng tính.</label>
+<label class="option"><input type="radio" name="q1" value="D"> D. Tệp trình chiếu.</label>
+<div class="feedback"></div>
+</div>
+
+<div class="question" data-answer="C">
+<h3>Câu 2. (NB) Khi tạo một dòng chữ để người xem nháy vào và chuyển tới địa chỉ được chỉ định, thẻ HTML nào được sử dụng để bao quanh nội dung liên kết?</h3>
+<label class="option"><input type="radio" name="q2" value="A"> A. &lt;p&gt;</label>
+<label class="option"><input type="radio" name="q2" value="B"> B. &lt;img&gt;</label>
+<label class="option"><input type="radio" name="q2" value="C"> C. &lt;a&gt;</label>
+<label class="option"><input type="radio" name="q2" value="D"> D. &lt;h1&gt;</label>
+<div class="feedback"></div>
+</div>
+
+<div class="question" data-answer="A">
+<h3>Câu 3. (TH) Một website có trang chủ và trang giới thiệu được lưu trong cùng thư mục. Khi tạo liên kết từ trang chủ sang trang giới thiệu, vì sao có thể chỉ ghi tên tệp trong thuộc tính href?</h3>
+<label class="option"><input type="radio" name="q3" value="A"> A. Vì hai tệp nằm cùng thư mục.</label>
+<label class="option"><input type="radio" name="q3" value="B"> B. Vì liên kết luôn dùng URL tuyệt đối.</label>
+<label class="option"><input type="radio" name="q3" value="C"> C. Vì trình duyệt tự tìm mọi tệp.</label>
+<label class="option"><input type="radio" name="q3" value="D"> D. Vì thuộc tính id thay thế đường dẫn.</label>
+<div class="feedback"></div>
+</div>
+
+<div class="question" data-answer="B">
+<h3>Câu 4. (VD) Trong cấu trúc website, tệp trang hiện tại nằm trong thư mục BaiHoc, còn tệp can_xem.html nằm ở thư mục cha. Đường dẫn tương đối nào cần ghi vào href?</h3>
+<label class="option"><input type="radio" name="q4" value="A"> A. href="BaiHoc/can_xem.html"</label>
+<label class="option"><input type="radio" name="q4" value="B"> B. href="../can_xem.html"</label>
+<label class="option"><input type="radio" name="q4" value="C"> C. href="./BaiHoc/can_xem.html"</label>
+<label class="option"><input type="radio" name="q4" value="D"> D. href="https://can_xem.html"</label>
+<div class="feedback"></div>
+</div>
+
+<div class="question" data-answer="A">
+<h3>Câu 5. (VD) Một nhóm học sinh kiểm tra website và phát hiện liên kết từ trangchu.html không mở được trang gioithieu.html, dù hai tệp được lưu cùng thư mục. Đoạn mã nào sửa đúng lỗi đường dẫn và giữ nguyên nội dung hiển thị?</h3>
+<label class="option"><input type="radio" name="q5" value="A"> A. &lt;a href="gioithieu.html"&gt;Giới thiệu&lt;/a&gt;</label>
+<label class="option"><input type="radio" name="q5" value="B"> B. &lt;a src="gioithieu.html"&gt;Giới thiệu&lt;/a&gt;</label>
+<label class="option"><input type="radio" name="q5" value="C"> C. &lt;img href="gioithieu.html"&gt;Giới thiệu&lt;/img&gt;</label>
+<label class="option"><input type="radio" name="q5" value="D"> D. &lt;a id="gioithieu.html"&gt;Giới thiệu&lt;/a&gt;</label>
+<div class="feedback"></div>
+</div>
+</section>
+
+<section>
+<h2 class="section-title"><span>III</span> CÂU HỎI TRẮC NGHIỆM ĐÚNG – SAI</h2>
+<p><b>Quan sát đoạn mã HTML tạo liên kết bằng hình ảnh và liên kết tới một vị trí trong trang:</b></p>
+<pre><code>&lt;a href="clb.html"&gt;
+  &lt;img src="images/logo.png" alt="Logo câu lạc bộ"&gt;
+&lt;/a&gt;
+
+&lt;h2 id="lich"&gt;Lịch hoạt động&lt;/h2&gt;
+&lt;a href="#lich"&gt;Xem lịch hoạt động&lt;/a&gt;</code></pre>
+<div class="question tf" data-answer="T,F,T,F">
+<h3>a) (NB) Thuộc tính src trong thẻ &lt;img&gt; chỉ đường dẫn đến tệp hình ảnh cần hiển thị.</h3>
+<label class="option"><input type="radio" name="q6a" value="T"> Đúng</label>
+<label class="option"><input type="radio" name="q6a" value="F"> Sai</label>
+<div class="feedback"></div>
+</div>
+<div class="question tf" data-answer="T,F,T,F">
+<h3>b) (TH) Khi đặt thẻ &lt;img&gt; bên trong thẻ &lt;a&gt;, địa chỉ trong thuộc tính src của thẻ &lt;img&gt; sẽ là trang web được mở khi nháy vào hình ảnh.</h3>
+<label class="option"><input type="radio" name="q6b" value="T"> Đúng</label>
+<label class="option"><input type="radio" name="q6b" value="F"> Sai</label>
+<div class="feedback"></div>
+</div>
+<div class="question tf" data-answer="T,F,T,F">
+<h3>c) (VD) Với phần tử có id="lich", liên kết href="#lich" sẽ dẫn người dùng tới vị trí phần tử đó trong cùng trang.</h3>
+<label class="option"><input type="radio" name="q6c" value="T"> Đúng</label>
+<label class="option"><input type="radio" name="q6c" value="F"> Sai</label>
+<div class="feedback"></div>
+</div>
+<div class="question tf" data-answer="T,F,T,F">
+<h3>d) (VD) Nếu đổi id="lich" thành id="lich_moi" nhưng giữ nguyên href="#lich", liên kết vẫn tự động chuyển đến tiêu đề “Lịch hoạt động”.</h3>
+<label class="option"><input type="radio" name="q6d" value="T"> Đúng</label>
+<label class="option"><input type="radio" name="q6d" value="F"> Sai</label>
+<div class="feedback"></div>
+</div>
+<div class="actions">
+<button class="primary" onclick="gradeQuiz()">Kiểm tra kết quả</button>
+<button class="secondary" onclick="resetQuiz()">Làm lại</button>
+</div>
+<div id="result" aria-live="polite"></div>
+</section>
+</div>
+<script>
+let graded=false;
+function playTone(correct){
+  try{
+    const ctx=new (window.AudioContext||window.webkitAudioContext)();
+    const now=ctx.currentTime;
+    const notes=correct?[660,880,1100]:[260,190];
+    notes.forEach((freq,i)=>{
+      const osc=ctx.createOscillator(), gain=ctx.createGain();
+      osc.type=correct?'sine':'triangle'; osc.frequency.value=freq;
+      gain.gain.setValueAtTime(.0001,now+i*.14);
+      gain.gain.exponentialRampToValueAtTime(.16,now+i*.14+.025);
+      gain.gain.exponentialRampToValueAtTime(.0001,now+i*.14+.17);
+      osc.connect(gain);gain.connect(ctx.destination);
+      osc.start(now+i*.14);osc.stop(now+i*.14+.19);
+    });
+    setTimeout(()=>ctx.close(),900);
+  }catch(e){}
+}
+function gradeQuiz(){
+  if(graded)return;
+  const blocks=[...document.querySelectorAll('.question')];
+  let score=0,answered=0,total=9;
+  blocks.forEach((block)=>{
+    const correct=block.dataset.answer.split(',');
+    const names=block.querySelectorAll('input');
+    const groups=[...new Set([...names].map(x=>x.name))];
+    groups.forEach((name,idx)=>{
+      const chosen=block.querySelector('input[name="'+name+'"]:checked');
+      const answer=correct.length===1?correct[0]:correct[idx];
+      const options=[...block.querySelectorAll('input[name="'+name+'"]')];
+      options.forEach(input=>{
+        const label=input.closest('.option');
+        if(input.value===answer)label.classList.add('reveal');
+        if(chosen&&input===chosen&&input.value!==answer)label.classList.add('wrong');
+      });
+      const fb=groups.length===1?block.querySelector('.feedback'):options[0].closest('.question').querySelector('.feedback');
+      if(chosen){answered++;if(chosen.value===answer){score++;fb.textContent='Chính xác!';fb.className='feedback good';}else{fb.textContent='Chưa chính xác. Hãy xem đáp án được tô vàng.';fb.className='feedback bad';}}
+      else {fb.textContent='Bạn chưa chọn đáp án. Đáp án đúng đã được đánh dấu.';fb.className='feedback bad';}
+    });
+  });
+  graded=true;
+  const result=document.getElementById('result');
+  result.style.display='block';
+  result.textContent='Kết quả: '+score+'/'+total+' ý đúng. '+(score===total?'Xuất sắc! Bạn đã hoàn thành chính xác toàn bộ bài tập.':'Hãy xem lại những câu chưa chính xác và ôn tập kiến thức trọng tâm nhé.');
+  playTone(score>=5);
+}
+function resetQuiz(){
+  document.querySelectorAll('input[type=radio]').forEach(x=>x.checked=false);
+  document.querySelectorAll('.option').forEach(x=>x.classList.remove('correct','wrong','reveal'));
+  document.querySelectorAll('.feedback').forEach(x=>{x.textContent='';x.className='feedback';});
+  const result=document.getElementById('result');result.style.display='none';result.textContent='';
+  graded=false;
+}
+</script>
+</body>
+</html>

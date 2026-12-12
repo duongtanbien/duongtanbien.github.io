@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bài 8 - Định dạng văn bản</title>
+<style>
+:root{--purple:#60409a;--purple2:#8a68c4;--ink:#263044;--muted:#657086;--line:#e5def2}
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(135deg,#f7f4ff,#eef5ff);color:var(--ink);font:16px/1.65 "Segoe UI",Arial,sans-serif}
+header{background:linear-gradient(120deg,#4b2d88,#8864c5);color:#fff;padding:38px 20px;text-align:center}
+header .tag{display:inline-block;border:1px solid #ffffff80;border-radius:30px;padding:4px 14px;font-size:13px;letter-spacing:.08em}
+header h1{max-width:900px;margin:12px auto 8px;font-size:clamp(27px,4vw,40px);line-height:1.2}
+header p{margin:0;color:#eee7ff}
+.container{max-width:1050px;margin:28px auto;padding:0 18px 50px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:18px;padding:24px;margin:20px 0;box-shadow:0 8px 26px #46316c12}
+.section-title{display:flex;align-items:center;gap:12px;color:var(--purple);font-size:23px;margin:0 0 16px}
+.section-title .num{display:grid;place-items:center;flex:0 0 38px;height:38px;border-radius:12px;background:#eee7fb;color:var(--purple);font-weight:800}
+.subhead{font-weight:750;color:#56388d;margin:18px 0 7px}
+.key{background:#fff1a8;padding:1px 6px;border-radius:5px;font-weight:750;color:#855700}
+.callout{border-left:5px solid #8b69c9;background:#f7f3ff;padding:13px 16px;border-radius:8px;margin:12px 0}
+table{width:100%;border-collapse:collapse;margin:12px 0;border-radius:10px;overflow:hidden}
+th,td{border:1px solid #e4deef;padding:10px;text-align:left;vertical-align:top}
+th{background:#eee8fa;color:#533785}
+code{background:#f1eef7;color:#8b3154;padding:2px 5px;border-radius:5px;font-family:Consolas,monospace}
+.codebox{background:#202438;color:#f3eaff;padding:16px;border-radius:12px;overflow-x:auto;font:14px/1.7 Consolas,monospace;white-space:pre-wrap}
+.question{border:1px solid var(--line);border-radius:14px;padding:18px;margin:16px 0;background:#fff}
+.qhead{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-bottom:9px}
+.qtitle{font-weight:750}.level{font-size:12px;border-radius:20px;padding:3px 10px;background:#f0eafa;color:#6847a5;white-space:nowrap}
+.options{display:grid;gap:8px;margin-top:12px}
+.option{display:flex;gap:10px;align-items:flex-start;border:1px solid #ded9e8;border-radius:10px;padding:10px 12px;cursor:pointer;transition:.2s;background:#fff}
+.option:hover{border-color:#9879cf;background:#faf7ff}
+.option input{margin-top:5px;accent-color:#7652b6}
+.option.correct{background:#fff2a8;border:2px solid #e2b900;color:#c62828;font-weight:750}
+.option.wrong{background:#fff0f0;border:1px solid #df8c8c;color:#a12828}
+.feedback{display:none;margin-top:11px;padding:10px 13px;border-radius:9px;font-weight:650}
+.feedback.show{display:block}.feedback.good{background:#e8f8ee;color:#12683a}.feedback.bad{background:#fff0f0;color:#a12828}
+.tfrow{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid #eee}
+.tfrow:last-child{border:0}.tfcontrols{display:flex;gap:12px}
+.tfcontrols label{display:flex;align-items:center;gap:5px;cursor:pointer}
+.tfrow.correct{background:#fff2a8;color:#c62828;font-weight:750;border-radius:8px;padding:10px}
+.tfrow.wrong{background:#fff0f0;color:#a12828;border-radius:8px;padding:10px}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+button{border:0;border-radius:10px;padding:10px 17px;font-weight:700;cursor:pointer;font-size:15px}
+.check{background:#6542a6;color:white}.reset{background:#eee9f6;color:#513b78}
+button:hover{filter:brightness(.96);transform:translateY(-1px)}
+.score{display:none;margin-top:14px;padding:13px;border-radius:10px;background:#f2edfb;color:#50357f;font-weight:750}
+footer{text-align:center;color:var(--muted);font-size:13px;padding:15px}
+@media(max-width:700px){.panel{padding:17px}.tfrow{grid-template-columns:1fr}.tfcontrols{padding-left:4px}}
+</style>
+</head>
+<body>
+<header>
+<span class="tag">TIN HỌC ỨNG DỤNG 12</span>
+<h1>BÀI 8. ĐỊNH DẠNG VĂN BẢN</h1>
+<p>Hệ thống hóa kiến thức và luyện tập tương tác</p>
+</header>
+<main class="container">
+<section class="panel">
+<h2 class="section-title"><span class="num">01</span> Thuộc tính thẻ HTML</h2>
+<ul>
+<li>Thẻ HTML có thể có hoặc không có <span class="key">thuộc tính</span>. Thuộc tính bổ sung thông tin và làm rõ cách xử lí của thẻ.</li>
+<li><b>Cú pháp:</b> <code>tên_thuộc_tính="giá_trị"</code>. Thuộc tính được đặt trong thẻ mở, ngay sau tên thẻ; nhiều thuộc tính cách nhau bằng dấu cách.</li>
+<li>Thuộc tính <span class="key">style</span> thường dùng để định dạng màu sắc, phông chữ, cỡ chữ, kiểu chữ, căn lề, tạo khung,… cho phần tử HTML.</li>
+</ul>
+<div class="codebox">&lt;p style="color:red; font-size:16px"&gt;Nội dung văn bản&lt;/p&gt;</div>
+</section>
+
+<section class="panel">
+<h2 class="section-title"><span class="num">02</span> Các thẻ định dạng trình bày văn bản</h2>
+<p class="subhead">Thẻ tiêu đề và đoạn văn</p>
+<ul>
+<li><span class="key">Tiêu đề:</span> dùng các thẻ <code>&lt;h1&gt;</code> đến <code>&lt;h6&gt;</code>. <code>&lt;h1&gt;</code> thường dành cho tiêu đề chính; các mức tiếp theo dùng cho đề mục nhỏ hơn. Các thẻ này giúp văn bản có cấu trúc rõ ràng, thuận tiện đọc và hỗ trợ công cụ tìm kiếm nhận biết nội dung.</li>
+<li><span class="key">Đoạn văn:</span> dùng cặp thẻ <code>&lt;p&gt;…&lt;/p&gt;</code>. Trình duyệt hiển thị đoạn ở dòng mới và tạo khoảng trống trước, sau đoạn.</li>
+</ul>
+<table><tr><th>Thẻ</th><th>Chức năng</th></tr>
+<tr><td><code>&lt;div&gt;…&lt;/div&gt;</code></td><td>Tạo một khối (block), bắt đầu trên dòng mới; chứa nội dung.</td></tr>
+<tr><td><code>&lt;span&gt;…&lt;/span&gt;</code></td><td>Nhóm một phần nội dung nhỏ ngay trên cùng dòng (inline).</td></tr>
+<tr><td><code>&lt;br&gt;</code></td><td>Ngắt dòng.</td></tr>
+<tr><td><code>&lt;hr&gt;</code></td><td>Tạo đường kẻ ngang phân tách nội dung.</td></tr></table>
+<div class="callout"><b>Lưu ý:</b> Thẻ <code>&lt;p&gt;</code> dùng để tách đoạn nên khoảng cách thường lớn hơn so với việc chỉ dùng <code>&lt;br&gt;</code> để xuống dòng.</div>
+</section>
+
+<section class="panel">
+<h2 class="section-title"><span class="num">03</span> Các thẻ định dạng kiểu chữ</h2>
+<table><tr><th>Thẻ</th><th>Tác dụng</th></tr>
+<tr><td><code>&lt;b&gt;…&lt;/b&gt;</code> hoặc <code>&lt;strong&gt;…&lt;/strong&gt;</code></td><td>Hiển thị chữ đậm; <code>strong</code> còn mang ý nghĩa nhấn mạnh nội dung.</td></tr>
+<tr><td><code>&lt;i&gt;…&lt;/i&gt;</code> hoặc <code>&lt;em&gt;…&lt;/em&gt;</code></td><td>Hiển thị chữ nghiêng; <code>em</code> mang ý nghĩa nhấn mạnh ngữ nghĩa.</td></tr>
+<tr><td><code>&lt;small&gt;…&lt;/small&gt;</code></td><td>Hiển thị chữ nhỏ hơn.</td></tr>
+<tr><td><code>&lt;sub&gt;…&lt;/sub&gt;</code></td><td>Đưa kí tự xuống thấp (chỉ số dưới), ví dụ H₂O.</td></tr>
+<tr><td><code>&lt;sup&gt;…&lt;/sup&gt;</code></td><td>Đưa kí tự lên cao (chỉ số trên), ví dụ x².</td></tr>
+<tr><td><code>&lt;del&gt;…&lt;/del&gt;</code></td><td>Thể hiện phần nội dung bị xoá/gạch ngang.</td></tr></table>
+<div class="callout"><b>Ghi nhớ:</b> Theo nội dung bài học, HTML5 không hỗ trợ thẻ <code>&lt;big&gt;</code> và <code>&lt;u&gt;</code>; có thể thay bằng <code>font-size</code> và <code>text-decoration</code> trong thuộc tính <code>style</code>. <code>&lt;strong&gt;</code>, <code>&lt;em&gt;</code> được khuyến khích khi cần nhấn mạnh ý nghĩa nội dung.</div>
+</section>
+
+<section class="panel">
+<h2 class="section-title"><span class="num">04</span> Định dạng phông chữ bằng thuộc tính style</h2>
+<table><tr><th>Thuộc tính</th><th>Chức năng</th></tr>
+<tr><td><code>color</code></td><td>Thiết lập màu chữ (tên màu tiếng Anh hoặc giá trị RGB).</td></tr>
+<tr><td><code>font-family</code></td><td>Chọn phông chữ.</td></tr>
+<tr><td><code>font-size</code></td><td>Chọn cỡ chữ; có thể dùng px, mm, cm hoặc các cỡ như small, medium, large.</td></tr>
+<tr><td><code>text-align</code></td><td>Căn lề văn bản.</td></tr>
+<tr><td><code>text-decoration</code></td><td>Thiết lập kiểu trang trí chữ như gạch ngang/gạch chân theo giá trị phù hợp.</td></tr></table>
+<div class="codebox">&lt;p style="color:blue; font-family:Arial; font-size:16px; text-align:center"&gt;Văn bản mẫu&lt;/p&gt;</div>
+</section>
+
+<section class="panel">
+<h2 class="section-title"><span class="num">05</span> Các bước thực hành định dạng văn bản</h2>
+<ol>
+<li><span class="key">Phân tích văn bản</span> cần trình bày: xác định tiêu đề, các đoạn và những phần cần nhấn mạnh.</li>
+<li><span class="key">Chọn thẻ HTML phù hợp:</span> <code>&lt;h1&gt;…&lt;h6&gt;</code> cho tiêu đề; <code>&lt;p&gt;</code> cho đoạn; <code>&lt;strong&gt;</code>/<code>&lt;b&gt;</code>, <code>&lt;em&gt;</code>/<code>&lt;i&gt;</code>, <code>&lt;sub&gt;</code>, <code>&lt;sup&gt;</code>, <code>&lt;br&gt;</code> cho các kiểu thể hiện cần thiết.</li>
+<li><span class="key">Dùng thuộc tính style</span> để đặt màu sắc, phông chữ, cỡ chữ và căn lề.</li>
+<li><span class="key">Kiểm tra kết quả</span> trên trình duyệt và chỉnh sửa mã nếu nội dung chưa hiển thị đúng.</li>
+</ol>
+</section>
+
+<section class="panel" id="practice">
+<h2 class="section-title"><span class="num">★</span> PHẦN BÀI TẬP TƯƠNG TÁC</h2>
+<p>Chọn đáp án cho từng câu. Đáp án đúng được giữ kín cho đến khi kiểm tra. Khi kiểm tra, đáp án đúng sẽ hiện chữ đỏ trên nền vàng và có âm thanh thông báo.</p>
+<div id="mcq"></div>
+<div class="question">
+<div class="qhead"><div class="qtitle">Câu 6. Xác định các nhận định sau là Đúng hay Sai</div><span class="level">NB · TH · VD</span></div>
+<p>Một học sinh đang xây dựng trang web giới thiệu hoạt động của Câu lạc bộ Tin học. Để nội dung dễ đọc và làm nổi bật những thông tin quan trọng, học sinh sử dụng các thẻ HTML để định dạng tiêu đề, đoạn văn, ngắt dòng, tạo đường kẻ ngang và thay đổi cách hiển thị một số cụm từ. Sau khi viết mã, học sinh thu được đoạn mã sau:</p>
+<div class="codebox">&lt;h2 style="color:navy"&gt;THÔNG BÁO&lt;/h2&gt;
+&lt;p&gt;
+  Buổi sinh hoạt &lt;strong&gt;Câu lạc bộ Tin học&lt;/strong&gt;
+  tổ chức vào &lt;em&gt;thứ Sáu&lt;/em&gt;.&lt;br&gt;
+  Địa điểm:
+  &lt;span style="font-size:18px; color:blue"&gt; Phòng máy số 2 &lt;/span&gt;
+&lt;/p&gt;
+&lt;hr&gt;
+&lt;div&gt;
+  Thông tin cũ: &lt;del&gt;Phòng máy số 1&lt;/del&gt;
+&lt;/div&gt;</div>
+<p>Dựa vào đoạn mã HTML trên, hãy xác định các nhận định sau là Đúng hay Sai:</p>
+<div id="tf"></div>
+<div class="actions"><button class="check" onclick="checkTF()">Kiểm tra câu 6</button><button class="reset" onclick="resetTF()">Làm lại câu 6</button></div>
+<div class="feedback" id="tfFeedback"></div>
+</div>
+<div class="actions"><button class="check" onclick="checkAll()">Kiểm tra toàn bộ bài</button><button class="reset" onclick="resetAll()">Làm lại tất cả</button></div>
+<div class="score" id="score"></div>
+</section>
+</main>
+<footer>Nội dung được xây dựng theo tài liệu Word Bài 8: Định dạng văn bản.</footer>
+<script>
+const questions=[
+{q:"Câu 1. (Nhận biết) Trong HTML, thuộc tính nào dùng để định dạng màu sắc, phông chữ và cỡ chữ?",a:["class","style","href","src"],k:1,why:"Thuộc tính style thường dùng để định dạng màu sắc, phông chữ, cỡ chữ và căn lề cho phần tử HTML."},
+{q:"Câu 2. (Nhận biết) Các thẻ nào dùng để tạo tiêu đề trong HTML?",a:["<p> đến <p6>","<h1> đến <h6>","<b> đến <b6>","<div> đến <div6>"],k:1,why:"Các thẻ từ h1 đến h6 dùng để tạo các cấp tiêu đề."},
+{q:"Câu 3. (Thông hiểu) Cặp thẻ nào nhấn mạnh ý nghĩa của nội dung?",a:["<b> và <i>","<small> và <del>","<strong> và <em>","<sub> và <sup>"],k:2,why:"strong nhấn mạnh nội dung; em nhấn mạnh ngữ nghĩa."},
+{q:"Câu 4. (Vận dụng) Muốn hiển thị công thức H₂SO₄ đúng chỉ số dưới, dùng mã HTML nào?",a:["H<sup>2</sup>SO<sup>4</sup>","H<sub>2</sub>SO<sub>4</sub>","H<b>2</b>SO<b>4</b>","H<i>2</i>SO<i>4</i>"],k:1,why:"Thẻ sub đưa kí tự xuống thấp để thể hiện chỉ số dưới."},
+{q:"Câu 5. (Vận dụng) Cần định dạng đoạn văn chữ đỏ, phông Arial, cỡ 20px và căn giữa. Mã nào phù hợp?",a:['style="color:red; font-family:Arial; font-size:20px; text-align:center"','style="color:blue; font-family:Arial; font-size:20px; text-align:left"','style="color:red; font-family:Times; font-size:16px; text-align:right"','style="color:black; font-family:Arial; font-size:18px; text-align:center"'],k:0,why:"Khai báo cần đủ bốn yêu cầu: màu đỏ, phông Arial, cỡ 20px và căn giữa."}
+];
+const mcq=document.getElementById("mcq");
+questions.forEach((q,i)=>{const box=document.createElement("div");box.className="question";box.id="q"+i;box.innerHTML=`<div class="qhead"><div class="qtitle">${q.q}</div><span class="level">${["NB","NB","TH","VD","VD"][i]}</span></div><div class="options">${q.a.map((a,j)=>`<label class="option" id="q${i}o${j}"><input type="radio" name="q${i}" value="${j}"><span>${"ABCD"[j]}. ${a.replaceAll("<","&lt;").replaceAll(">","&gt;")}</span></label>`).join("")}</div><div class="feedback" id="f${i}"></div>`;mcq.appendChild(box)});
+const tfItems=[
+["a) (Nhận biết) Trong thẻ <h2>, thuộc tính style được sử dụng để thiết lập màu chữ cho tiêu đề.",true],
+["b) (Thông hiểu) Thẻ <br> trong đoạn mã có tác dụng kết thúc đoạn văn và tạo một đoạn văn mới.",false],
+["c) (Vận dụng) Nếu muốn cụm từ “Phòng máy số 2” hiển thị màu đỏ nhưng vẫn giữ cỡ chữ 18px, có thể bổ sung color:red; vào thuộc tính style của thẻ <span>.",true],
+["d) (Vận dụng) Nếu thay thẻ <span> bằng thẻ <div> mà không thay đổi cấu trúc còn lại, cụm từ “Phòng máy số 2” vẫn được hiển thị cùng dòng với nội dung “Địa điểm:”.",false]
+];
+const tf=document.getElementById("tf");
+tfItems.forEach((item,i)=>{const row=document.createElement("div");row.className="tfrow";row.id="tf"+i;const safe=item[0].replaceAll("<","&lt;").replaceAll(">","&gt;");row.innerHTML=`<div>${safe}</div><div class="tfcontrols"><label><input type="radio" name="tf${i}" value="true"> Đúng</label><label><input type="radio" name="tf${i}" value="false"> Sai</label></div>`;tf.appendChild(row)});
+function sound(ok){try{const C=window.AudioContext||window.webkitAudioContext;if(!C)return;const c=new C(),o=c.createOscillator(),g=c.createGain();o.connect(g);g.connect(c.destination);o.type="sine";o.frequency.setValueAtTime(ok?660:220,c.currentTime);if(ok)o.frequency.setValueAtTime(880,c.currentTime+.12);g.gain.setValueAtTime(.001,c.currentTime);g.gain.exponentialRampToValueAtTime(.16,c.currentTime+.025);g.gain.exponentialRampToValueAtTime(.001,c.currentTime+.3);o.start();o.stop(c.currentTime+.31);o.onended=()=>c.close()}catch(e){}}
+function checkQuestion(i){const q=questions[i],chosen=document.querySelector(`input[name="q${i}"]:checked`),f=document.getElementById("f"+i);document.querySelectorAll(`#q${i} .option`).forEach((el,j)=>{el.classList.remove("correct","wrong");if(j===q.k)el.classList.add("correct");if(chosen&&j===Number(chosen.value)&&j!==q.k)el.classList.add("wrong")});f.className="feedback show "+(chosen&&Number(chosen.value)===q.k?"good":"bad");f.textContent=chosen?(Number(chosen.value)===q.k?"✓ Chính xác! ":"✗ Chưa đúng. Đáp án đúng là "+ "ABCD"[q.k]+". ")+q.why:"Em chưa chọn đáp án. Đáp án đúng là "+ "ABCD"[q.k]+". "+q.why;sound(!!chosen&&Number(chosen.value)===q.k);return !!chosen&&Number(chosen.value)===q.k}
+function checkTF(){let count=0;tfItems.forEach((item,i)=>{const chosen=document.querySelector(`input[name="tf${i}"]:checked`),row=document.getElementById("tf"+i);row.classList.remove("correct","wrong");if(chosen&&(chosen.value==="true")===item[1]){count++;row.classList.add("correct")}else row.classList.add("wrong")});const f=document.getElementById("tfFeedback");f.className="feedback show "+(count===4?"good":"bad");f.textContent=`Em trả lời đúng ${count}/4 ý. Đáp án: a) Đúng; b) Sai; c) Đúng; d) Sai.`;sound(count===4);return count}
+function checkAll(){let total=0;questions.forEach((q,i)=>{if(checkQuestion(i))total++});total+=checkTF();const s=document.getElementById("score");s.style.display="block";s.textContent=`Kết quả: ${total}/9 ý đúng. `+(total>=8?"Rất tốt!":total>=5?"Em hãy xem lại những câu chưa đúng nhé.":"Hãy đọc lại phần lý thuyết và thử lại nhé.")}
+function resetTF(){tfItems.forEach((_,i)=>{document.querySelectorAll(`input[name="tf${i}"]`).forEach(x=>x.checked=false);document.getElementById("tf"+i).classList.remove("correct","wrong")});const f=document.getElementById("tfFeedback");f.className="feedback";f.textContent=""}
+function resetAll(){questions.forEach((_,i)=>{document.querySelectorAll(`input[name="q${i}"]`).forEach(x=>x.checked=false);document.querySelectorAll(`#q${i} .option`).forEach(x=>x.classList.remove("correct","wrong"));const f=document.getElementById("f"+i);f.className="feedback";f.textContent=""});resetTF();document.getElementById("score").style.display="none"}
+</script>
+</body>
+</html>
