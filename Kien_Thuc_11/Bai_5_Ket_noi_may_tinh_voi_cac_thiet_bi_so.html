@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bài 5 - Kết nối máy tính với các thiết bị số | Tin học 11</title>
+<style>
+:root{
+ --navy:#17365d;--blue:#2463a6;--cyan:#eaf5ff;--ink:#243247;--muted:#64748b;
+ --line:#dce6f1;--paper:#fff;--bg:#f3f7fc;--gold:#fff2bf;--green:#e8f7ee;
+ --red:#fff0f0;--shadow:0 8px 26px #17365d12
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.68 "Segoe UI",Arial,sans-serif}
+header{background:linear-gradient(125deg,#15365d,#2879b9);color:white;padding:42px 18px 36px;text-align:center}
+header .tag{display:inline-block;border:1px solid #ffffff80;border-radius:30px;padding:4px 14px;font-size:12px;letter-spacing:.09em}
+header h1{max-width:950px;margin:14px auto 8px;font-size:clamp(27px,4vw,42px);line-height:1.2}
+header p{margin:0;color:#e4f2ff}
+.wrap{max-width:1100px;margin:24px auto;padding:0 18px 50px}
+nav{position:sticky;top:0;z-index:5;background:#ffffffed;backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:14px;padding:10px 12px;display:flex;gap:8px;flex-wrap:wrap;box-shadow:var(--shadow)}
+nav a{color:var(--navy);text-decoration:none;font-size:13px;font-weight:700;padding:6px 10px;border-radius:8px}
+nav a:hover{background:var(--cyan)}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:17px;padding:24px;margin:20px 0;box-shadow:var(--shadow);scroll-margin-top:85px}
+h2.section{display:flex;align-items:center;gap:12px;color:var(--navy);font-size:23px;margin:0 0 16px}
+.num{display:grid;place-items:center;flex:0 0 38px;height:38px;border-radius:11px;background:#e7f1fc;color:var(--blue);font-weight:800}
+h3{color:#20578f;margin:20px 0 8px;font-size:18px}
+p{margin:8px 0}
+ul,ol{padding-left:24px}
+li{margin:5px 0}
+.key{background:#fff0b5;padding:1px 6px;border-radius:5px;font-weight:700;color:#795300}
+.note{border-left:4px solid #4b91ce;background:#eff7ff;padding:12px 15px;border-radius:8px;margin:13px 0}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.device{border:1px solid var(--line);border-radius:13px;padding:15px;background:#fbfdff}
+.device h3{margin:0 0 5px}
+.pill{display:inline-block;background:#eaf3ff;color:#245c96;padding:2px 9px;border-radius:20px;font-size:12px;font-weight:750}
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:14px}
+th,td{border:1px solid var(--line);padding:10px;text-align:left;vertical-align:top}
+th{background:#eaf2fb;color:#1b4d7c}
+.code{font-family:Consolas,monospace;background:#eef2f7;padding:2px 6px;border-radius:5px}
+.portgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.port{border:1px solid var(--line);border-radius:12px;padding:14px}
+.port strong{color:var(--navy);font-size:17px}
+.flow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:12px 0}
+.flow span{background:#edf5ff;border:1px solid #d5e6f8;padding:8px 12px;border-radius:9px;font-weight:650}
+.flow b{color:#6b88a7}
+.question{border:1px solid var(--line);border-radius:13px;padding:17px;margin:14px 0;background:#fff}
+.qhead{display:flex;justify-content:space-between;gap:10px;align-items:center}
+.qtitle{font-weight:750}
+.level{font-size:11px;background:#edf3fb;color:#315e8d;padding:3px 9px;border-radius:20px;white-space:nowrap}
+.options{display:grid;gap:8px;margin-top:12px}
+.option{display:flex;gap:9px;align-items:flex-start;border:1px solid #dce4ee;border-radius:9px;padding:9px 11px;cursor:pointer}
+.option:hover{background:#f5f9ff;border-color:#8db6df}
+.option input{margin-top:6px;accent-color:#2463a6}
+.option.correct{background:#fff3c7;border:2px solid #e2b52b;color:#7c4b00;font-weight:700}
+.option.wrong{background:var(--red);border-color:#df9292;color:#a12d2d}
+.feedback{display:none;margin-top:10px;padding:10px 12px;border-radius:8px;font-weight:650}
+.feedback.show{display:block}.feedback.good{background:var(--green);color:#17643b}.feedback.bad{background:var(--red);color:#a12d2d}
+.tfrow{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;padding:12px 8px;border-bottom:1px solid #edf0f5}
+.tfcontrols{display:flex;gap:12px;white-space:nowrap}
+.tfrow.correct{background:#fff3c7;color:#7c4b00;border-radius:8px;font-weight:700}
+.tfrow.wrong{background:var(--red);color:#a12d2d;border-radius:8px}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+button{border:0;border-radius:9px;padding:10px 16px;font-weight:750;cursor:pointer;font-size:14px}
+.check{background:#205f9f;color:white}.reset{background:#eaf0f7;color:#31516f}
+button:hover{filter:brightness(.96)}
+.score{display:none;margin-top:14px;padding:14px;background:#edf5ff;border-radius:10px;color:#1d4f80;font-weight:800}
+footer{text-align:center;color:var(--muted);font-size:13px;padding:18px}
+@media(max-width:720px){.grid,.portgrid{grid-template-columns:1fr}.panel{padding:17px}nav{position:static}.tfrow{grid-template-columns:1fr}.tfcontrols{padding-left:4px}}
+</style>
+</head>
+<body>
+<header>
+ <span class="tag">TIN HỌC 11 · KẾT NỐI TRI THỨC VỚI CUỘC SỐNG</span>
+ <h1>BÀI 5. KẾT NỐI MÁY TÍNH<br>VỚI CÁC THIẾT BỊ SỐ</h1>
+ <p>Hệ thống hóa kiến thức · Tìm hiểu cổng kết nối · Luyện tập tương tác</p>
+</header>
+<main class="wrap">
+<nav>
+ <a href="#devices">01. Thiết bị vào – ra</a>
+ <a href="#specs">02. Thông số</a>
+ <a href="#ports">03. Cổng kết nối</a>
+ <a href="#connect">04. Cách kết nối</a>
+ <a href="#apply">05. Vận dụng</a>
+ <a href="#practice">Luyện tập</a>
+</nav>
+
+<section class="panel" id="devices">
+<h2 class="section"><span class="num">01</span> Thiết bị vào – ra thông dụng</h2>
+<div class="grid">
+ <article class="device"><span class="pill">THIẾT BỊ VÀO</span><h3>Bàn phím</h3><p>Dùng để nhập dữ liệu, kí tự và lệnh vào máy tính.</p></article>
+ <article class="device"><span class="pill">THIẾT BỊ VÀO</span><h3>Chuột</h3><p>Dùng để di chuyển con trỏ, chỉ định và lựa chọn đối tượng trên màn hình.</p></article>
+ <article class="device"><span class="pill">THIẾT BỊ RA</span><h3>Màn hình</h3><p>Dùng để hiển thị văn bản, hình ảnh và nội dung từ máy tính.</p></article>
+ <article class="device"><span class="pill">THIẾT BỊ RA</span><h3>Máy in</h3><p>Dùng để in nội dung từ máy tính ra giấy.</p></article>
+</div>
+<div class="note"><b>Ghi nhớ:</b> Bàn phím, chuột là thiết bị vào; màn hình, máy in là thiết bị ra. Các thiết bị có thể kết nối có dây hoặc không dây.</div>
+</section>
+
+<section class="panel" id="specs">
+<h2 class="section"><span class="num">02</span> Thông số kỹ thuật cơ bản</h2>
+<table>
+<tr><th>Thiết bị</th><th>Thông số</th><th>Ý nghĩa</th></tr>
+<tr><td rowspan="4"><b>Màn hình</b></td><td>Kích thước</td><td>Độ dài đường chéo, tính bằng inch.</td></tr>
+<tr><td>Độ phân giải</td><td>Số điểm ảnh ngang và dọc.</td></tr>
+<tr><td>Tần số quét</td><td>Số lần hiển thị hình ảnh mỗi giây (Hz).</td></tr>
+<tr><td>Thời gian phản hồi</td><td>Thời gian điểm ảnh chuyển đổi màu.</td></tr>
+<tr><td rowspan="4"><b>Máy in</b></td><td>Kích thước giấy</td><td>Khổ giấy máy in hỗ trợ.</td></tr>
+<tr><td>Độ phân giải</td><td>Số điểm ảnh trên một inch (dpi).</td></tr>
+<tr><td>Tốc độ in</td><td>Số trang in trong một phút.</td></tr>
+<tr><td>Khả năng in màu</td><td>In đơn sắc hoặc in màu.</td></tr>
+</table>
+<div class="note"><b>Cần nhớ:</b> Màn hình có thông số tần số quét (Hz); máy in có tốc độ in (trang/phút).</div>
+</section>
+
+<section class="panel" id="ports">
+<h2 class="section"><span class="num">03</span> Các cổng kết nối</h2>
+<div class="portgrid">
+ <div class="port"><strong>VGA</strong><p>Truyền hình ảnh, không truyền âm thanh.</p></div>
+ <div class="port"><strong>HDMI</strong><p>Truyền tín hiệu số gồm cả hình ảnh và âm thanh.</p></div>
+ <div class="port"><strong>USB</strong><p>Cổng đa năng, dùng để kết nối và truyền dữ liệu với nhiều thiết bị.</p></div>
+ <div class="port"><strong>RJ45</strong><p>Dùng để kết nối máy tính với mạng có dây.</p></div>
+</div>
+<div class="note"><b>Mẹo nhớ:</b> VGA – hình ảnh; HDMI – hình ảnh và âm thanh; USB – đa năng; RJ45 – mạng.</div>
+</section>
+
+<section class="panel" id="connect">
+<h2 class="section"><span class="num">04</span> Kết nối với thiết bị số</h2>
+<div class="grid">
+ <div class="device"><h3>Kết nối có dây</h3><p>Dùng cáp phù hợp như USB, HDMI, VGA hoặc RJ45.</p></div>
+ <div class="device"><h3>Kết nối không dây</h3><p>Dùng Wi-Fi hoặc Bluetooth để kết nối, trao đổi dữ liệu.</p></div>
+</div>
+<h3>Quy trình kết nối</h3>
+<div class="flow"><span>Tìm hiểu tài liệu</span><b>→</b><span>Kiểm tra cổng</span><b>→</b><span>Chọn cách kết nối</span><b>→</b><span>Kết nối và kiểm tra</span></div>
+<ul>
+<li><b>Điện thoại – máy tính:</b> dùng cáp USB để sao chép hình ảnh.</li>
+<li><b>Điện thoại – loa:</b> kết nối qua Bluetooth để phát âm thanh.</li>
+</ul>
+</section>
+
+<section class="panel" id="apply">
+<h2 class="section"><span class="num">05</span> Vận dụng</h2>
+<div class="grid">
+ <article class="device"><span class="pill">THIẾT BỊ VÀO</span><h3>Máy quét</h3><p>Quét tài liệu giấy và chuyển thành tệp dữ liệu số trên máy tính.</p></article>
+ <article class="device"><span class="pill">THIẾT BỊ RA</span><h3>Máy chiếu</h3><p>Trình chiếu hình ảnh lên màn chiếu với kích thước lớn. Công nghệ: LCD, DLP, LED, laser.</p></article>
+</div>
+<h3>Kết nối máy tính với tivi</h3>
+<p>Có thể dùng HDMI, VGA, USB hoặc Wi-Fi tùy khả năng hỗ trợ của thiết bị.</p>
+</section>
+
+<section class="panel" id="practice">
+<h2 class="section"><span class="num">★</span> Luyện tập củng cố kiến thức</h2>
+<p>Chọn một đáp án cho mỗi câu. Nhấn <b>Kiểm tra toàn bộ bài</b> để xem kết quả và lời giải.</p>
+<div id="mcq"></div>
+<div class="question">
+ <div class="qhead"><div class="qtitle">Câu 6. Xác định các nhận định sau là Đúng hay Sai</div><span class="level">NB · TH · VD</span></div>
+ <p>Một học sinh muốn kết nối máy tính với các thiết bị số để trình chiếu bài học, sao chép dữ liệu và sử dụng mạng. Dựa vào kiến thức về các cổng kết nối, hãy xác định các nhận định sau:</p>
+ <div id="tf"></div>
+ <div class="actions"><button class="check" onclick="checkTF()">Kiểm tra câu 6</button><button class="reset" onclick="resetTF()">Làm lại câu 6</button></div>
+ <div class="feedback" id="tfFeedback"></div>
+</div>
+<div class="actions"><button class="check" onclick="checkAll()">Kiểm tra toàn bộ bài</button><button class="reset" onclick="resetAll()">Làm lại tất cả</button></div>
+<div class="score" id="score"></div>
+</section>
+</main>
+<footer>Tài liệu ôn tập Bài 5 – Tin học 11, xây dựng theo bài giảng PowerPoint và giáo án PDF do giáo viên cung cấp.</footer>
+
+<script>
+const questions=[
+ {q:"Câu 1. (Nhận biết) Trong các thiết bị sau, thiết bị nào được sử dụng để nhập dữ liệu và kí tự vào máy tính?",a:["Màn hình","Máy in","Bàn phím","Loa"],k:2,why:"Bàn phím là thiết bị vào, dùng để nhập dữ liệu, kí tự và lệnh vào máy tính."},
+ {q:"Câu 2. (Nhận biết) Cổng kết nối nào có khả năng truyền đồng thời tín hiệu hình ảnh và âm thanh từ máy tính đến màn hình hoặc tivi?",a:["VGA","HDMI","RJ45","Cổng âm thanh"],k:1,why:"HDMI truyền tín hiệu số, bao gồm cả hình ảnh và âm thanh."},
+ {q:"Câu 3. (Thông hiểu) Một người muốn kết nối máy tính với mạng có dây thông qua cáp mạng. Người đó thường sử dụng cổng nào?",a:["USB Type-A","VGA","HDMI","RJ45"],k:3,why:"RJ45 là cổng mạng, dùng để kết nối thiết bị với mạng có dây."},
+ {q:"Câu 4. (Vận dụng) Khi cần sao chép ảnh từ điện thoại thông minh sang máy tính bằng dây cáp, phương thức kết nối nào phù hợp nhất theo bài học?",a:["Kết nối bằng cáp USB tương thích","Dùng cổng VGA để truyền ảnh","Dùng cổng RJ45 trực tiếp","Dùng cáp HDMI để sao chép tệp"],k:0,why:"Bài học nêu việc kết nối điện thoại với máy tính qua USB để lưu hình ảnh."},
+ {q:"Câu 5. (Vận dụng) Khi lựa chọn màn hình, thông số nào cho biết số lần màn hình hiển thị hình ảnh trong một giây?",a:["Kích thước màn hình","Độ sâu màu","Tần số quét","Thời gian phản hồi"],k:2,why:"Tần số quét cho biết số lần hiển thị hình ảnh trong một giây và được tính bằng Hz."}
+];
+const mcq=document.getElementById("mcq");
+questions.forEach((q,i)=>{
+ const box=document.createElement("div");box.className="question";box.id="q"+i;
+ box.innerHTML=`<div class="qhead"><div class="qtitle">${q.q}</div><span class="level">${["NB","NB","TH","VD","VD"][i]}</span></div><div class="options">${q.a.map((a,j)=>`<label class="option" id="q${i}o${j}"><input type="radio" name="q${i}" value="${j}"><span>${"ABCD"[j]}. ${a}</span></label>`).join("")}</div><div class="feedback" id="f${i}"></div>`;
+ mcq.appendChild(box);
+});
+const tfItems=[
+ ["a) Bàn phím và chuột là những thiết bị vào của máy tính.",true],
+ ["b) Cổng VGA có thể truyền đồng thời cả hình ảnh và âm thanh.",false],
+ ["c) Cổng HDMI truyền tín hiệu số, bao gồm hình ảnh và âm thanh.",true],
+ ["d) Cổng RJ45 thường được sử dụng để kết nối máy tính với mạng có dây.",true]
+];
+const tf=document.getElementById("tf");
+tfItems.forEach((item,i)=>{
+ const row=document.createElement("div");row.className="tfrow";row.id="tf"+i;
+ row.innerHTML=`<div>${item[0]}</div><div class="tfcontrols"><label><input type="radio" name="tf${i}" value="true"> Đúng</label><label><input type="radio" name="tf${i}" value="false"> Sai</label></div>`;
+ tf.appendChild(row);
+});
+function sound(ok){try{const C=window.AudioContext||window.webkitAudioContext;if(!C)return;const c=new C(),o=c.createOscillator(),g=c.createGain();o.connect(g);g.connect(c.destination);o.type="sine";o.frequency.setValueAtTime(ok?660:220,c.currentTime);if(ok)o.frequency.setValueAtTime(880,c.currentTime+.12);g.gain.setValueAtTime(.001,c.currentTime);g.gain.exponentialRampToValueAtTime(.12,c.currentTime+.025);g.gain.exponentialRampToValueAtTime(.001,c.currentTime+.28);o.start();o.stop(c.currentTime+.29);o.onended=()=>c.close()}catch(e){}}
+function checkQuestion(i){
+ const q=questions[i],chosen=document.querySelector(`input[name="q${i}"]:checked`),f=document.getElementById("f"+i);
+ document.querySelectorAll(`#q${i} .option`).forEach((el,j)=>{el.classList.remove("correct","wrong");if(j===q.k)el.classList.add("correct");if(chosen&&j===Number(chosen.value)&&j!==q.k)el.classList.add("wrong")});
+ const ok=!!chosen&&Number(chosen.value)===q.k;f.className="feedback show "+(ok?"good":"bad");
+ f.textContent=ok?"✓ Chính xác! "+q.why:chosen?"✗ Chưa đúng. Đáp án đúng là "+ "ABCD"[q.k]+". "+q.why:"Em chưa chọn đáp án. Đáp án đúng là "+ "ABCD"[q.k]+". "+q.why;
+ return ok;
+}
+function checkTF(){
+ let count=0;
+ tfItems.forEach((item,i)=>{const chosen=document.querySelector(`input[name="tf${i}"]:checked`),row=document.getElementById("tf"+i);row.classList.remove("correct","wrong");if(chosen&&(chosen.value==="true")===item[1]){count++;row.classList.add("correct")}else row.classList.add("wrong")});
+ const f=document.getElementById("tfFeedback");f.className="feedback show "+(count===4?"good":"bad");f.textContent=`Em trả lời đúng ${count}/4 ý. Đáp án: a) Đúng; b) Sai; c) Đúng; d) Đúng.`;return count;
+}
+function checkAll(){
+ let total=0;questions.forEach((q,i)=>{if(checkQuestion(i))total++});total+=checkTF();
+ const s=document.getElementById("score");s.style.display="block";s.textContent=`Kết quả: ${total}/9 ý đúng. `+(total>=8?"Rất tốt!":total>=5?"Em hãy xem lại những câu chưa đúng nhé.":"Hãy đọc lại phần kiến thức và thử lại nhé.");sound(total>=8);
+}
+function resetTF(){tfItems.forEach((_,i)=>{document.querySelectorAll(`input[name="tf${i}"]`).forEach(x=>x.checked=false);document.getElementById("tf"+i).classList.remove("correct","wrong")});const f=document.getElementById("tfFeedback");f.className="feedback";f.textContent=""}
+function resetAll(){questions.forEach((_,i)=>{document.querySelectorAll(`input[name="q${i}"]`).forEach(x=>x.checked=false);document.querySelectorAll(`#q${i} .option`).forEach(x=>x.classList.remove("correct","wrong"));const f=document.getElementById("f"+i);f.className="feedback";f.textContent=""});resetTF();document.getElementById("score").style.display="none"}
+</script>
+</body>
+</html>

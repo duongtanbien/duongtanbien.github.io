@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tin học 11 - Bài 13: Cơ sở dữ liệu quan hệ</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f8fb;color:#263548;font:16px/1.6 "Segoe UI",Arial,sans-serif}
+header{background:linear-gradient(120deg,#16466c,#159c9a);color:white;text-align:center;padding:35px 16px}
+header h1{font-size:clamp(26px,4vw,38px);margin:10px 0}header p{margin:0;color:#e4f7f8}
+main{max-width:950px;margin:22px auto;padding:0 15px 35px}
+nav{background:white;border:1px solid #dce7ef;border-radius:12px;padding:12px;display:flex;gap:8px;flex-wrap:wrap}
+nav a{color:#16466c;text-decoration:none;font-weight:650;font-size:14px;padding:5px 8px}nav a:hover{background:#eaf5fc;border-radius:6px}
+section{background:white;border:1px solid #dce7ef;border-radius:15px;padding:22px;margin:17px 0;scroll-margin-top:12px}
+h2{color:#16466c;font-size:22px;margin:0 0 12px}h3{color:#287fb2;font-size:17px;margin:15px 0 5px}
+.note{background:#eff8ff;border-left:4px solid #287fb2;padding:10px 13px;border-radius:7px;margin:12px 0}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.item{background:#f8fbfd;border:1px solid #dce7ef;border-radius:10px;padding:12px}
+table{border-collapse:collapse;width:100%;font-size:14px;margin:10px 0}th,td{border:1px solid #dce7ef;padding:8px;text-align:left}th{background:#eaf3fa;color:#16466c}
+.scroll{overflow-x:auto}.scroll table{min-width:520px}
+.question{border:1px solid #dce7ef;border-radius:10px;padding:14px;margin:12px 0}
+.options{display:grid;gap:7px;margin-top:9px}.option{padding:8px 10px;border:1px solid #e0e8ef;border-radius:8px;cursor:pointer}.option:hover{background:#f2f8fc}
+.option.correct{background:#fff3cc;border:2px solid #d8ad28}.option.wrong{background:#fff0f0;border-color:#d88}
+.feedback{display:none;margin-top:8px;padding:8px;border-radius:7px}.feedback.show{display:block}.good{background:#e8f7ee;color:#17643b}.bad{background:#fff0f0;color:#a12d2d}
+.tfrow{padding:10px 4px;border-bottom:1px solid #edf0f5;display:flex;justify-content:space-between;gap:10px}.tfrow.correct{background:#fff3cc}.tfrow.wrong{background:#fff0f0}
+button{border:0;border-radius:8px;padding:10px 16px;font-weight:bold;cursor:pointer}.check{background:#205f9f;color:white}.reset{background:#eaf0f7;color:#31516f}.actions{display:flex;gap:9px;margin-top:15px;flex-wrap:wrap}
+#score{display:none;background:#edf5ff;color:#16466c;padding:12px;border-radius:8px;margin-top:12px;font-weight:bold}
+footer{text-align:center;color:#65758a;font-size:13px;padding:15px}
+@media(max-width:650px){.grid{grid-template-columns:1fr}section{padding:16px}.tfrow{display:block}.tfrow label{margin-right:12px}}
+</style></head>
+<body>
+<header><div>TIN HỌC 11 · KẾT NỐI TRI THỨC</div><h1>BÀI 13. CƠ SỞ DỮ LIỆU QUAN HỆ</h1><p>Tóm tắt kiến thức ngắn gọn và dễ hiểu</p></header>
+<main>
+<nav><a href="#khainiem">Khái niệm</a><a href="#ban-ghi">Bản ghi và trường</a><a href="#khoa">Các loại khóa</a><a href="#lienket">Liên kết dữ liệu</a><a href="#kieudl">Kiểu dữ liệu</a><a href="#luyentap">Luyện tập</a></nav>
+<section id="khainiem">
+<h2>1. Cơ sở dữ liệu quan hệ là gì?</h2>
+<div class="note"><b>CSDL quan hệ</b> là cơ sở dữ liệu lưu thông tin trong các bảng có liên kết với nhau.</div>
+<p>Ví dụ: CSDL âm nhạc có các bảng Nhạc sĩ, Ca sĩ, Bản nhạc và Bản thu âm.</p>
+<div class="grid">
+<div class="item"><b>Nhạc sĩ</b><br>Lưu mã và tên nhạc sĩ.</div>
+<div class="item"><b>Ca sĩ</b><br>Lưu mã và tên ca sĩ.</div>
+<div class="item"><b>Bản nhạc</b><br>Lưu mã bản nhạc, mã nhạc sĩ và tên bản nhạc.</div>
+<div class="item"><b>Bản thu âm</b><br>Lưu mã bản nhạc và mã ca sĩ thể hiện.</div>
+</div>
+</section>
+<section id="ban-ghi">
+<h2>2. Bản ghi và trường</h2>
+<div class="grid">
+<div class="item"><b>Bản ghi (Record)</b><br>Là một hàng trong bảng, chứa thông tin về một đối tượng.</div>
+<div class="item"><b>Trường (Field)</b><br>Là một cột trong bảng, thể hiện một thuộc tính của đối tượng.</div>
+</div>
+<div class="note">Ví dụ: Trong bảng Học sinh, “Họ tên”, “Ngày sinh” là các trường; dòng thông tin của một học sinh là một bản ghi.</div>
+</section>
+<section id="khoa">
+<h2>3. Khóa, khóa chính và khóa ngoài</h2>
+<p><b>Khóa:</b> Một trường hoặc nhóm trường dùng để phân biệt các bản ghi trong bảng.</p>
+<p><b>Khóa chính (Primary Key):</b> Là khóa được chọn để xác định duy nhất mỗi bản ghi. Chọn khóa có ít trường nhất.</p>
+<p><b>Khóa ngoài (Foreign Key):</b> Là trường ở bảng này đồng thời là khóa chính ở bảng khác, dùng để liên kết hai bảng.</p>
+<table><tr><th>Bảng</th><th>Khóa chính</th><th>Khóa ngoài</th></tr>
+<tr><td>Nhạc sĩ</td><td>Aid</td><td>Không có trong ví dụ</td></tr>
+<tr><td>Ca sĩ</td><td>Sid</td><td>Không có trong ví dụ</td></tr>
+<tr><td>Bản nhạc</td><td>Mid</td><td>Aid</td></tr>
+<tr><td>Bản thu âm</td><td>Mid + Sid</td><td>Mid và Sid</td></tr></table>
+<div class="note">Mẹo nhớ: Khóa chính nhận diện bản ghi trong bảng; khóa ngoài giúp nối bảng này với bảng khác.</div>
+</section>
+<section id="lienket">
+<h2>4. Liên kết dữ liệu</h2>
+<p>Liên kết dữ liệu là dùng khóa ngoài để ghép thông tin từ các bảng với nhau.</p>
+<p>Ví dụ: Dùng mã Aid trong bảng Bản nhạc để tìm tên nhạc sĩ ở bảng Nhạc sĩ.</p>
+<p>Liên kết các bảng giúp:</p>
+<ul><li>Hạn chế lưu thông tin trùng lặp.</li><li>Dễ tìm kiếm thông tin.</li><li>Đảm bảo dữ liệu nhất quán và chính xác khi cập nhật.</li></ul>
+</section>
+<section id="kieudl">
+<h2>5. Các trường và kiểu dữ liệu</h2>
+<p>Mỗi trường cần chọn kiểu dữ liệu phù hợp với thông tin lưu trữ.</p>
+<table><tr><th>Trường</th><th>Ví dụ dữ liệu</th><th>Kiểu dữ liệu</th></tr>
+<tr><td>Họ tên</td><td>Nguyễn Văn An</td><td>Văn bản</td></tr>
+<tr><td>Ngày sinh</td><td>17/10/2005</td><td>Ngày tháng</td></tr>
+<tr><td>Điểm</td><td>8,5</td><td>Số</td></tr>
+<tr><td>Số báo danh</td><td>A1001</td><td>Văn bản</td></tr></table>
+<p>Chọn đúng kiểu dữ liệu giúp tiết kiệm dung lượng và hạn chế nhập dữ liệu sai.</p>
+</section>
+<section id="luyentap">
+<h2>6. Luyện tập</h2>
+<p>Chọn đáp án đúng. Nhấn <b>Chấm bài</b> để xem kết quả.</p>
+<div id="mcq"></div>
+<h3>Đúng hay sai?</h3><div id="tf"></div>
+<div class="actions"><button class="check" onclick="grade()">Chấm bài</button><button class="reset" onclick="resetQuiz()">Làm lại</button></div><div id="score"></div>
+</section>
+<footer>Tin học 11 – Bài 13: Cơ sở dữ liệu quan hệ</footer>
+</main>
+<script>
+const qs=[
+["CSDL quan hệ lưu dữ liệu chủ yếu dưới dạng nào?",["Các bảng có liên kết","Những hình ảnh riêng lẻ","Một tệp văn bản","Các trang trình chiếu"],0],
+["Bản ghi là thành phần nào của bảng?",["Một cột dữ liệu","Một hàng dữ liệu","Tên của bảng","Một kiểu dữ liệu"],1],
+["Trường trong bảng tương ứng với thành phần nào?",["Một cột dữ liệu","Một hàng dữ liệu","Một bảng dữ liệu","Một khóa ngoài"],0],
+["Khóa chính có tác dụng gì?",["Trang trí bảng dữ liệu","Nhận diện duy nhất bản ghi","Lưu trữ hình ảnh","Sắp xếp các bảng"],1],
+["Khóa ngoài được dùng để làm gì?",["Liên kết các bảng","Xóa các bản ghi","Đổi tên trường","Sao lưu dữ liệu"],0],
+["Bảng HOCSINH có trường MaLop làm khóa ngoài liên kết với bảng LOP. MaLop cần tham chiếu đến trường nào trong bảng LOP?",["Trường TenLop","Trường MaLop là khóa chính","Trường HoTenGVCN","Trường địa chỉ lớp"],1]
+];
+const tfLead = "Một trường học xây dựng cơ sở dữ liệu quan hệ để quản lí học sinh. CSDL có bảng LOP lưu mã lớp và tên lớp; bảng HOCSINH lưu mã học sinh, họ tên và mã lớp. Dựa vào kiến thức về bản ghi, trường, khóa và kiểu dữ liệu, hãy xác định các nhận định sau là Đúng hay Sai:";
+const tfs=[
+["a) (Nhận biết) Mỗi hàng dữ liệu trong một bảng được gọi là một bản ghi.",true,"Nhận biết"],
+["b) (Thông hiểu) Trường MaLop trong bảng HOCSINH không thể dùng làm khóa ngoài để liên kết với bảng LOP.",false,"Thông hiểu"],
+["c) (Vận dụng) Muốn tìm tên lớp của một học sinh, có thể dùng MaLop để đối chiếu với bảng LOP.",true,"Vận dụng"],
+["d) (Vận dụng cao) Có thể bỏ qua việc chọn kiểu dữ liệu cho các trường vì kiểu dữ liệu không ảnh hưởng đến dữ liệu nhập vào.",false,"Vận dụng cao"]
+];
+qs.forEach((q,i)=>{let d=document.createElement("div");d.className="question";d.innerHTML=`<b>Câu ${i+1}. ${q[0]}</b><div class="options">${q[1].map((a,j)=>`<label class="option" data-q="${i}" data-a="${j}"><input type="radio" name="q${i}" value="${j}"> ${String.fromCharCode(65+j)}. ${a}</label>`).join("")}</div><div class="feedback" id="fb${i}"></div>`;mcq.appendChild(d)});
+tf.innerHTML=`<div class="note"><b>Tình huống:</b> ${tfLead}</div>`;
+tfs.forEach((q,i)=>{let d=document.createElement("div");d.className="tfrow";d.id="tf"+i;d.innerHTML=`<span>${q[0]}</span><span><label><input type="radio" name="t${i}" value="true"> Đúng</label> <label><input type="radio" name="t${i}" value="false"> Sai</label></span>`;tf.appendChild(d)});
+function grade(){let s=0,total=qs.length+tfs.length;qs.forEach((q,i)=>{let c=document.querySelector(`input[name="q${i}"]:checked`),f=document.getElementById("fb"+i);document.querySelectorAll(`[data-q="${i}"]`).forEach(e=>{e.classList.remove("correct","wrong");if(+e.dataset.a===q[2])e.classList.add("correct");if(c&&+e.dataset.a===+c.value&&+c.value!==q[2])e.classList.add("wrong")});if(c&&+c.value===q[2]){s++;f.className="feedback show good";f.textContent="Chính xác!"}else{f.className="feedback show bad";f.textContent="Đáp án đúng: "+String.fromCharCode(65+q[2])+". "+q[1][q[2]]}});
+tfs.forEach((q,i)=>{let c=document.querySelector(`input[name="t${i}"]:checked`),e=document.getElementById("tf"+i);e.classList.remove("correct","wrong");if(c&&c.value===String(q[1])){s++;e.classList.add("correct")}else e.classList.add("wrong");let old=e.querySelector("small");if(old)old.remove();let m=document.createElement("small");m.textContent=" — Đáp án: "+(q[1]?"Đúng":"Sai");e.appendChild(m)});
+let z=document.getElementById("score");z.style.display="block";z.textContent=`Kết quả: ${s}/${total} câu đúng.`}
+function resetQuiz(){document.querySelectorAll("#luyentap input").forEach(e=>e.checked=false);document.querySelectorAll(".option").forEach(e=>e.classList.remove("correct","wrong"));document.querySelectorAll(".feedback").forEach(e=>{e.className="feedback";e.textContent=""});document.querySelectorAll(".tfrow").forEach(e=>{e.classList.remove("correct","wrong");let m=e.querySelector("small");if(m)m.remove()});document.getElementById("score").style.display="none"}
+</script></body></html>

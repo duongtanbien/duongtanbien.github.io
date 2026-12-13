@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bài 7 - Thực hành tìm kiếm thông tin trên Internet | Tin học 11</title>
+<style>
+:root{--navy:#17466b;--blue:#2377ad;--ink:#263548;--muted:#64748b;--line:#dce7ef;--bg:#f3f8fb;--paper:#fff;--pale:#eaf5fc;--gold:#fff3c4;--green:#e8f7ee;--red:#fff0f0;--shadow:0 8px 25px #17365d12}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.68 "Segoe UI",Arial,sans-serif}
+header{background:linear-gradient(125deg,#123c60,#2584b7);color:#fff;text-align:center;padding:42px 18px 36px}
+header .tag{display:inline-block;border:1px solid #ffffff80;border-radius:30px;padding:4px 14px;font-size:12px;letter-spacing:.08em}
+header h1{max-width:950px;margin:14px auto 8px;font-size:clamp(27px,4vw,42px);line-height:1.2}
+header p{margin:0;color:#e5f4ff}.wrap{max-width:1100px;margin:24px auto;padding:0 18px 48px}
+nav{position:sticky;top:0;z-index:5;background:#ffffffed;backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:14px;padding:10px 12px;display:flex;gap:7px;flex-wrap:wrap;box-shadow:var(--shadow)}
+nav a{color:var(--navy);text-decoration:none;font-size:13px;font-weight:700;padding:6px 10px;border-radius:8px}nav a:hover{background:var(--pale)}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:17px;padding:24px;margin:20px 0;box-shadow:var(--shadow);scroll-margin-top:85px}
+h2.section{display:flex;align-items:center;gap:12px;color:var(--navy);font-size:23px;margin:0 0 16px}
+.num{display:grid;place-items:center;flex:0 0 38px;height:38px;border-radius:11px;background:#e5f2fb;color:var(--blue);font-weight:800}
+h3{color:#205d8b;margin:17px 0 7px;font-size:18px}p{margin:8px 0}ul,ol{padding-left:23px}li{margin:5px 0}
+.note{border-left:4px solid #398bc0;background:#eff8ff;padding:11px 14px;border-radius:8px;margin:13px 0}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.tile{border:1px solid var(--line);border-radius:13px;padding:15px;background:#fbfdff}.tile h3{margin:0 0 5px}
+.pill{display:inline-block;background:#e8f3fc;color:#245e8d;padding:2px 9px;border-radius:20px;font-size:12px;font-weight:750}
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:14px}
+th,td{border:1px solid var(--line);padding:9px 10px;text-align:left;vertical-align:top}th{background:#eaf3fa;color:#1b4d73}
+.flow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:12px 0}
+.flow span{background:#edf6fc;border:1px solid #d7e9f5;padding:8px 11px;border-radius:9px;font-weight:650}.flow b{color:#7292aa}
+.example{background:#f6faff;border:1px dashed #9bbbd5;border-radius:10px;padding:12px;margin:10px 0}
+kbd{background:#e9eef4;border:1px solid #d5dce5;border-radius:5px;padding:2px 6px;font-family:Consolas,monospace}
+.question{border:1px solid var(--line);border-radius:13px;padding:17px;margin:14px 0;background:#fff}
+.qhead{display:flex;justify-content:space-between;gap:10px;align-items:center}.qtitle{font-weight:750}
+.level{font-size:11px;background:#edf3fb;color:#315e8d;padding:3px 9px;border-radius:20px;white-space:nowrap}
+.options{display:grid;gap:8px;margin-top:12px}
+.option{display:flex;gap:9px;align-items:flex-start;border:1px solid #dce4ee;border-radius:9px;padding:9px 11px;cursor:pointer}
+.option:hover{background:#f5f9ff;border-color:#8db6df}.option input{margin-top:6px;accent-color:#2463a6}
+.option.correct{background:#fff3c7;border:2px solid #e2b52b;color:#7c4b00;font-weight:700}.option.wrong{background:var(--red);border-color:#df9292;color:#a12d2d}
+.feedback{display:none;margin-top:10px;padding:10px 12px;border-radius:8px;font-weight:650}
+.feedback.show{display:block}.feedback.good{background:var(--green);color:#17643b}.feedback.bad{background:var(--red);color:#a12d2d}
+.tfrow{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;padding:12px 8px;border-bottom:1px solid #edf0f5}
+.tfcontrols{display:flex;gap:12px;white-space:nowrap}.tfrow.correct{background:#fff3c7;color:#7c4b00;border-radius:8px;font-weight:700}.tfrow.wrong{background:var(--red);color:#a12d2d}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+button{border:0;border-radius:9px;padding:10px 16px;font-weight:750;cursor:pointer;font-size:14px}
+.check{background:#205f9f;color:white}.reset{background:#eaf0f7;color:#31516f}button:hover{filter:brightness(.96)}
+.score{display:none;margin-top:14px;padding:14px;background:#edf5ff;border-radius:10px;color:#1d4f80;font-weight:800}
+footer{text-align:center;color:var(--muted);font-size:13px;padding:18px}
+@media(max-width:720px){.grid{grid-template-columns:1fr}.panel{padding:17px}nav{position:static}.tfrow{grid-template-columns:1fr}.tfcontrols{padding-left:4px}}
+</style>
+</head>
+<body>
+<header>
+ <span class="tag">TIN HỌC 11 · KẾT NỐI TRI THỨC VỚI CUỘC SỐNG</span>
+ <h1>BÀI 7. THỰC HÀNH TÌM KIẾM<br>THÔNG TIN TRÊN INTERNET</h1>
+ <p>Tóm tắt kiến thức · Thao tác tìm kiếm · Luyện tập tương tác</p>
+</header>
+<main class="wrap">
+<nav>
+ <a href="#keyword">01. Tìm bằng từ khóa</a>
+ <a href="#voice">02. Tìm bằng giọng nói</a>
+ <a href="#tips">03. Thủ thuật tìm kiếm</a>
+ <a href="#engines">04. Máy tìm kiếm</a>
+ <a href="#practice">05. Thực hành</a>
+ <a href="#quiz">Luyện tập</a>
+</nav>
+
+<section class="panel" id="keyword">
+<h2 class="section"><span class="num">01</span> Tìm kiếm thông tin bằng từ khóa</h2>
+<p><b>Máy tìm kiếm</b> là công cụ giúp tìm thông tin trên Internet theo yêu cầu của người dùng. Ví dụ: Google, Bing, Yahoo, Cốc Cốc.</p>
+<h3>Các bước tìm kiếm</h3>
+<div class="flow"><span>1. Mở máy tìm kiếm</span><b>→</b><span>2. Nhập từ khóa</span><b>→</b><span>3. Đọc kết quả</span></div>
+<ul>
+<li>Chọn từ khóa ngắn gọn, đúng trọng tâm và đúng chính tả.</li>
+<li>Dùng từ khóa cụ thể để thu hẹp kết quả, tránh nhập câu quá dài hoặc không rõ ý.</li>
+<li>Đọc và đối chiếu kết quả từ các nguồn phù hợp; không mặc nhiên cho rằng mọi thông tin trên Internet đều chính xác.</li>
+</ul>
+<div class="note"><b>Ghi nhớ:</b> Từ khóa phù hợp giúp tìm thông tin nhanh và chính xác hơn.</div>
+</section>
+
+<section class="panel" id="voice">
+<h2 class="section"><span class="num">02</span> Tìm kiếm bằng giọng nói</h2>
+<p>Có thể dùng micro để đọc từ khóa thay vì gõ bàn phím. Cách này cần thiết bị có micro và công cụ tìm kiếm được cấp quyền sử dụng micro.</p>
+<h3>Các bước thực hiện</h3>
+<ol>
+<li>Mở công cụ tìm kiếm.</li>
+<li>Chọn biểu tượng tìm kiếm bằng giọng nói và đọc từ khóa.</li>
+<li>Kiểm tra từ khóa được nhận dạng tự động; nếu chưa đúng, thực hiện lại.</li>
+<li>Đọc kết quả tìm thấy.</li>
+</ol>
+<div class="note"><b>Lưu ý:</b> Nói rõ ràng, kiểm tra lại nội dung được nhận dạng trước khi xem kết quả.</div>
+</section>
+
+<section class="panel" id="tips">
+<h2 class="section"><span class="num">03</span> Một số thủ thuật tìm kiếm</h2>
+<table>
+<tr><th>Cụm từ / toán tử</th><th>Công dụng</th></tr>
+<tr><td><kbd>filetype:pdf</kbd></td><td>Tìm các tài liệu có định dạng PDF.</td></tr>
+<tr><td><kbd>related:</kbd></td><td>Tìm các trang web có nội dung liên quan đến một trang web.</td></tr>
+<tr><td><kbd>AROUND(n)</kbd></td><td>Tìm các từ hoặc cụm từ xuất hiện gần nhau, trong phạm vi khoảng n từ.</td></tr>
+</table>
+<div class="example"><b>Ví dụ:</b><br>
+<kbd>tin học 11 filetype:pdf</kbd> – tìm tài liệu PDF về Tin học 11.<br>
+<kbd>related:moet.gov.vn</kbd> – tìm các trang web liên quan đến trang được nêu.<br>
+<kbd>từ khóa 1 AROUND(3) từ khóa 2</kbd> – tìm nội dung có hai cụm từ ở gần nhau.
+</div>
+<div class="note">Có thể kết hợp từ khóa với tiêu chí tìm kiếm để thu hẹp kết quả và nâng cao hiệu quả tìm kiếm.</div>
+</section>
+
+<section class="panel" id="engines">
+<h2 class="section"><span class="num">04</span> Trải nghiệm và so sánh máy tìm kiếm</h2>
+<p>Một số máy tìm kiếm phổ biến trong bài học: <b>Google, Bing, Yahoo và Cốc Cốc</b>.</p>
+<p>Khi trải nghiệm, có thể so sánh các tiêu chí sau:</p>
+<table>
+<tr><th>Tiêu chí</th><th>Nội dung cần kiểm tra</th></tr>
+<tr><td>Tìm kiếm bằng giọng nói</td><td>Có hỗ trợ hay không?</td></tr>
+<tr><td>Phân loại kết quả</td><td>Có thể tìm tin tức, hình ảnh, video hay không?</td></tr>
+<tr><td>Tìm dạng tệp tin</td><td>Có hỗ trợ tìm kiếm theo định dạng tệp hay không?</td></tr>
+<tr><td>Tính năng bổ sung</td><td>Có bản đồ, tìm kiếm việc làm hoặc tính năng khác không?</td></tr>
+</table>
+<p>Không có máy tìm kiếm nào luôn cho kết quả giống nhau. Nên thử nhiều công cụ và đánh giá mức độ phù hợp với nhu cầu.</p>
+</section>
+
+<section class="panel" id="practice">
+<h2 class="section"><span class="num">05</span> Nội dung thực hành và vận dụng</h2>
+<h3>Thực hành trên máy tính và thiết bị thông minh</h3>
+<ol>
+<li>Dùng máy tìm kiếm để tra cứu thông tin theo từ khóa.</li>
+<li>Thử tìm kiếm bằng giọng nói nếu thiết bị có micro.</li>
+<li>Thử các tiêu chí <kbd>filetype:pdf</kbd>, <kbd>related:</kbd> và <kbd>AROUND(n)</kbd>.</li>
+<li>Thực hiện lại các nhiệm vụ trên điện thoại hoặc máy tính bảng; so sánh với kết quả trên máy tính.</li>
+</ol>
+<h3>Vận dụng: Tìm hiểu nghề nghiệp em yêu thích</h3>
+<p>Sử dụng tìm kiếm văn bản, hình ảnh và video để tìm hiểu:</p>
+<ul>
+<li>Học nghề đó ở đâu?</li>
+<li>Có thể làm việc ở những nơi nào, vị trí nào?</li>
+<li>Nhu cầu nghề nghiệp trong tương lai ra sao?</li>
+</ul>
+<div class="note"><b>Kỹ năng cần hình thành:</b> Tìm kiếm thông tin hiệu quả, lựa chọn nguồn phù hợp, kiểm tra độ tin cậy và sử dụng thông tin an toàn, hợp pháp.</div>
+</section>
+
+<section class="panel" id="quiz">
+<h2 class="section"><span class="num">★</span> Luyện tập củng cố kiến thức</h2>
+<p>Chọn một đáp án cho mỗi câu. Nhấn <b>Kiểm tra toàn bộ bài</b> để xem kết quả và lời giải.</p>
+<div id="mcq"></div>
+<div class="question">
+ <div class="qhead"><div class="qtitle">Câu 6. Xác định các nhận định sau là Đúng hay Sai</div><span class="level">NB · TH · VD</span></div>
+ <p>Dựa vào các thao tác và thủ thuật tìm kiếm thông tin trên Internet, hãy xác định các nhận định sau:</p>
+ <div id="tf"></div>
+ <div class="actions"><button class="check" onclick="checkTF()">Kiểm tra câu 6</button><button class="reset" onclick="resetTF()">Làm lại câu 6</button></div>
+ <div class="feedback" id="tfFeedback"></div>
+</div>
+<div class="actions"><button class="check" onclick="checkAll()">Kiểm tra toàn bộ bài</button><button class="reset" onclick="resetAll()">Làm lại tất cả</button></div>
+<div class="score" id="score"></div>
+</section>
+</main>
+<footer>Tài liệu ôn tập Bài 7 – Tin học 11, xây dựng theo giáo án PDF do giáo viên cung cấp.</footer>
+<script>
+const questions=[
+ {q:"Câu 1. (Nhận biết) Trong các công cụ sau, đâu là một máy tìm kiếm thông tin trên Internet?",a:["Google","Microsoft Word","Paint","File Explorer"],k:0,why:"Google là một máy tìm kiếm; Bing, Yahoo và Cốc Cốc cũng là các máy tìm kiếm được nêu trong bài."},
+ {q:"Câu 2. (Nhận biết) Khi tìm kiếm thông tin bằng cách gõ từ khóa, sau khi mở công cụ tìm kiếm, người dùng cần thực hiện thao tác nào?",a:["Tắt kết nối Internet","Nhập từ khóa vào ô tìm kiếm","Khởi động lại máy tính","Mở một tệp bất kỳ"],k:1,why:"Các bước cơ bản: mở công cụ tìm kiếm, nhập từ khóa, sau đó đọc kết quả."},
+ {q:"Câu 3. (Thông hiểu) Vì sao cần lựa chọn từ khóa ngắn gọn, đúng trọng tâm và đúng chính tả khi tìm kiếm?",a:["Để máy tính hoạt động nhanh hơn","Để giảm dung lượng ổ cứng","Để kết quả tìm kiếm phù hợp và nhanh hơn","Để không cần đọc kết quả"],k:2,why:"Từ khóa phù hợp giúp máy tìm kiếm trả về kết quả sát yêu cầu hơn."},
+ {q:"Câu 4. (Vận dụng) Muốn tìm tài liệu về Tin học 11 có định dạng PDF, cụm từ nào nên kết hợp với từ khóa?",a:["related:","filetype:pdf","AROUND(10)","image:"],k:1,why:"filetype:pdf được dùng để tìm các tệp có định dạng PDF."},
+ {q:"Câu 5. (Vận dụng) Khi tìm kiếm bằng giọng nói, sau khi đọc từ khóa, em cần làm gì nếu dòng từ khóa được nhận dạng chưa chính xác?",a:["Bỏ qua và mở kết quả đầu tiên","Tắt micro ngay lập tức","Kiểm tra và thực hiện lại thao tác đọc từ khóa","Xóa lịch sử trình duyệt"],k:2,why:"Bài học yêu cầu kiểm tra từ khóa được điền tự động; nếu chưa khớp thì thực hiện lại bước tìm bằng giọng nói."}
+];
+const mcq=document.getElementById("mcq");
+questions.forEach((q,i)=>{const box=document.createElement("div");box.className="question";box.id="q"+i;box.innerHTML=`<div class="qhead"><div class="qtitle">${q.q}</div><span class="level">${["NB","NB","TH","VD","VD"][i]}</span></div><div class="options">${q.a.map((a,j)=>`<label class="option" id="q${i}o${j}"><input type="radio" name="q${i}" value="${j}"><span>${"ABCD"[j]}. ${a}</span></label>`).join("")}</div><div class="feedback" id="f${i}"></div>`;mcq.appendChild(box)});
+const tfItems=[
+ ["a) Máy tìm kiếm có thể được sử dụng bằng cách nhập từ khóa từ bàn phím.",true],
+ ["b) Tìm kiếm bằng giọng nói không cần thiết bị có micro.",false],
+ ["c) Cụm từ filetype:pdf hỗ trợ tìm các tài liệu có định dạng PDF.",true],
+ ["d) Mọi thông tin tìm thấy trên Internet đều chắc chắn chính xác.",false]
+];
+const tf=document.getElementById("tf");
+tfItems.forEach((item,i)=>{const row=document.createElement("div");row.className="tfrow";row.id="tf"+i;row.innerHTML=`<div>${item[0]}</div><div class="tfcontrols"><label><input type="radio" name="tf${i}" value="true"> Đúng</label><label><input type="radio" name="tf${i}" value="false"> Sai</label></div>`;tf.appendChild(row)});
+function sound(ok){try{const C=window.AudioContext||window.webkitAudioContext;if(!C)return;const c=new C(),o=c.createOscillator(),g=c.createGain();o.connect(g);g.connect(c.destination);o.type="sine";o.frequency.setValueAtTime(ok?660:220,c.currentTime);if(ok)o.frequency.setValueAtTime(880,c.currentTime+.12);g.gain.setValueAtTime(.001,c.currentTime);g.gain.exponentialRampToValueAtTime(.12,c.currentTime+.025);g.gain.exponentialRampToValueAtTime(.001,c.currentTime+.28);o.start();o.stop(c.currentTime+.29);o.onended=()=>c.close()}catch(e){}}
+function checkQuestion(i){const q=questions[i],chosen=document.querySelector(`input[name="q${i}"]:checked`),f=document.getElementById("f"+i);document.querySelectorAll(`#q${i} .option`).forEach((el,j)=>{el.classList.remove("correct","wrong");if(j===q.k)el.classList.add("correct");if(chosen&&j===Number(chosen.value)&&j!==q.k)el.classList.add("wrong")});const ok=!!chosen&&Number(chosen.value)===q.k;f.className="feedback show "+(ok?"good":"bad");f.textContent=ok?"✓ Chính xác! "+q.why:chosen?"✗ Chưa đúng. Đáp án đúng là "+ "ABCD"[q.k]+". "+q.why:"Em chưa chọn đáp án. Đáp án đúng là "+ "ABCD"[q.k]+". "+q.why;return ok}
+function checkTF(){let count=0;tfItems.forEach((item,i)=>{const chosen=document.querySelector(`input[name="tf${i}"]:checked`),row=document.getElementById("tf"+i);row.classList.remove("correct","wrong");if(chosen&&(chosen.value==="true")===item[1]){count++;row.classList.add("correct")}else row.classList.add("wrong")});const f=document.getElementById("tfFeedback");f.className="feedback show "+(count===4?"good":"bad");f.textContent=`Em trả lời đúng ${count}/4 ý. Đáp án: a) Đúng; b) Sai; c) Đúng; d) Sai.`;return count}
+function checkAll(){let total=0;questions.forEach((q,i)=>{if(checkQuestion(i))total++});total+=checkTF();const s=document.getElementById("score");s.style.display="block";s.textContent=`Kết quả: ${total}/9 ý đúng. `+(total>=8?"Rất tốt!":total>=5?"Em hãy xem lại những câu chưa đúng nhé.":"Hãy đọc lại phần kiến thức và thử lại nhé.");sound(total>=8)}
+function resetTF(){tfItems.forEach((_,i)=>{document.querySelectorAll(`input[name="tf${i}"]`).forEach(x=>x.checked=false);document.getElementById("tf"+i).classList.remove("correct","wrong")});const f=document.getElementById("tfFeedback");f.className="feedback";f.textContent=""}
+function resetAll(){questions.forEach((_,i)=>{document.querySelectorAll(`input[name="q${i}"]`).forEach(x=>x.checked=false);document.querySelectorAll(`#q${i} .option`).forEach(x=>x.classList.remove("correct","wrong"));const f=document.getElementById("f"+i);f.className="feedback";f.textContent=""});resetTF();document.getElementById("score").style.display="none"}
+</script>
+</body>
+</html>

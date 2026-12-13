@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tin học 11 - Bài 10: Lưu trữ dữ liệu và khai thác thông tin phục vụ quản lí</title>
+<style>
+:root{--blue:#174d78;--blue2:#287fb2;--ink:#263548;--muted:#64748b;--line:#dce7ef;--bg:#f3f8fb;--pale:#eaf5fc;--gold:#fff3c9;--green:#e8f7ee;--red:#fff0f0}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.68 "Segoe UI",Arial,sans-serif}
+header{background:linear-gradient(125deg,#123c60,#2584b7);color:#fff;text-align:center;padding:42px 18px 36px}
+header .tag{display:inline-block;border:1px solid #ffffff80;border-radius:30px;padding:4px 14px;font-size:12px;letter-spacing:.08em}
+header h1{max-width:1000px;margin:14px auto 8px;font-size:clamp(26px,4vw,41px);line-height:1.22}
+header p{margin:0;color:#e5f4ff}
+.wrap{max-width:1100px;margin:24px auto;padding:0 18px 45px}
+nav{position:sticky;top:0;z-index:5;background:#ffffffed;backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:14px;padding:10px 12px;display:flex;gap:7px;flex-wrap:wrap;box-shadow:0 8px 25px #17365d12}
+nav a{color:var(--blue);text-decoration:none;font-size:13px;font-weight:700;padding:6px 10px;border-radius:8px}nav a:hover{background:var(--pale)}
+.panel{background:#fff;border:1px solid var(--line);border-radius:17px;padding:24px;margin:20px 0;box-shadow:0 8px 25px #17365d0c;scroll-margin-top:85px}
+h2.section{display:flex;align-items:center;gap:12px;color:#17466b;font-size:23px;margin:0 0 16px}
+.num{display:grid;place-items:center;flex:0 0 38px;height:38px;border-radius:11px;background:#e5f2fb;color:var(--blue2);font-weight:800}
+h3{color:#205d8b;margin:17px 0 7px;font-size:18px}p{margin:8px 0}ul,ol{padding-left:23px}li{margin:5px 0}
+.note{border-left:4px solid #398bc0;background:#eff8ff;padding:11px 14px;border-radius:8px;margin:13px 0}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.tile{border:1px solid var(--line);border-radius:13px;padding:15px;background:#fbfdff}.tile h3{margin:0 0 5px}
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:14px}th,td{border:1px solid var(--line);padding:9px 10px;text-align:left;vertical-align:top}th{background:#eaf3fa;color:#1b4d73}
+.flow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:13px 0}.flow span{background:#edf6fc;border:1px solid #d7e9f5;padding:9px 12px;border-radius:9px;font-weight:700}.flow b{color:#7292aa}
+.crud{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0}
+.crud div{background:#f2f8fc;border:1px solid #dceaf4;border-radius:12px;padding:14px;text-align:center}
+.crud strong{display:block;font-size:25px;color:#287fb2}.crud b{display:block;color:#174d78}
+.question{border:1px solid var(--line);border-radius:13px;padding:17px;margin:14px 0;background:#fff}
+.qhead{display:flex;justify-content:space-between;gap:10px;align-items:center}.qtitle{font-weight:750}
+.level{font-size:11px;background:#edf3fb;color:#315e8d;padding:3px 9px;border-radius:20px;white-space:nowrap}
+.options{display:grid;gap:8px;margin-top:12px}
+.option{display:flex;gap:9px;align-items:flex-start;border:1px solid #dce4ee;border-radius:9px;padding:9px 11px;cursor:pointer}
+.option:hover{background:#f5f9ff;border-color:#8db6df}.option input{margin-top:6px;accent-color:#2463a6}
+.option.correct{background:#fff3c7;border:2px solid #e2b52b;color:#7c4b00;font-weight:700}
+.option.wrong{background:var(--red);border-color:#df9292;color:#a12d2d}
+.feedback{display:none;margin-top:10px;padding:10px 12px;border-radius:8px;font-weight:650}
+.feedback.show{display:block}.feedback.good{background:var(--green);color:#17643b}.feedback.bad{background:var(--red);color:#a12d2d}
+.tfrow{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;padding:12px 8px;border-bottom:1px solid #edf0f5}
+.tfcontrols{display:flex;gap:12px;white-space:nowrap}.tfrow.correct{background:#fff3c7;color:#7c4b00;border-radius:8px;font-weight:700}.tfrow.wrong{background:var(--red);color:#a12d2d}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+button{border:0;border-radius:9px;padding:10px 16px;font-weight:750;cursor:pointer;font-size:14px}
+.check{background:#205f9f;color:white}.reset{background:#eaf0f7;color:#31516f}button:hover{filter:brightness(.96)}
+.score{display:none;margin-top:14px;padding:14px;background:#edf5ff;border-radius:10px;color:#1d4f80;font-weight:800}
+footer{text-align:center;color:var(--muted);font-size:13px;padding:18px}
+@media(max-width:720px){.grid{grid-template-columns:1fr}.crud{grid-template-columns:repeat(2,1fr)}.panel{padding:17px}nav{position:static}.tfrow{grid-template-columns:1fr}.tfcontrols{padding-left:4px}}
+</style>
+</head>
+<body>
+<header>
+ <span class="tag">TIN HỌC 11 · KẾT NỐI TRI THỨC VỚI CUỘC SỐNG</span>
+ <h1>BÀI 10. LƯU TRỮ DỮ LIỆU VÀ KHAI THÁC<br>THÔNG TIN PHỤC VỤ QUẢN LÍ</h1>
+ <p>Tóm tắt kiến thức · Ví dụ quản lí · Luyện tập tương tác</p>
+</header>
+<main class="wrap">
+<nav>
+ <a href="#management">01. Công việc quản lí</a><a href="#operations">02. Công việc với dữ liệu</a>
+ <a href="#storage">03. Lưu trữ dữ liệu</a><a href="#example">04. Ví dụ sổ điểm</a>
+ <a href="#automatic">05. Thu thập tự động</a><a href="#practice">06. Luyện tập</a><a href="#quiz">Kiểm tra</a>
+</nav>
+
+<section class="panel" id="management">
+<h2 class="section"><span class="num">01</span> Công việc quản lí trong thực tế</h2>
+<p>Công việc quản lí rất đa dạng, xuất hiện ở cơ quan, tổ chức và nhiều hoạt động trong đời sống.</p>
+<div class="grid">
+ <div class="tile"><h3>Ở cơ quan, tổ chức</h3><p>Quản lí nhân viên, tài chính, thiết bị, sản xuất và nhân sự.</p></div>
+ <div class="tile"><h3>Trong giao thông</h3><p>Quản lí chỗ ngồi trên các chuyến bay, tàu, xe tại phòng bán vé.</p></div>
+ <div class="tile"><h3>Trong y tế</h3><p>Quản lí hồ sơ bệnh án tại bệnh viện.</p></div>
+ <div class="tile"><h3>Trong nhà trường</h3><p>Quản lí học sinh, điểm các môn học, thi đua và hạnh kiểm.</p></div>
+</div>
+<div class="note"><b>Vì sao cần lưu trữ dữ liệu?</b> Hoạt động quản lí cần có dữ liệu để theo dõi, tìm kiếm, cập nhật, tổng hợp thông tin và hỗ trợ đưa ra quyết định.</div>
+</section>
+
+<section class="panel" id="operations">
+<h2 class="section"><span class="num">02</span> Các công việc thường làm với dữ liệu</h2>
+<p>Trong một bài toán quản lí, dữ liệu thường được thực hiện các thao tác cập nhật, truy xuất và khai thác thông tin.</p>
+<h3>A. Cập nhật dữ liệu – CRUD</h3>
+<div class="crud">
+ <div><strong>C</strong><b>Create – Thêm</b><small>Ghi nhận dữ liệu mới</small></div>
+ <div><strong>R</strong><b>Read – Đọc</b><small>Xem dữ liệu đã lưu</small></div>
+ <div><strong>U</strong><b>Update – Sửa</b><small>Chỉnh sửa dữ liệu</small></div>
+ <div><strong>D</strong><b>Delete – Xóa</b><small>Loại bỏ dữ liệu</small></div>
+</div>
+<p><b>Cập nhật dữ liệu</b> là quá trình thêm, xóa và chỉnh sửa dữ liệu đã lưu trữ.</p>
+<h3>B. Truy xuất dữ liệu</h3>
+<p>Là quá trình tìm kiếm, sắp xếp hoặc lọc dữ liệu theo những tiêu chí nhất định từ dữ liệu đã có.</p>
+<h3>C. Khai thác thông tin từ dữ liệu</h3>
+<p>Là quá trình phân tích, thống kê, tính toán từ dữ liệu đã có để thu được thông tin cần thiết.</p>
+<div class="flow"><span>Dữ liệu đã lưu</span><b>→</b><span>Tìm kiếm / Sắp xếp / Lọc</span><b>→</b><span>Phân tích / Thống kê / Tính toán</span><b>→</b><span>Thông tin cần thiết</span></div>
+<div class="note"><b>Phân biệt:</b> Truy xuất giúp tìm và chọn dữ liệu; khai thác thông tin giúp xử lí dữ liệu để rút ra kết quả có ý nghĩa.</div>
+</section>
+
+<section class="panel" id="storage">
+<h2 class="section"><span class="num">03</span> Lưu trữ dữ liệu và dịch vụ lưu trữ phổ biến</h2>
+<h3>Lưu trữ dữ liệu là gì?</h3>
+<p>Lưu trữ dữ liệu là việc ghi thông tin (dữ liệu) vào một phương tiện lưu trữ để có thể sử dụng khi cần.</p>
+<p>Dữ liệu có thể được lưu bằng nhiều hình thức và phương tiện khác nhau như chữ viết tay, đĩa quang, băng từ, USB hoặc các phương tiện kĩ thuật số. Dữ liệu lưu trong phương tiện kĩ thuật số được gọi là <b>dữ liệu kĩ thuật số</b>.</p>
+<div class="note">Tài liệu điện tử có ưu điểm là tiết kiệm không gian lưu trữ hơn so với tài liệu giấy.</div>
+<h3>Một số dịch vụ lưu trữ dữ liệu</h3>
+<table>
+<tr><th>Dịch vụ</th><th>Đặc điểm được nêu trong bài giảng</th></tr>
+<tr><td><b>Google Drive</b></td><td>Dịch vụ lưu trữ đám mây của Google.</td></tr>
+<tr><td><b>Box</b></td><td>Dịch vụ lưu trữ dữ liệu đa năng.</td></tr>
+<tr><td><b>Dropbox</b></td><td>Dịch vụ lưu trữ đám mây phổ biến.</td></tr>
+<tr><td><b>OneDrive</b></td><td>Dịch vụ lưu trữ dữ liệu của Microsoft.</td></tr>
+<tr><td><b>MEGA</b></td><td>Dịch vụ lưu trữ đám mây.</td></tr>
+<tr><td><b>Amazon Drive, Cloud Files</b></td><td>Các dịch vụ lưu trữ dữ liệu trên nền tảng đám mây được đề cập trong giáo án.</td></tr>
+</table>
+</section>
+
+<section class="panel" id="example">
+<h2 class="section"><span class="num">04</span> Ví dụ: Quản lí điểm môn Toán lớp 11A</h2>
+<p>Giáo viên ghi điểm của từng học sinh vào sổ điểm. Từ dữ liệu này, có thể tìm kiếm và khai thác nhiều thông tin phục vụ việc dạy học.</p>
+<h3>Có thể khai thác những thông tin nào?</h3>
+<ul>
+<li>Lập danh sách học sinh theo thứ tự điểm từ cao xuống thấp.</li>
+<li>Tìm danh sách học sinh có điểm từ 5, 6,5 hoặc 8 trở lên.</li>
+<li>Tìm học sinh có kết quả còn yếu để tổ chức phụ đạo.</li>
+<li>Tìm học sinh đạt điểm cao nhất, tính tổng số điểm trên trung bình hoặc điểm trung bình của mỗi học sinh.</li>
+</ul>
+<h3>Ngoài ghi điểm, còn có thể làm gì?</h3>
+<ul><li>Thêm điểm mới khi có bài kiểm tra.</li><li>Chỉnh sửa điểm nếu phát hiện sai sót.</li><li>Xóa dữ liệu không còn phù hợp theo quy định.</li><li>Nhập điểm bằng phần mềm bảng tính hoặc hệ thống trực tuyến của nhà trường.</li></ul>
+<div class="note"><b>Ý nghĩa:</b> Dữ liệu điểm được lưu trữ và cập nhật giúp giáo viên theo dõi kết quả học tập, tìm học sinh cần hỗ trợ và tổng hợp tình hình học tập.</div>
+</section>
+
+<section class="panel" id="automatic">
+<h2 class="section"><span class="num">05</span> Thu thập dữ liệu tự động</h2>
+<p>Thu thập và lưu trữ dữ liệu có ý nghĩa quan trọng đối với công việc quản lí. Việc thu thập dữ liệu tự động giúp giảm công sức thu thập, đồng thời cung cấp khối lượng dữ liệu lớn để nâng cao hiệu quả ra quyết định.</p>
+<h3>Ví dụ: Thu thập dữ liệu tại trạm bán xăng</h3>
+<ul>
+<li>Các cột bơm ghi nhận lượng xăng bán ra.</li>
+<li>Cột bơm được kết nối với máy tính của trạm.</li>
+<li>Thông tin về lượng xăng bán và doanh thu được cập nhật, khai thác qua máy tính.</li>
+</ul>
+<div class="flow"><span>Cột bơm xăng</span><b>→</b><span>Ghi nhận lượng bán</span><b>→</b><span>Máy tính trạm</span><b>→</b><span>Tổng hợp doanh thu</span></div>
+<h3>Vì sao dữ liệu cần được cập nhật thường xuyên?</h3>
+<ul>
+<li><b>Cải thiện độ chính xác:</b> thông tin được bổ sung và sửa đổi đầy đủ.</li>
+<li><b>Bảo mật thông tin:</b> hỗ trợ bảo vệ dữ liệu quan trọng.</li>
+<li><b>Đảm bảo tính khả dụng:</b> giúp hệ thống có dữ liệu phù hợp để hoạt động.</li>
+</ul>
+</section>
+
+<section class="panel" id="practice">
+<h2 class="section"><span class="num">06</span> Luyện tập và vận dụng</h2>
+<h3>Luyện tập 1 – Quản lí trong nhà trường</h3>
+<p>Ngoài quản lí điểm, nhà trường còn có thể quản lí thông tin học sinh. Dữ liệu cần thu thập có thể gồm:</p>
+<ul><li>Họ tên, địa chỉ học sinh.</li><li>Số điện thoại học sinh và phụ huynh.</li><li>Họ tên, nghề nghiệp của phụ huynh.</li></ul>
+<h3>Luyện tập 2 – Một số bài toán quản lí</h3>
+<ul><li>Quản lí thư viện.</li><li>Quản lí học sinh trong nhà trường.</li><li>Quản lí cây xanh đô thị.</li><li>Quản lí sản xuất, tài chính và nhân sự.</li></ul>
+<h3>Vận dụng 1 – Quản lí thư viện</h3>
+<table><tr><th>Đối tượng</th><th>Dữ liệu cần lưu trữ</th></tr>
+<tr><td>Đĩa CD</td><td>Số hiệu đĩa, tên đĩa, tên bài hát, nhạc sĩ, ca sĩ/ban nhạc, nơi cất giữ.</td></tr>
+<tr><td>Sách</td><td>Mã sách, tên sách, tác giả, số lượng, nhà xuất bản.</td></tr>
+<tr><td>Bạn đọc</td><td>Mã bạn đọc, họ tên, ngày sinh, địa chỉ.</td></tr>
+<tr><td>Mượn – trả</td><td>Mã bạn đọc, mã sách, số lượng mượn, ngày mượn, ngày trả.</td></tr></table>
+<h3>Vận dụng 2 – Quản lí hàng hóa</h3>
+<p>Với hàng hóa nhập về, cần thu thập tên mặt hàng, đơn vị tính, số lượng và đơn giá nhập.</p>
+</section>
+
+<section class="panel" id="quiz">
+<h2 class="section"><span class="num">?</span> Kiểm tra nhanh kiến thức</h2>
+<p>Chọn một đáp án đúng cho mỗi câu. Nhấn <b>Chấm bài</b> để xem kết quả và giải thích.</p>
+<div id="mcq"></div>
+<h3>Phần B. Đúng hay sai?</h3>
+ <div class="question">
+  <div class="qhead"><span class="qtitle">Câu 9. Xác định các nhận định sau là Đúng hay Sai</span><span class="level">NB · TH · VD · VDC</span></div>
+  <p>Một trường học sử dụng phần mềm để lưu trữ điểm kiểm tra của học sinh. Giáo viên thường xuyên bổ sung điểm mới, chỉnh sửa thông tin khi phát hiện sai sót, tìm kiếm học sinh theo mức điểm và tổng hợp kết quả học tập của lớp. Dựa vào kiến thức về lưu trữ dữ liệu và khai thác thông tin, hãy xác định tính đúng hoặc sai của các nhận định sau:</p>
+  <div id="tf"></div>
+ </div>
+<div class="actions"><button class="check" onclick="grade()">Chấm bài</button><button class="reset" onclick="resetQuiz()">Làm lại</button></div>
+<div class="score" id="score"></div>
+</section>
+<footer>Tài liệu ôn tập Tin học 11 – Bài 10 · Tóm tắt theo giáo án PDF và bài giảng PowerPoint được cung cấp.</footer>
+</main>
+<script>
+const questions=[
+ {q:"Lưu trữ dữ liệu được hiểu là quá trình nào sau đây?",a:["Loại bỏ thông tin đã cũ khỏi hệ thống","Ghi dữ liệu vào phương tiện lưu trữ","Tìm và sắp xếp dữ liệu trên Internet","In thông tin thành tài liệu giấy"],c:1,l:"Nhận biết"},
+ {q:"Trong các thao tác CRUD, chữ U (Update) thể hiện công việc nào?",a:["Bổ sung dữ liệu mới vào hệ thống","Xem lại dữ liệu đã được lưu","Chỉnh sửa dữ liệu đã có","Loại bỏ dữ liệu không còn cần thiết"],c:2,l:"Nhận biết"},
+ {q:"Truy xuất dữ liệu là quá trình nào?",a:["Tìm, sắp xếp hoặc lọc dữ liệu","Phân tích và tính toán để tạo thông tin mới","Bổ sung dữ liệu mới vào hệ thống quản lí","Sao chép dữ liệu thành văn bản giấy"],c:0,l:"Thông hiểu"},
+ {q:"Khi giáo viên lập danh sách học sinh theo thứ tự điểm từ cao xuống thấp, giáo viên đang thực hiện thao tác nào?",a:["Xóa những điểm không cần thiết","Sắp xếp dữ liệu theo tiêu chí","Thêm điểm kiểm tra mới","Lưu danh sách lên dịch vụ đám mây"],c:1,l:"Vận dụng"},
+ {q:"Quá trình phân tích, thống kê và tính toán từ dữ liệu đã có để thu được thông tin cần thiết được gọi là gì?",a:["Lưu trữ dữ liệu","Cập nhật dữ liệu","Khai thác thông tin","Truy xuất dữ liệu"],c:2,l:"Thông hiểu"},
+ {q:"Ưu điểm của tài liệu điện tử được nêu trong giáo án là gì?",a:["Không cần thiết bị lưu trữ","Tiết kiệm không gian hơn tài liệu giấy","Không cần chỉnh sửa khi có sai sót","Luôn bảo đảm dữ liệu chính xác tuyệt đối"],c:1,l:"Nhận biết"},
+ {q:"Tại trạm bán xăng, dữ liệu về lượng xăng bán được thu thập tự động như thế nào?",a:["Khách hàng ghi số liệu vào sổ","Nhân viên nhập số liệu cuối tháng","Cột bơm ghi nhận và kết nối máy tính","Máy tính lấy số liệu từ quảng cáo"],c:2,l:"Vận dụng"},
+ {q:"Vì sao cần cập nhật dữ liệu thường xuyên trong bài toán quản lí?",a:["Để dữ liệu thay đổi theo từng lần truy cập","Để tăng độ chính xác và tính khả dụng","Để không cần lưu trữ dữ liệu nữa","Để mọi người đều được xem dữ liệu"],c:1,l:"Vận dụng cao"}
+];
+const tf=[
+ ["a) (Nhận biết) Cập nhật dữ liệu gồm thêm, xóa và chỉnh sửa dữ liệu đã lưu.",true],
+ ["b) (Thông hiểu) Truy xuất dữ liệu là quá trình phân tích, thống kê và tính toán để tạo ra thông tin mới.",false],
+ ["c) (Vận dụng) Giáo viên lọc danh sách học sinh có điểm từ 8 trở lên để tìm những em đạt mức điểm yêu cầu. Đây là thao tác truy xuất dữ liệu.",true],
+ ["d) (Vận dụng cao) Khi cột bơm xăng tự động gửi số liệu về máy tính, người quản lí không cần kiểm tra dữ liệu vì hệ thống tự động luôn bảo đảm thông tin chính xác tuyệt đối.",false]
+];
+const mcq=document.getElementById("mcq");
+questions.forEach((q,i)=>{
+ let d=document.createElement("div");d.className="question";
+ d.innerHTML=`<div class="qhead"><span class="qtitle">Câu ${i+1}. ${q.q}</span><span class="level">${q.l}</span></div><div class="options">${q.a.map((a,j)=>`<label class="option" data-q="${i}" data-a="${j}"><input type="radio" name="q${i}" value="${j}"><span>${String.fromCharCode(65+j)}. ${a}</span></label>`).join("")}</div><div class="feedback" id="fb${i}"></div>`;
+ mcq.appendChild(d);
+});
+const tfBox=document.getElementById("tf");
+tf.forEach((q,i)=>{
+ let d=document.createElement("div");d.className="tfrow";d.id="tfrow"+i;
+ d.innerHTML=`<div>${i+1}. ${q[0]}</div><div class="tfcontrols"><label><input type="radio" name="tf${i}" value="true"> Đúng</label><label><input type="radio" name="tf${i}" value="false"> Sai</label></div>`;
+ tfBox.appendChild(d);
+});
+function grade(){
+ let score=0,total=questions.length+tf.length;
+ questions.forEach((q,i)=>{
+  let chosen=document.querySelector(`input[name="q${i}"]:checked`),fb=document.getElementById("fb"+i);
+  document.querySelectorAll(`[data-q="${i}"]`).forEach(el=>{el.classList.remove("correct","wrong");let n=Number(el.dataset.a);if(n===q.c)el.classList.add("correct");if(chosen&&n===Number(chosen.value)&&n!==q.c)el.classList.add("wrong")});
+  if(chosen&&Number(chosen.value)===q.c){score++;fb.className="feedback show good";fb.textContent="Chính xác! "+q.a[q.c];}
+  else{fb.className="feedback show bad";fb.textContent="Đáp án đúng: "+String.fromCharCode(65+q.c)+". "+q.a[q.c];}
+ });
+ tf.forEach((q,i)=>{
+  let chosen=document.querySelector(`input[name="tf${i}"]:checked`),row=document.getElementById("tfrow"+i);
+  row.classList.remove("correct","wrong");
+  if(chosen&&chosen.value===String(q[1])){score++;row.classList.add("correct");}else row.classList.add("wrong");
+  let old=row.querySelector(".tfanswer");if(old)old.remove();
+  let msg=document.createElement("small");msg.className="tfanswer";msg.textContent=" — Đáp án: "+(q[1]?"Đúng":"Sai");row.appendChild(msg);
+ });
+ let s=document.getElementById("score");s.style.display="block";s.textContent=`Kết quả: ${score}/${total} câu đúng. ${score===total?"Rất tốt!":score>=9?"Em đã nắm khá vững kiến thức.":"Hãy xem lại phần tóm tắt và thử làm lại nhé."}`;
+}
+function resetQuiz(){
+ document.querySelectorAll('#quiz input').forEach(x=>x.checked=false);
+ document.querySelectorAll('.option').forEach(x=>x.classList.remove('correct','wrong'));
+ document.querySelectorAll('.feedback').forEach(x=>{x.className='feedback';x.textContent=''});
+ document.querySelectorAll('.tfrow').forEach(x=>{x.classList.remove('correct','wrong');let a=x.querySelector('.tfanswer');if(a)a.remove()});
+ document.getElementById('score').style.display='none';
+}
+</script>
+</body>
+</html>

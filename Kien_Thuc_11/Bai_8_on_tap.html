@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tin học 11 - Bài 8: Thực hành nâng cao sử dụng thư điện tử và mạng xã hội</title>
+<style>
+:root{--blue:#1e5f91;--blue2:#2e85b8;--ink:#263548;--muted:#64748b;--line:#dce7ef;--bg:#f3f8fb;--pale:#eaf5fc;--gold:#fff3c4;--green:#e8f7ee;--red:#fff0f0}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.68 "Segoe UI",Arial,sans-serif}
+header{background:linear-gradient(125deg,#123c60,#2584b7);color:#fff;text-align:center;padding:42px 18px 36px}
+header .tag{display:inline-block;border:1px solid #ffffff80;border-radius:30px;padding:4px 14px;font-size:12px;letter-spacing:.08em}
+header h1{max-width:980px;margin:14px auto 8px;font-size:clamp(26px,4vw,42px);line-height:1.22}
+header p{margin:0;color:#e5f4ff}
+.wrap{max-width:1100px;margin:24px auto;padding:0 18px 45px}
+nav{position:sticky;top:0;z-index:5;background:#ffffffed;backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:14px;padding:10px 12px;display:flex;gap:7px;flex-wrap:wrap;box-shadow:0 8px 25px #17365d12}
+nav a{color:var(--blue);text-decoration:none;font-size:13px;font-weight:700;padding:6px 10px;border-radius:8px}nav a:hover{background:var(--pale)}
+.panel{background:#fff;border:1px solid var(--line);border-radius:17px;padding:24px;margin:20px 0;box-shadow:0 8px 25px #17365d0c;scroll-margin-top:85px}
+h2.section{display:flex;align-items:center;gap:12px;color:#17466b;font-size:23px;margin:0 0 16px}
+.num{display:grid;place-items:center;flex:0 0 38px;height:38px;border-radius:11px;background:#e5f2fb;color:var(--blue2);font-weight:800}
+h3{color:#205d8b;margin:17px 0 7px;font-size:18px}p{margin:8px 0}ul,ol{padding-left:23px}li{margin:5px 0}
+.note{border-left:4px solid #398bc0;background:#eff8ff;padding:11px 14px;border-radius:8px;margin:13px 0}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.tile{border:1px solid var(--line);border-radius:13px;padding:15px;background:#fbfdff}.tile h3{margin:0 0 5px}
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:14px}th,td{border:1px solid var(--line);padding:9px 10px;text-align:left;vertical-align:top}th{background:#eaf3fa;color:#1b4d73}
+.flow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:12px 0}.flow span{background:#edf6fc;border:1px solid #d7e9f5;padding:8px 11px;border-radius:9px;font-weight:650}.flow b{color:#7292aa}
+kbd{background:#e9eef4;border:1px solid #d5dce5;border-radius:5px;padding:2px 6px;font-family:Consolas,monospace}
+.question{border:1px solid var(--line);border-radius:13px;padding:17px;margin:14px 0;background:#fff}
+.qhead{display:flex;justify-content:space-between;gap:10px;align-items:center}.qtitle{font-weight:750}
+.level{font-size:11px;background:#edf3fb;color:#315e8d;padding:3px 9px;border-radius:20px;white-space:nowrap}
+.options{display:grid;gap:8px;margin-top:12px}
+.option{display:flex;gap:9px;align-items:flex-start;border:1px solid #dce4ee;border-radius:9px;padding:9px 11px;cursor:pointer}
+.option:hover{background:#f5f9ff;border-color:#8db6df}.option input{margin-top:6px;accent-color:#2463a6}
+.option.correct{background:#fff3c7;border:2px solid #e2b52b;color:#7c4b00;font-weight:700}
+.option.wrong{background:var(--red);border-color:#df9292;color:#a12d2d}
+.feedback{display:none;margin-top:10px;padding:10px 12px;border-radius:8px;font-weight:650}
+.feedback.show{display:block}.feedback.good{background:var(--green);color:#17643b}.feedback.bad{background:var(--red);color:#a12d2d}
+.tfrow{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;padding:12px 8px;border-bottom:1px solid #edf0f5}
+.tfcontrols{display:flex;gap:12px;white-space:nowrap}.tfrow.correct{background:#fff3c7;color:#7c4b00;border-radius:8px;font-weight:700}
+.tfrow.wrong{background:var(--red);color:#a12d2d}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+button{border:0;border-radius:9px;padding:10px 16px;font-weight:750;cursor:pointer;font-size:14px}
+.check{background:#205f9f;color:white}.reset{background:#eaf0f7;color:#31516f}button:hover{filter:brightness(.96)}
+.score{display:none;margin-top:14px;padding:14px;background:#edf5ff;border-radius:10px;color:#1d4f80;font-weight:800}
+footer{text-align:center;color:var(--muted);font-size:13px;padding:18px}
+@media(max-width:720px){.grid{grid-template-columns:1fr}.panel{padding:17px}nav{position:static}.tfrow{grid-template-columns:1fr}.tfcontrols{padding-left:4px}}
+</style>
+</head>
+<body>
+<header>
+ <span class="tag">TIN HỌC 11 · KẾT NỐI TRI THỨC VỚI CUỘC SỐNG</span>
+ <h1>BÀI 8. THỰC HÀNH NÂNG CAO<br>SỬ DỤNG THƯ ĐIỆN TỬ VÀ MẠNG XÃ HỘI</h1>
+ <p>Tóm tắt kiến thức · Quy trình thực hành · Luyện tập tương tác</p>
+</header>
+<main class="wrap">
+<nav>
+ <a href="#important">01. Thư quan trọng</a><a href="#labels">02. Nhãn Gmail</a>
+ <a href="#fanpage">03. Fanpage</a><a href="#privacy">04. Quyền riêng tư</a>
+ <a href="#practice">05. Luyện tập – vận dụng</a><a href="#quiz">Kiểm tra nhanh</a>
+</nav>
+
+<section class="panel">
+<h2 class="section"><span class="num">✓</span> Mục tiêu bài học</h2>
+<div class="grid">
+ <div class="tile"><h3>Kiến thức</h3><p>Biết đánh dấu, phân loại thư điện tử và khai thác một số chức năng nâng cao của mạng xã hội.</p></div>
+ <div class="tile"><h3>Kĩ năng</h3><p>Thực hiện được thao tác tìm thư, tạo và gán nhãn; tạo Fanpage; thiết lập quyền riêng tư.</p></div>
+ <div class="tile"><h3>Năng lực</h3><p>Tự học, giao tiếp – hợp tác, giải quyết vấn đề với sự hỗ trợ của công nghệ thông tin.</p></div>
+ <div class="tile"><h3>Phẩm chất</h3><p>Chăm chỉ, có trách nhiệm khi thực hành và khi sử dụng thư điện tử, mạng xã hội.</p></div>
+</div>
+</section>
+
+<section class="panel" id="important">
+<h2 class="section"><span class="num">01</span> Đánh dấu và tìm thư quan trọng trong Gmail</h2>
+<p>Gmail có thể tự động nhận biết và đánh dấu thư quan trọng bằng <b>biểu tượng mũi tên màu vàng</b>. Người dùng cũng có thể tự đánh dấu hoặc bỏ đánh dấu thư.</p>
+<h3>Thao tác cần nhớ</h3>
+<ul>
+<li><b>Đánh dấu / bỏ đánh dấu:</b> Nháy vào biểu tượng dấu quan trọng trước mỗi thư để thay đổi trạng thái.</li>
+<li><b>Tìm tất cả thư quan trọng:</b> Nhập lệnh <kbd>is:important</kbd> vào ô tìm kiếm của Gmail.</li>
+</ul>
+<div class="note"><b>Mục đích:</b> Giúp nhận biết và tìm lại những thư cần ưu tiên xử lí thuận tiện hơn.</div>
+<h3>Tìm lại thư cũ trong hộp thư</h3>
+<p>Có thể tìm thư theo ngày nhận, chủ đề, người gửi, người nhận, nội dung hoặc vị trí thư mục.</p>
+<table>
+<tr><th>Lệnh tìm kiếm</th><th>Công dụng</th></tr>
+<tr><td><kbd>subject:"chủ đề"</kbd></td><td>Tìm theo chủ đề thư.</td></tr>
+<tr><td><kbd>from:"người gửi"</kbd></td><td>Tìm thư theo người gửi.</td></tr>
+<tr><td><kbd>to:"người nhận"</kbd></td><td>Tìm thư theo người nhận.</td></tr>
+<tr><td><kbd>in:"thư mục"</kbd></td><td>Tìm thư trong một thư mục.</td></tr>
+<tr><td><kbd>is:important</kbd></td><td>Tìm các thư được đánh dấu quan trọng.</td></tr>
+<tr><td><kbd>"từ khóa"</kbd></td><td>Tìm thư có chứa từ hoặc nội dung mà em nhớ.</td></tr>
+</table>
+</section>
+
+<section class="panel" id="labels">
+<h2 class="section"><span class="num">02</span> Sắp xếp, phân loại thư bằng Nhãn (Label)</h2>
+<p><b>Nhãn</b> giúp sắp xếp và phân loại thư trong hộp thư đến theo chủ đề hoặc mục đích, giúp tìm kiếm và quản lí thư dễ dàng hơn.</p>
+<div class="grid">
+ <div class="tile"><h3>1. Tạo nhãn mới</h3><ol><li>Mở Gmail, mở danh sách ở bên trái.</li><li>Chọn <b>Tạo nhãn mới</b>.</li><li>Nhập tên nhãn, chọn <b>Save/Lưu</b>.</li></ol></div>
+ <div class="tile"><h3>2. Chỉnh sửa hoặc xóa nhãn</h3><ol><li>Tìm nhãn cần thay đổi trong danh sách bên trái.</li><li>Nháy dấu ba chấm bên cạnh nhãn.</li><li>Chọn lệnh chỉnh sửa hoặc xóa tương ứng.</li></ol></div>
+ <div class="tile"><h3>3. Gán nhãn cho thư</h3><ol><li>Chọn thư cần gán nhãn.</li><li>Mở danh sách nhãn ở thanh công cụ phía trên.</li><li>Chọn nhãn muốn gán.</li></ol></div>
+ <div class="tile"><h3>4. Ví dụ phân loại</h3><p>Tạo các nhãn như <b>Học tập</b>, <b>Giải trí</b>, <b>Công việc</b>. Gán từng thư vào nhãn phù hợp rồi chọn nhãn để xem các thư đã phân loại.</p></div>
+</div>
+<div class="flow"><span>Chọn thư</span><b>→</b><span>Mở danh sách Nhãn</span><b>→</b><span>Chọn nhãn</span><b>→</b><span>Thư được phân loại</span></div>
+</section>
+
+<section class="panel" id="fanpage">
+<h2 class="section"><span class="num">03</span> Tạo Fanpage trên Facebook</h2>
+<p><b>Fanpage</b> là trang trên Facebook giúp tổ chức, doanh nghiệp quảng bá hình ảnh, thương hiệu và sản phẩm. Fanpage của lớp có thể đăng bài viết, ảnh, video và thông tin về hoạt động, sự kiện của trường, lớp.</p>
+<h3>Các bước tạo Fanpage theo bài học</h3>
+<ol>
+<li>Đăng nhập Facebook, mở biểu tượng <b>Menu</b>.</li>
+<li>Trong mục <b>Tạo</b>, chọn <b>Trang</b>.</li>
+<li>Thực hiện hướng dẫn: nhập tên trang, chọn hạng mục phù hợp, nhập mô tả và hoàn tất tạo trang.</li>
+<li>Thêm nội dung, hình ảnh, bài viết cho trang; chia sẻ trang với bạn bè.</li>
+<li>Khám phá chức năng quản lí trang và thử đăng một bài viết hoặc video.</li>
+</ol>
+<div class="note"><b>Sản phẩm thực hành:</b> Một Fanpage lớp có tên, mô tả và nội dung giới thiệu hoạt động của lớp.</div>
+</section>
+
+<section class="panel" id="privacy">
+<h2 class="section"><span class="num">04</span> Tìm hiểu và cài đặt quyền riêng tư trên Facebook</h2>
+<p>Quyền riêng tư giúp người dùng kiểm soát ai có thể xem bài viết, tương tác với trang cá nhân và gắn thẻ mình.</p>
+<h3>A. Thiết lập người có thể xem bài viết trong tương lai</h3>
+<ol>
+<li>Đăng nhập Facebook, chọn <b>Cài đặt → Quyền riêng tư</b>.</li>
+<li>Đọc thông tin giải thích về các lựa chọn quyền riêng tư.</li>
+<li>Thiết lập đối tượng có thể xem bài viết trong tương lai.</li>
+<li>Kiểm tra lại lựa chọn vừa thiết lập.</li>
+</ol>
+<table><tr><th>Lựa chọn đối tượng</th><th>Ý nghĩa</th></tr>
+<tr><td><b>Công khai</b></td><td>Mọi người có thể xem nội dung.</td></tr>
+<tr><td><b>Bạn bè</b></td><td>Những người là bạn bè trên Facebook có thể xem.</td></tr>
+<tr><td><b>Bạn bè ngoại trừ…</b></td><td>Cho bạn bè xem, trừ những người được chọn.</td></tr>
+<tr><td><b>Bạn bè cụ thể</b></td><td>Chỉ những người được chọn có thể xem.</td></tr>
+<tr><td><b>Chỉ mình tôi</b></td><td>Chỉ chủ tài khoản xem được.</td></tr></table>
+<h3>B. Thiết lập quyền liên quan đến trang cá nhân và gắn thẻ</h3>
+<ol>
+<li>Chọn <b>Cài đặt → Trang cá nhân và gắn thẻ</b>.</li>
+<li>Quan sát các lựa chọn về đăng lên trang cá nhân, xem bài viết có gắn thẻ và xét duyệt.</li>
+<li>Thiết lập các quyền phù hợp.</li>
+<li>Kiểm thử lại các lựa chọn vừa thiết lập.</li>
+</ol>
+<div class="note"><b>Ghi nhớ:</b> Nên cân nhắc đối tượng xem bài viết và kiểm tra cài đặt gắn thẻ để hạn chế chia sẻ thông tin ngoài mong muốn.</div>
+</section>
+
+<section class="panel" id="practice">
+<h2 class="section"><span class="num">05</span> Luyện tập và vận dụng</h2>
+<h3>Luyện tập 1 – Gmail</h3>
+<ul><li>Tạo một số nhãn để phân loại thư học tập và giải trí.</li><li>Gán nhãn phù hợp cho các thư.</li><li>Tìm kiếm thư theo nhãn, sau đó chỉnh sửa và xóa một nhãn.</li></ul>
+<h3>Luyện tập 2 – Facebook</h3>
+<ul><li>Kiểm tra cài đặt quyền riêng tư hiện tại.</li><li>Thực hiện các lựa chọn phù hợp để tăng tính bảo mật cho tài khoản.</li></ul>
+<h3>Vận dụng 1 – Phân loại thư bằng dấu sao</h3>
+<p>Trong phần cài đặt Gmail, mục <b>Stars</b> cho phép chọn các biểu tượng sao và màu sắc. Khi đánh dấu thư, nháy liên tiếp vào biểu tượng sao để chuyển qua các kiểu đã bật.</p>
+<table><tr><th>Ưu điểm</th><th>Nhược điểm</th></tr>
+<tr><td>Có thể phân loại thư theo nhiều mức độ quan trọng hoặc mục đích; dễ nhận biết bằng màu sắc.</td><td>Người dùng phải tự nhớ ý nghĩa của từng màu sao; Gmail không tự phân loại theo quy ước riêng của người dùng.</td></tr></table>
+<h3>Vận dụng 2 – Kiểm soát hoạt động và vị trí</h3>
+<ul>
+<li><b>Nhật ký hoạt động:</b> Có thể xem và quản lí một số hoạt động như đăng bài, thích, chia sẻ, bình luận theo hướng dẫn trong bài học.</li>
+<li><b>Quyền vị trí:</b> Trên Android, vào Cài đặt → Ứng dụng → Facebook → Quyền → Vị trí. Trên iOS, vào Cài đặt → Quyền riêng tư và bảo mật → Dịch vụ vị trí → Facebook để lựa chọn quyền truy cập.</li>
+</ul>
+<div class="note">Tên và vị trí các mục cài đặt có thể thay đổi theo phiên bản ứng dụng hoặc thiết bị. Hãy đọc kĩ mô tả quyền trước khi thay đổi.</div>
+</section>
+
+<section class="panel" id="quiz">
+<h2 class="section"><span class="num">?</span> Kiểm tra nhanh kiến thức</h2>
+<p>Chọn một đáp án cho mỗi câu. Nhấn <b>Chấm bài</b> để xem kết quả và đáp án đúng.</p>
+<div id="mcq"></div>
+<div class="question" id="truefalse-question">
+ <div class="qhead"><div class="qtitle">Câu 9. Xác định các nhận định sau là Đúng hay Sai</div><span class="level">NB · TH · VD · VDC</span></div>
+ <p>Một lớp học sử dụng Gmail để trao đổi tài liệu và Facebook để giới thiệu các hoạt động của lớp. Để quản lí thư thuận tiện, lớp trưởng tạo các nhãn phân loại thư và đánh dấu những thư cần ưu tiên xử lí. Khi đăng thông tin, hình ảnh hoạt động lên Facebook, lớp trưởng cũng kiểm tra thiết lập quyền riêng tư nhằm kiểm soát người có thể xem nội dung. Dựa vào kiến thức đã học, hãy xác định tính đúng hoặc sai của các nhận định sau:</p>
+ <div id="tf"></div>
+</div>
+<div class="actions"><button class="check" onclick="grade()">Chấm bài</button><button class="reset" onclick="resetQuiz()">Làm lại</button></div>
+<div class="score" id="score"></div>
+</section>
+<footer>Tài liệu ôn tập Tin học 11 – Bài 8 · Nội dung tóm tắt theo bài giảng và giáo án được cung cấp.</footer>
+</main>
+<script>
+const questions=[
+{q:"Trong Gmail, muốn hiển thị danh sách tất cả thư được đánh dấu quan trọng, em sử dụng lệnh nào?",a:["is:important","from:important","subject:important","in:important"],c:0,l:"Nhận biết"},
+{q:"Muốn tìm thư theo địa chỉ người gửi, cú pháp tìm kiếm nào phù hợp?",a:['to:"người gửi"','from:"người gửi"','subject:"người gửi"','in:"người gửi"'],c:1,l:"Nhận biết"},
+{q:"Mục đích chính của việc sử dụng Nhãn (Label) trong Gmail là gì?",a:["Tự động gửi thư cho người khác","Xóa thư không cần thiết","Sắp xếp và phân loại thư để dễ quản lí, tìm kiếm","Thay đổi địa chỉ email"],c:2,l:"Thông hiểu"},
+{q:"Sau khi chọn thư cần phân loại, thao tác tiếp theo để gán nhãn là gì?",a:["Đăng xuất Gmail","Mở danh sách nhãn và chọn nhãn muốn gán","Xóa thư khỏi hộp thư đến","Chuyển sang Facebook"],c:1,l:"Vận dụng"},
+{q:"Một lớp muốn giới thiệu hoạt động, đăng ảnh và video của lớp trên Facebook. Công cụ phù hợp với mục đích đó là gì?",a:["Thư rác","Nhật ký tìm kiếm","Fanpage","Thư nháp"],c:2,l:"Vận dụng cao"},
+{q:"Muốn giới hạn người xem bài viết trong tương lai, em cần tìm nhóm cài đặt nào?",a:["Quyền riêng tư","Âm thanh","Ngôn ngữ","Thông báo email"],c:0,l:"Thông hiểu"},
+{q:"Trong Gmail, nháy vào biểu tượng dấu quan trọng trước thư có tác dụng gì?",a:["Thay đổi trạng thái quan trọng/không quan trọng","Xóa vĩnh viễn thư","Chuyển thư thành tệp đính kèm","Chặn tất cả thư đến"],c:0,l:"Nhận biết"},
+{q:"Điểm hạn chế của việc phân loại thư bằng nhiều màu sao là gì?",a:["Không thể đánh dấu thư","Phải tự nhớ ý nghĩa từng màu sao","Không thể tìm lại thư","Chỉ dùng được với thư đã gửi"],c:1,l:"Vận dụng cao"}
+];
+const tf=[
+["a) (Nhận biết) Trong Gmail, người dùng có thể tạo nhãn (Label) để phân loại thư theo chủ đề hoặc mục đích sử dụng.",true,"NB"],
+["b) (Thông hiểu) Lệnh is:important được sử dụng để tìm các thư đã được đánh dấu là quan trọng trong Gmail.",true,"TH"],
+["c) (Vận dụng) Khi muốn giới hạn bài viết giới thiệu hoạt động của lớp chỉ cho bạn bè xem, người dùng có thể vào phần Quyền riêng tư và chọn đối tượng xem bài viết là Bạn bè.",true,"VD"],
+["d) (Vận dụng cao) Một học sinh đặt bài viết ở chế độ Chỉ mình tôi nhưng cho rằng tất cả bạn bè trên Facebook vẫn có thể xem bài viết đó nếu họ truy cập Fanpage của lớp.",false,"VDC"]
+];
+const mcq=document.getElementById("mcq");
+questions.forEach((q,i)=>{
+ let d=document.createElement("div");d.className="question";d.innerHTML=`<div class="qhead"><span class="qtitle">Câu ${i+1}. ${q.q}</span><span class="level">${q.l}</span></div><div class="options">${q.a.map((a,j)=>`<label class="option" data-q="${i}" data-a="${j}"><input type="radio" name="q${i}" value="${j}"><span>${String.fromCharCode(65+j)}. ${a}</span></label>`).join("")}</div><div class="feedback" id="fb${i}"></div>`;mcq.appendChild(d);
+});
+const tfBox=document.getElementById("tf");
+tf.forEach((q,i)=>{
+ let d=document.createElement("div");d.className="tfrow";d.id="tfrow"+i;
+ d.innerHTML=`<div>${q[0]}</div><div class="tfcontrols"><label><input type="radio" name="tf${i}" value="true"> Đúng</label><label><input type="radio" name="tf${i}" value="false"> Sai</label></div>`;
+ tfBox.appendChild(d);
+});
+function grade(){
+ let score=0,total=questions.length+tf.length;
+ questions.forEach((q,i)=>{
+  let chosen=document.querySelector(`input[name="q${i}"]:checked`),fb=document.getElementById("fb"+i);
+  document.querySelectorAll(`[data-q="${i}"]`).forEach(el=>{el.classList.remove("correct","wrong");let n=Number(el.dataset.a);if(n===q.c)el.classList.add("correct");if(chosen&&n===Number(chosen.value)&&n!==q.c)el.classList.add("wrong")});
+  if(chosen&&Number(chosen.value)===q.c){score++;fb.className="feedback show good";fb.textContent="Chính xác! "+q.a[q.c];}
+  else{fb.className="feedback show bad";fb.textContent="Chưa chính xác. Đáp án đúng: "+String.fromCharCode(65+q.c)+". "+q.a[q.c];}
+ });
+ tf.forEach((q,i)=>{
+  let chosen=document.querySelector(`input[name="tf${i}"]:checked`),row=document.getElementById("tfrow"+i);
+  row.classList.remove("correct","wrong");
+  if(chosen&&chosen.value===String(q[1])){score++;row.classList.add("correct");}
+  else row.classList.add("wrong");
+  let old=row.querySelector(".tfanswer");if(old)old.remove();
+  let msg=document.createElement("small");msg.className="tfanswer";msg.textContent=" — Đáp án: "+(q[1]?"Đúng":"Sai");row.appendChild(msg);
+ });
+ let s=document.getElementById("score");s.style.display="block";s.textContent=`Kết quả: ${score}/${total} câu đúng. ${score===total?"Rất tốt!":score>=9?"Em đã nắm khá vững kiến thức.":"Hãy xem lại phần tóm tắt và thử làm lại nhé."}`;
+}
+function resetQuiz(){
+ document.querySelectorAll('#quiz input').forEach(x=>x.checked=false);
+ document.querySelectorAll('.option').forEach(x=>x.classList.remove('correct','wrong'));
+ document.querySelectorAll('.feedback').forEach(x=>{x.className='feedback';x.textContent=''});
+ document.querySelectorAll('.tfrow').forEach(x=>{x.classList.remove('correct','wrong');let a=x.querySelector('.tfanswer');if(a)a.remove()});
+ document.getElementById('score').style.display='none';
+}
+</script>
+</body>
+</html>

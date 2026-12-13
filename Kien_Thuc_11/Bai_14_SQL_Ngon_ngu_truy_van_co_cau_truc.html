@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tin học 11 - Bài 14: SQL – Ngôn ngữ truy vấn có cấu trúc</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f8fb;color:#263548;font:16px/1.6 "Segoe UI",Arial,sans-serif}
+header{background:linear-gradient(120deg,#16466c,#159c9a);color:white;text-align:center;padding:35px 16px}
+header h1{font-size:clamp(25px,4vw,36px);margin:10px 0}header p{margin:0;color:#e4f7f8}
+main{max-width:950px;margin:22px auto;padding:0 15px 35px}
+nav{background:white;border:1px solid #dce7ef;border-radius:12px;padding:12px;display:flex;gap:8px;flex-wrap:wrap}
+nav a{color:#16466c;text-decoration:none;font-weight:650;font-size:14px;padding:5px 8px}nav a:hover{background:#eaf5fc;border-radius:6px}
+section{background:white;border:1px solid #dce7ef;border-radius:15px;padding:22px;margin:17px 0;scroll-margin-top:12px}
+h2{color:#16466c;font-size:22px;margin:0 0 12px}h3{color:#287fb2;font-size:17px;margin:15px 0 5px}
+.note{background:#eff8ff;border-left:4px solid #287fb2;padding:10px 13px;border-radius:7px;margin:12px 0}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.item{background:#f8fbfd;border:1px solid #dce7ef;border-radius:10px;padding:12px}
+table{border-collapse:collapse;width:100%;font-size:14px;margin:10px 0}th,td{border:1px solid #dce7ef;padding:8px;text-align:left;vertical-align:top}th{background:#eaf3fa;color:#16466c}
+.scroll{overflow-x:auto}.scroll table{min-width:540px}
+pre{background:#f4f7fa;border:1px solid #dce7ef;border-radius:9px;padding:12px;overflow-x:auto;color:#153b5b;font-size:14px;line-height:1.55}
+code{font-family:Consolas,monospace}.question{border:1px solid #dce7ef;border-radius:10px;padding:14px;margin:12px 0}
+.options{display:grid;gap:7px;margin-top:9px}.option{padding:8px 10px;border:1px solid #e0e8ef;border-radius:8px;cursor:pointer}.option:hover{background:#f2f8fc}
+.option.correct{background:#e8f7ee;border:2px solid #42a66a}.option.wrong{background:#fff0f0;border-color:#d88}
+.feedback{display:none;margin-top:8px;padding:8px;border-radius:7px}.feedback.show{display:block}.good{background:#e8f7ee;color:#17643b}.bad{background:#fff0f0;color:#a12d2d}
+.tfrow{padding:10px 4px;border-bottom:1px solid #edf0f5;display:flex;justify-content:space-between;gap:10px}.tfrow.correct{background:#e8f7ee}.tfrow.wrong{background:#fff0f0}
+button{border:0;border-radius:8px;padding:10px 16px;font-weight:bold;cursor:pointer}.check{background:#205f9f;color:white}.reset{background:#eaf0f7;color:#31516f}.actions{display:flex;gap:9px;margin-top:15px;flex-wrap:wrap}
+#score{display:none;background:#edf5ff;color:#16466c;padding:12px;border-radius:8px;margin-top:12px;font-weight:bold}
+footer{text-align:center;color:#65758a;font-size:13px;padding:15px}
+@media(max-width:650px){.grid{grid-template-columns:1fr}section{padding:16px}.tfrow{display:block}.tfrow label{margin-right:12px}}
+</style></head>
+<body>
+<header><div>TIN HỌC 11 · KẾT NỐI TRI THỨC</div><h1>BÀI 14. SQL – NGÔN NGỮ TRUY VẤN CÓ CẤU TRÚC</h1><p>Tóm tắt kiến thức ngắn gọn, dễ hiểu và luyện tập có chấm điểm</p></header>
+<main>
+<nav>
+<a href="#loiich">Lợi ích SQL</a><a href="#ddl">Khởi tạo CSDL (DDL)</a><a href="#kieudl">Kiểu dữ liệu</a><a href="#dml">Cập nhật và truy xuất (DML)</a><a href="#dcl">Quyền truy cập (DCL)</a><a href="#luyentap">Luyện tập</a>
+</nav>
+
+<section id="loiich">
+<h2>1. Lợi ích của ngôn ngữ truy vấn SQL</h2>
+<div class="note"><b>SQL</b> là ngôn ngữ dùng để làm việc với cơ sở dữ liệu, giúp người dùng truy xuất và cập nhật dữ liệu một cách thuận tiện.</div>
+<div class="grid">
+<div class="item"><b>SQL</b><br>Chuyên dùng để tạo lập, cập nhật, truy xuất và kiểm soát dữ liệu trong CSDL.</div>
+<div class="item"><b>Ngôn ngữ lập trình</b><br>Dùng để thực hiện các công việc xử lí phức tạp như tính toán, xử lí dữ liệu và hiển thị kết quả.</div>
+</div>
+<p>SQL được sử dụng rộng rãi trên hầu hết các hệ quản trị cơ sở dữ liệu.</p>
+<h3>Ba thành phần chính của SQL</h3>
+<table><tr><th>Thành phần</th><th>Tên gọi</th><th>Công việc</th></tr>
+<tr><td><b>DDL</b></td><td>Ngôn ngữ định nghĩa dữ liệu</td><td>Khởi tạo CSDL, tạo bảng và khai báo khóa.</td></tr>
+<tr><td><b>DML</b></td><td>Ngôn ngữ thao tác dữ liệu</td><td>Thêm, sửa, xóa và truy xuất dữ liệu.</td></tr>
+<tr><td><b>DCL</b></td><td>Ngôn ngữ kiểm soát dữ liệu</td><td>Cấp hoặc thu hồi quyền truy cập của người dùng.</td></tr></table>
+</section>
+
+<section id="ddl">
+<h2>2. Khởi tạo cơ sở dữ liệu – DDL</h2>
+<p>DDL gồm các câu lệnh dùng để tạo CSDL, tạo bảng và khai báo các khóa.</p>
+<table><tr><th>Câu lệnh</th><th>Ý nghĩa</th></tr>
+<tr><td><code>CREATE DATABASE</code></td><td>Khởi tạo cơ sở dữ liệu.</td></tr>
+<tr><td><code>CREATE TABLE</code></td><td>Khởi tạo bảng.</td></tr>
+<tr><td><code>ALTER TABLE</code></td><td>Thay đổi định nghĩa bảng, ví dụ thêm khóa.</td></tr>
+<tr><td><code>PRIMARY KEY</code></td><td>Khai báo khóa chính.</td></tr>
+<tr><td><code>FOREIGN KEY ... REFERENCES</code></td><td>Khai báo khóa ngoài và bảng được tham chiếu.</td></tr></table>
+<h3>Ví dụ tạo CSDL và bảng</h3>
+<pre><code>CREATE DATABASE music;
+
+CREATE TABLE bannhac (
+    Mid CHAR(4),
+    Aid INT,
+    TenBN VARCHAR(128)
+);
+
+ALTER TABLE bannhac ADD PRIMARY KEY (Mid);</code></pre>
+<div class="note">Lưu ý: Mỗi câu lệnh SQL thường kết thúc bằng dấu chấm phẩy <code>;</code>.</div>
+</section>
+
+<section id="kieudl">
+<h2>3. Các kiểu dữ liệu thường dùng</h2>
+<table><tr><th>Kiểu dữ liệu</th><th>Ý nghĩa</th></tr>
+<tr><td><code>CHAR(n)</code> hoặc <code>CHARACTER(n)</code></td><td>Xâu kí tự có độ dài cố định n kí tự.</td></tr>
+<tr><td><code>VARCHAR(n)</code></td><td>Xâu kí tự có độ dài thay đổi, không vượt quá n kí tự.</td></tr>
+<tr><td><code>BOOLEAN</code></td><td>Kiểu logic, nhận giá trị Đúng (1) hoặc Sai (0).</td></tr>
+<tr><td><code>INT</code> hoặc <code>INTEGER</code></td><td>Số nguyên.</td></tr>
+<tr><td><code>REAL</code></td><td>Số thực dấu phẩy động.</td></tr>
+<tr><td><code>DATE</code></td><td>Ngày tháng, dạng <code>YYYY-MM-DD</code>.</td></tr>
+<tr><td><code>TIME</code></td><td>Thời gian, dạng <code>HH:MM:SS</code>.</td></tr></table>
+<div class="note">Gợi nhớ: <b>CHAR</b> có độ dài cố định; <b>VARCHAR</b> có độ dài thay đổi.</div>
+</section>
+
+<section id="dml">
+<h2>4. Cập nhật và truy xuất dữ liệu – DML</h2>
+<p>DML gồm các câu lệnh dùng để thêm, xóa, sửa và lấy dữ liệu trong các bảng.</p>
+<h3>a) Truy xuất dữ liệu</h3>
+<table><tr><th>Câu lệnh</th><th>Ý nghĩa</th></tr>
+<tr><td><code>SELECT</code></td><td>Chọn các trường hoặc dữ liệu cần lấy.</td></tr>
+<tr><td><code>FROM</code></td><td>Chỉ ra bảng cần truy xuất.</td></tr>
+<tr><td><code>WHERE</code></td><td>Chọn các dòng thỏa mãn điều kiện.</td></tr>
+<tr><td><code>ORDER BY</code></td><td>Sắp xếp các dòng kết quả theo trường chỉ định.</td></tr>
+<tr><td><code>INNER JOIN</code></td><td>Liên kết các bảng theo điều kiện.</td></tr></table>
+<pre><code>-- Lấy mã và tên bản nhạc của nhạc sĩ có Aid = 1
+SELECT Mid, TenBN
+FROM bannhac
+WHERE Aid = 1
+ORDER BY TenBN;
+
+-- Liên kết bảng bản nhạc và nhạc sĩ
+SELECT bannhac.TenBN, nhacsi.TenNS
+FROM bannhac INNER JOIN nhacsi
+ON bannhac.Aid = nhacsi.Aid;</code></pre>
+<h3>b) Cập nhật dữ liệu</h3>
+<table><tr><th>Câu lệnh</th><th>Ý nghĩa</th></tr>
+<tr><td><code>INSERT INTO ... VALUES</code></td><td>Thêm dữ liệu vào bảng.</td></tr>
+<tr><td><code>DELETE FROM ... WHERE</code></td><td>Xóa các dòng thỏa mãn điều kiện.</td></tr>
+<tr><td><code>UPDATE ... SET</code></td><td>Cập nhật giá trị của trường trong các dòng được chọn.</td></tr></table>
+<pre><code>-- Thêm dữ liệu
+INSERT INTO nhacsi VALUES (5, 'Phú Quang');
+
+-- Xóa dòng có Mid = '0005'
+DELETE FROM bannhac
+WHERE Mid = '0005';
+
+-- Sửa tên nhạc sĩ có Aid = 6
+UPDATE nhacsi
+SET TenNS = 'Hoàng Hiệp'
+WHERE Aid = 6;</code></pre>
+<div class="note"><b>Chú ý:</b> Khi dùng <code>UPDATE</code> hoặc <code>DELETE</code>, cần xác định điều kiện <code>WHERE</code> phù hợp để tránh tác động đến những dòng không mong muốn.</div>
+</section>
+
+<section id="dcl">
+<h2>5. Kiểm soát quyền truy cập – DCL</h2>
+<p>DCL dùng để quản lí quyền của người dùng đối với CSDL.</p>
+<table><tr><th>Câu lệnh</th><th>Ý nghĩa</th></tr>
+<tr><td><code>GRANT</code></td><td>Cấp quyền cho người dùng.</td></tr>
+<tr><td><code>REVOKE</code></td><td>Thu hồi quyền đã cấp cho người dùng.</td></tr></table>
+<h3>Ví dụ</h3>
+<pre><code>-- Cấp quyền UPDATE trên tất cả bảng của CSDL music
+GRANT UPDATE ON music.* TO mod;
+
+-- Thu hồi quyền DELETE trên bảng nhacsi
+REVOKE DELETE ON music.nhacsi FROM mod;</code></pre>
+<div class="note">Ghi nhớ: <b>GRANT = cấp quyền</b>; <b>REVOKE = thu hồi quyền</b>.</div>
+</section>
+
+<section id="luyentap">
+<h2>6. Luyện tập</h2>
+<p>Chọn đáp án đúng và xác định các nhận định Đúng/Sai. Nhấn <b>Chấm bài</b> để xem kết quả.</p>
+<div id="mcq"></div>
+<h3>Phần B. Đúng hay sai?</h3><p id="tfLead"></p><div id="tf"></div>
+<div class="actions"><button class="check" onclick="grade()">Chấm bài</button><button class="reset" onclick="resetQuiz()">Làm lại</button></div><div id="score"></div>
+</section>
+<footer>Tin học 11 – Bài 14: SQL – Ngôn ngữ truy vấn có cấu trúc</footer>
+</main>
+<script>
+const qs=[
+["SQL được thiết kế chủ yếu để thực hiện công việc nào trong hệ quản trị cơ sở dữ liệu?",["Tạo lập và khai thác dữ liệu","Thiết kế hình ảnh, video","Điều khiển thiết bị phần cứng","Soạn thảo văn bản"],0],
+["Trong SQL, thành phần DDL cung cấp các câu lệnh dùng để thực hiện công việc nào?",["Thêm, sửa các bản ghi","Tạo CSDL, bảng và khai báo khóa","Cấp, thu hồi quyền truy cập","Tìm kiếm và sắp xếp dữ liệu"],1],
+["Kiểu dữ liệu VARCHAR(128) được dùng để lưu loại dữ liệu nào?",["Số nguyên","Ngày tháng","Xâu kí tự có độ dài thay đổi","Giá trị đúng hoặc sai"],2],
+["Trong câu truy vấn SELECT Mid, TenBN FROM bannhac WHERE Aid=1;, từ khóa WHERE có tác dụng gì?",["Chỉ định bảng dữ liệu","Lọc dòng theo điều kiện","Sắp xếp kết quả truy vấn","Chọn các trường cần lấy"],1],
+["Muốn thêm một bản ghi mới vào bảng nhacsi, câu lệnh nào phù hợp?",["DELETE FROM nhacsi","INSERT INTO nhacsi VALUES (...)","UPDATE nhacsi SET ...","SELECT * FROM nhacsi"],1],
+["Trong SQL, câu lệnh nào dùng để thu hồi quyền DELETE đã cấp cho người dùng mod trên bảng nhacsi thuộc CSDL music?",["GRANT DELETE ON music.nhacsi TO mod;","SELECT DELETE FROM music.nhacsi;","REVOKE DELETE ON music.nhacsi FROM mod;","UPDATE music.nhacsi SET DELETE=0;"],2]
+];
+const tfLead="Một trường học sử dụng CSDL music để quản lí thông tin các bản nhạc và phân quyền cho người dùng. Dựa vào kiến thức SQL, hãy xác định tính đúng hoặc sai của các nhận định sau:";
+const tfs=[
+["(Nhận biết) DDL là thành phần dùng để truy xuất và cập nhật các bản ghi trong bảng.",false],
+["(Thông hiểu) VARCHAR(128) lưu xâu kí tự có độ dài thay đổi, không vượt quá 128 kí tự.",true],
+["(Vận dụng) Trong câu lệnh SELECT Mid FROM bannhac WHERE Aid=1;, từ khóa WHERE dùng để sắp xếp kết quả theo Aid.",false],
+["(Vận dụng cao) Khi cần thu hồi quyền DELETE đã cấp cho người dùng mod trên bảng nhacsi, có thể dùng lệnh REVOKE DELETE ON music.nhacsi FROM mod;.",true]
+];
+const mcq=document.getElementById("mcq"), tf=document.getElementById("tf");
+qs.forEach((q,i)=>{let d=document.createElement("div");d.className="question";d.innerHTML=`<b>Câu ${i+1}. ${q[0]}</b><div class="options">${q[1].map((a,j)=>`<label class="option" data-q="${i}" data-a="${j}"><input type="radio" name="q${i}" value="${j}"> ${String.fromCharCode(65+j)}. ${a}</label>`).join("")}</div><div class="feedback" id="fb${i}"></div>`;mcq.appendChild(d)});
+document.getElementById("tfLead").textContent=tfLead;
+tfs.forEach((q,i)=>{let d=document.createElement("div");d.className="tfrow";d.id="tf"+i;d.innerHTML=`<span><b>${String.fromCharCode(97+i)})</b> ${q[0]}</span><span><label><input type="radio" name="t${i}" value="true"> Đúng</label> <label><input type="radio" name="t${i}" value="false"> Sai</label></span>`;tf.appendChild(d)});
+function grade(){
+ let s=0,total=qs.length+tfs.length;
+ qs.forEach((q,i)=>{
+  let c=document.querySelector(`input[name="q${i}"]:checked`),f=document.getElementById("fb"+i);
+  document.querySelectorAll(`[data-q="${i}"]`).forEach(e=>{e.classList.remove("correct","wrong");if(+e.dataset.a===q[2])e.classList.add("correct");if(c&&+e.dataset.a===+c.value&&+c.value!==q[2])e.classList.add("wrong")});
+  if(c&&+c.value===q[2]){s++;f.className="feedback show good";f.textContent="Chính xác!"}
+  else{f.className="feedback show bad";f.textContent="Đáp án đúng: "+String.fromCharCode(65+q[2])+". "+q[1][q[2]]}
+ });
+ tfs.forEach((q,i)=>{
+  let c=document.querySelector(`input[name="t${i}"]:checked`),e=document.getElementById("tf"+i);
+  e.classList.remove("correct","wrong");if(c&&c.value===String(q[1])){s++;e.classList.add("correct")}else e.classList.add("wrong");
+  let old=e.querySelector("small");if(old)old.remove();let m=document.createElement("small");m.textContent=" — Đáp án: "+(q[1]?"Đúng":"Sai");e.appendChild(m)
+ });
+ let z=document.getElementById("score");z.style.display="block";z.textContent=`Kết quả: ${s}/${total} câu đúng.`
+}
+function resetQuiz(){
+ document.querySelectorAll("#luyentap input").forEach(e=>e.checked=false);
+ document.querySelectorAll(".option").forEach(e=>e.classList.remove("correct","wrong"));
+ document.querySelectorAll(".feedback").forEach(e=>{e.className="feedback";e.textContent=""});
+ document.querySelectorAll(".tfrow").forEach(e=>{e.classList.remove("correct","wrong");let m=e.querySelector("small");if(m)m.remove()});
+ document.getElementById("score").style.display="none"
+}
+</script></body></html>

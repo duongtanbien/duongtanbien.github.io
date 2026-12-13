@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tin học 11 - Bài 9: Giao tiếp an toàn trên Internet</title>
+<style>
+:root{--blue:#174d78;--blue2:#267fb0;--ink:#243447;--muted:#62748a;--line:#dce6ee;--bg:#f3f8fb;--pale:#eaf5fc;--gold:#fff3c9;--green:#e8f7ee;--red:#fff0f0}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.68 "Segoe UI",Arial,sans-serif}
+header{background:linear-gradient(125deg,#103653,#247eae);color:white;text-align:center;padding:43px 18px 38px}
+header .tag{display:inline-block;border:1px solid #ffffff80;border-radius:30px;padding:4px 14px;font-size:12px;letter-spacing:.08em}
+header h1{max-width:980px;margin:15px auto 8px;font-size:clamp(27px,4vw,43px);line-height:1.2}
+header p{margin:0;color:#e5f4ff}
+.wrap{max-width:1100px;margin:24px auto;padding:0 18px 45px}
+nav{position:sticky;top:0;z-index:5;background:#ffffffed;backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:14px;padding:10px 12px;display:flex;gap:6px;flex-wrap:wrap;box-shadow:0 8px 25px #17365d12}
+nav a{color:var(--blue);text-decoration:none;font-size:13px;font-weight:700;padding:6px 9px;border-radius:8px}nav a:hover{background:var(--pale)}
+.panel{background:#fff;border:1px solid var(--line);border-radius:17px;padding:24px;margin:20px 0;box-shadow:0 8px 25px #17365d0c;scroll-margin-top:85px}
+h2.section{display:flex;align-items:center;gap:12px;color:#17466b;font-size:23px;margin:0 0 16px}
+.num{display:grid;place-items:center;flex:0 0 38px;height:38px;border-radius:11px;background:#e5f2fb;color:var(--blue2);font-weight:800}
+h3{color:#205d8b;margin:17px 0 7px;font-size:18px}p{margin:8px 0}ul,ol{padding-left:23px}li{margin:5px 0}
+.note{border-left:4px solid #398bc0;background:#eff8ff;padding:11px 14px;border-radius:8px;margin:13px 0}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.tile{border:1px solid var(--line);border-radius:13px;padding:15px;background:#fbfdff}.tile h3{margin:0 0 5px}
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:14px}th,td{border:1px solid var(--line);padding:9px 10px;text-align:left;vertical-align:top}th{background:#eaf3fa;color:#1b4d73}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}
+.step{border-radius:12px;padding:15px;background:#f0f7fc;border:1px solid #dceaf4}.step b{display:block;color:#1e6798;margin-bottom:5px}
+.scam{border:1px solid var(--line);border-radius:13px;padding:16px;margin:12px 0}
+.scam h3{margin:0 0 6px}.scam .three{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.scam .three div{background:#f4f8fb;border-radius:9px;padding:10px;font-size:14px}.scam strong{color:#17547f}
+.question{border:1px solid var(--line);border-radius:13px;padding:17px;margin:14px 0;background:#fff}
+.qhead{display:flex;justify-content:space-between;gap:10px;align-items:center}.qtitle{font-weight:750}
+.level{font-size:11px;background:#edf3fb;color:#315e8d;padding:3px 9px;border-radius:20px;white-space:nowrap}
+.options{display:grid;gap:8px;margin-top:12px}
+.option{display:flex;gap:9px;align-items:flex-start;border:1px solid #dce4ee;border-radius:9px;padding:9px 11px;cursor:pointer}
+.option:hover{background:#f5f9ff;border-color:#8db6df}.option input{margin-top:6px;accent-color:#2463a6}
+.option.correct{background:#fff3c7;border:2px solid #e2b52b;color:#7c4b00;font-weight:700}
+.option.wrong{background:var(--red);border-color:#df9292;color:#a12d2d}
+.feedback{display:none;margin-top:10px;padding:10px 12px;border-radius:8px;font-weight:650}
+.feedback.show{display:block}.feedback.good{background:var(--green);color:#17643b}.feedback.bad{background:var(--red);color:#a12d2d}
+.tfrow{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;padding:12px 8px;border-bottom:1px solid #edf0f5}
+.tfcontrols{display:flex;gap:12px;white-space:nowrap}.tfrow.correct{background:#fff3c7;color:#7c4b00;border-radius:8px;font-weight:700}
+.tfrow.wrong{background:var(--red);color:#a12d2d}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+button{border:0;border-radius:9px;padding:10px 16px;font-weight:750;cursor:pointer;font-size:14px}
+.check{background:#205f9f;color:white}.reset{background:#eaf0f7;color:#31516f}button:hover{filter:brightness(.96)}
+.score{display:none;margin-top:14px;padding:14px;background:#edf5ff;border-radius:10px;color:#1d4f80;font-weight:800}
+footer{text-align:center;color:var(--muted);font-size:13px;padding:18px}
+@media(max-width:720px){.grid,.steps,.scam .three{grid-template-columns:1fr}.panel{padding:17px}nav{position:static}.tfrow{grid-template-columns:1fr}.tfcontrols{padding-left:4px}}
+</style>
+</head>
+<body>
+<header>
+ <span class="tag">TIN HỌC 11 · KẾT NỐI TRI THỨC VỚI CUỘC SỐNG</span>
+ <h1>BÀI 9. GIAO TIẾP AN TOÀN<br>TRÊN INTERNET</h1>
+ <p>Tóm tắt kiến thức · Nhận diện lừa đảo · Văn hóa ứng xử số · Luyện tập tương tác</p>
+</header>
+<main class="wrap">
+<nav><a href="#scam">01. Phòng tránh lừa đảo</a>
+ <a href="#cases">02. Các dạng lừa đảo</a><a href="#conduct">03. Ứng xử số</a>
+ <a href="#practice">04. Tình huống</a><a href="#quiz">05. Kiểm tra</a>
+</nav>
+
+
+<section class="panel" id="scam">
+<h2 class="section"><span class="num">01</span> Nhận biết và phòng tránh lừa đảo trên không gian số</h2>
+<p>Internet đem lại nhiều lợi ích nhưng cũng có thể gây ra rủi ro như mất thông tin cá nhân, bị lừa đảo, quấy rối, tiếp xúc thông tin sai lệch hoặc bị lôi kéo vào những hoạt động nguy hại.</p>
+<h3>Ba nguyên tắc cần ghi nhớ</h3>
+<div class="steps">
+ <div class="step"><b>1. HÃY CHẬM LẠI</b>Không để thông báo khẩn cấp hoặc lời đe dọa khiến mình mất bình tĩnh. Kẻ lừa đảo thường tạo cảm giác cấp bách để nạn nhân quyết định vội vàng.</div>
+ <div class="step"><b>2. KIỂM TRA NGAY</b>Tra cứu số điện thoại, địa chỉ cơ quan, tổ chức hoặc công ty mà người gửi tự xưng; xác minh trực tiếp qua kênh liên hệ chính thức.</div>
+ <div class="step"><b>3. DỪNG LẠI, KHÔNG GỬI</b>Đặt dấu hỏi với yêu cầu chuyển tiền hoặc thanh toán ngay. Không gửi tiền, mật khẩu, thông tin tài khoản hay mã OTP khi chưa xác minh.</div>
+</div>
+<div class="note"><b>Ghi nhớ:</b> Không chuyển tiền hoặc cung cấp thông tin cá nhân khi chưa rõ người gửi. Không mở liên kết hay tệp đính kèm từ địa chỉ lạ nếu chưa kiểm tra. Khi cần xác minh, hãy chủ động liên hệ người/tổ chức qua thông tin chính thức, không dùng số điện thoại hay đường dẫn do tin nhắn đáng ngờ cung cấp.</div>
+</section>
+
+<section class="panel" id="cases">
+<h2 class="section"><span class="num">02</span> Một số dạng lừa đảo thường gặp</h2>
+<div class="scam">
+ <h3>1. Lừa đảo hỗ trợ kĩ thuật</h3>
+ <p>Kẻ lừa đảo cố thuyết phục rằng thiết bị đang gặp sự cố, sau đó yêu cầu thanh toán ngay cho dịch vụ khắc phục sự cố không tồn tại.</p>
+ <div class="three"><div><strong>Chậm lại</strong><br>Tự hỏi vì sao cảnh báo lại yêu cầu xử lí gấp hoặc thanh toán ngay.</div><div><strong>Kiểm tra ngay</strong><br>Tìm tên công ty hoặc số điện thoại kèm từ khóa như “lừa đảo”, “khiếu nại”; tìm đơn vị hỗ trợ uy tín.</div><div><strong>Dừng lại, không gửi</strong><br>Không thanh toán qua thẻ điện thoại, chuyển khoản hay ứng dụng chuyển tiền theo yêu cầu bất thường.</div></div>
+</div>
+<div class="scam">
+ <h3>2. Lừa đảo dưới dạng thông báo tin tốt</h3>
+ <p>Thông báo trúng thưởng, nhận xe, phiếu mua hàng hoặc giải thưởng giá trị cao nhưng yêu cầu nộp phí trước để được nhận.</p>
+ <div class="three"><div><strong>Chậm lại</strong><br>Hỏi ý kiến người thân hoặc người hiểu biết nếu chưa chắc thông tin có đáng tin cậy.</div><div><strong>Kiểm tra ngay</strong><br>Tìm hiểu chương trình, giải thưởng trên các kênh chính thức.</div><div><strong>Dừng lại, không gửi</strong><br>Không trả phí trước để nhận thưởng sau.</div></div>
+</div>
+<div class="scam">
+ <h3>3. Lừa đảo dưới dạng thông báo tin xấu</h3>
+ <p>Cuộc gọi hoặc email tự xưng là nhân viên cơ quan chức năng, cơ quan nhà nước, thông báo người nhận vi phạm và yêu cầu thanh toán ngay.</p>
+ <div class="three"><div><strong>Chậm lại</strong><br>Đặt câu hỏi để làm rõ nội dung, không hoảng sợ trước lời đe dọa.</div><div><strong>Kiểm tra ngay</strong><br>Liên hệ trực tiếp cơ quan, tổ chức qua số điện thoại hoặc website chính thức tự tra cứu.</div><div><strong>Dừng lại, không gửi</strong><br>Không đồng ý giao dịch bất thường khi chưa có căn cứ và xác minh rõ ràng.</div></div>
+</div>
+<div class="scam">
+ <h3>4. Lừa đảo qua website giả mạo trang thương mại điện tử</h3>
+ <p>Website giả mạo thương hiệu quen thuộc để dụ người dùng cung cấp thông tin thẻ, tài khoản, mật khẩu, mã OTP hoặc thanh toán.</p>
+ <div class="three"><div><strong>Chậm lại</strong><br>Không vội làm theo yêu cầu cung cấp thông tin thẻ, tài khoản, mật khẩu hoặc OTP.</div><div><strong>Kiểm tra ngay</strong><br>Kiểm tra địa chỉ liên kết, nội dung trang, đánh giá của người mua và dấu hiệu giả mạo.</div><div><strong>Dừng lại, không gửi</strong><br>Không thanh toán khi chưa xác minh; ưu tiên kênh thanh toán uy tín và phương thức nhận hàng – trả tiền nếu có.</div></div>
+</div>
+</section>
+
+<section class="panel" id="conduct">
+<h2 class="section"><span class="num">03</span> Giao tiếp và ứng xử trong môi trường số</h2>
+<p>Khi tham gia mạng xã hội, cần thực hiện bốn quy tắc chung:</p>
+<table>
+<tr><th>Quy tắc</th><th>Nội dung</th></tr>
+<tr><td><b>Tôn trọng, tuân thủ pháp luật</b></td><td>Tuân thủ pháp luật Việt Nam; tôn trọng quyền và lợi ích hợp pháp của tổ chức, cá nhân.</td></tr>
+<tr><td><b>Lành mạnh</b></td><td>Hành vi, ứng xử trên mạng xã hội phù hợp với giá trị đạo đức và văn hóa truyền thống tốt đẹp của dân tộc Việt Nam.</td></tr>
+<tr><td><b>An toàn, bảo mật thông tin</b></td><td>Tuân thủ quy định và hướng dẫn về bảo vệ an toàn, bảo mật thông tin cá nhân và tổ chức.</td></tr>
+<tr><td><b>Trách nhiệm</b></td><td>Chịu trách nhiệm về hành vi, ứng xử trên mạng; chủ động phối hợp với cơ quan chức năng để xử lí hành vi, nội dung vi phạm pháp luật khi được yêu cầu.</td></tr>
+</table>
+<div class="grid">
+ <div class="tile"><h3><span style="color:#18834a">NÊN LÀM</span></h3>
+ <ul><li>Tìm hiểu và tuân thủ điều khoản sử dụng mạng xã hội.</li><li>Tuyên truyền, hướng dẫn sử dụng mạng xã hội an toàn, có văn hóa.</li><li>Chia sẻ thông tin chính thống, tích cực.</li><li>Quảng bá hình ảnh tốt đẹp của con người Việt Nam.</li><li>Quản lí, bảo mật thông tin cá nhân; báo kịp thời cho người thân và cơ quan chức năng khi mất quyền kiểm soát tài khoản.</li><li>Chọn bạn bè trên mạng cẩn thận; sử dụng mật khẩu mạnh; cân nhắc trước khi đăng bài.</li></ul></div>
+ <div class="tile"><h3><span style="color:#b13b3b">KHÔNG NÊN LÀM</span></h3>
+ <ul><li>Đăng tải nội dung vi phạm pháp luật.</li><li>Dùng từ ngữ gây thù hận, kích động bạo lực, phản cảm hoặc vô văn hóa.</li><li>Tung tin giả, sai sự thật; xúc phạm cá nhân, tổ chức.</li><li>Quảng cáo, kinh doanh dịch vụ trái phép.</li><li>Chia sẻ bừa bãi thông tin riêng tư, hình ảnh của người khác khi chưa được đồng ý.</li><li>Vi phạm bản quyền đối với âm thanh, hình ảnh và nội dung.</li><li>Truy cập đường link lạ; cho mượn, cho thuê giấy tờ hoặc tài khoản cá nhân.</li></ul></div>
+</div>
+<div class="note"><b>Lưu ý:</b> Nội dung đã đăng tải trên mạng có thể được người khác lưu lại hoặc chia sẻ; không nên cho rằng mọi tin nhắn, hình ảnh và video đều có thể thu hồi hoàn toàn.</div>
+</section>
+
+<section class="panel" id="practice">
+<h2 class="section"><span class="num">04</span> Luyện tập – xử lí tình huống</h2>
+<h3>Tình huống 1: Bạn nhắn tin vay tiền gấp</h3>
+<p>Em nhận được tin nhắn từ tài khoản Facebook mang tên bạn thân, yêu cầu chuyển tiền ngay vào số điện thoại lạ hoặc tài khoản ngân hàng. Em nên vận dụng ba nguyên tắc như thế nào?</p>
+<ol><li><b>Hãy chậm lại:</b> Bình tĩnh xem xét nội dung, số điện thoại, tài khoản nhận tiền và cách nhắn tin có dấu hiệu bất thường hay không.</li><li><b>Kiểm tra ngay:</b> Gọi điện trực tiếp cho bạn qua số liên hệ đã biết để xác minh.</li><li><b>Dừng lại, không gửi:</b> Không chuyển tiền khi yêu cầu chưa được xác minh.</li></ol>
+<h3>Tình huống 2: Em nhận được thông báo trúng thưởng</h3>
+<p>Thông báo yêu cầu nộp một khoản phí nhỏ để nhận phần thưởng lớn.</p>
+<ul><li>Không vội tin hoặc làm theo yêu cầu.</li><li>Tra cứu thông tin chương trình trên kênh chính thức và hỏi người đáng tin cậy.</li><li>Không nộp phí trước để nhận thưởng sau.</li></ul>
+<h3>Tình huống 3: Em nhận được email có tệp đính kèm từ địa chỉ lạ</h3>
+<ul><li>Không mở tệp hoặc đường liên kết khi chưa xác minh.</li><li>Kiểm tra người gửi bằng kênh liên hệ độc lập.</li><li>Nếu nghi ngờ đã cung cấp thông tin hoặc chuyển tiền, liên hệ ngân hàng hoặc cơ quan chức năng để được hướng dẫn.</li></ul>
+</section>
+
+<section class="panel" id="quiz">
+<h2 class="section"><span class="num">?</span> Kiểm tra nhanh kiến thức</h2>
+<p>Chọn một đáp án đúng cho mỗi câu. Nhấn <b>Chấm bài</b> để xem kết quả và lời giải.</p>
+<div id="mcq"></div>
+<div class="question" id="truefalse">
+ <div class="qhead"><span class="qtitle">Câu 9. Xác định các nhận định sau là Đúng hay Sai</span><span class="level">NB · TH · VD · VDC</span></div>
+ <p>Một học sinh nhận được email thông báo tài khoản của mình có vấn đề và yêu cầu truy cập vào một đường liên kết để xác minh. Cùng ngày, em cũng nhận được tin nhắn từ một tài khoản mạng xã hội mang tên người quen, đề nghị chuyển tiền gấp. Để bảo đảm an toàn khi giao tiếp trên Internet, em cần bình tĩnh kiểm tra thông tin và lựa chọn cách xử lí phù hợp. Dựa vào kiến thức đã học, hãy xác định tính đúng hoặc sai của các nhận định sau:</p>
+ <div id="tf"></div>
+</div>
+<div class="actions"><button class="check" onclick="grade()">Chấm bài</button><button class="reset" onclick="resetQuiz()">Làm lại</button></div>
+<div class="score" id="score"></div>
+</section>
+<footer>Tài liệu ôn tập Tin học 11 – Bài 9 · Tổng hợp theo giáo án và bài giảng được cung cấp.</footer>
+</main>
+<script>
+const questions=[
+{q:"Khi nhận được tin nhắn yêu cầu chuyển tiền ngay kèm lời đe dọa, nguyên tắc đầu tiên cần thực hiện là gì?",a:["Bình tĩnh xem xét thông tin","Chuyển tiền để tránh phát sinh rắc rối","Gửi mã OTP theo yêu cầu để xác minh tài khoản","Chia sẻ ngay tin nhắn lên mạng xã hội"],c:0,l:"Nhận biết"},
+{q:"Nguyên tắc “Kiểm tra ngay” khuyên người dùng thực hiện việc nào?",a:["Bấm vào liên kết được gửi trong tin nhắn","Xác minh qua kênh liên hệ chính thức","Cung cấp thông tin cá nhân để đối chiếu","Chuyển thử một khoản tiền nhỏ để kiểm tra"],c:1,l:"Nhận biết"},
+{q:"Một người lạ thông báo em trúng thưởng giá trị cao nhưng phải nộp phí trước. Đây có thể là dạng lừa đảo nào?",a:["Lừa đảo giả danh nhân viên hỗ trợ kĩ thuật","Lừa đảo thông báo trúng thưởng giả mạo","Lừa đảo thông qua thư trao đổi nội bộ","Lừa đảo do thiết bị của người dùng gặp lỗi"],c:1,l:"Thông hiểu"},
+{q:"Một email từ địa chỉ lạ yêu cầu mở tệp đính kèm và làm theo hướng dẫn. Cách xử lí phù hợp là gì?",a:["Mở tệp ngay để kiểm tra nội dung bên trong","Chuyển tiếp email cho nhiều người cùng xem","Xác minh người gửi trước khi mở tệp","Tải tệp về tất cả thiết bị đang sử dụng"],c:2,l:"Vận dụng"},
+{q:"Quy tắc an toàn, bảo mật thông tin trong môi trường số yêu cầu người dùng làm gì?",a:["Công khai thông tin cá nhân để dễ kết bạn hơn","Bảo vệ thông tin cá nhân và tổ chức","Dùng chung mật khẩu với bạn bè thân thiết","Chia sẻ mã OTP khi có người yêu cầu xác nhận"],c:1,l:"Thông hiểu"},
+{q:"Hành vi nào phù hợp với quy tắc lành mạnh khi tham gia mạng xã hội?",a:["Dùng lời lẽ xúc phạm người có ý kiến khác","Chia sẻ tin chưa được kiểm chứng từ nhiều nguồn","Chia sẻ thông tin tích cực, chính thống","Kích động tranh cãi để thu hút sự chú ý"],c:2,l:"Vận dụng"},
+{q:"Tài khoản mang tên bạn thân nhắn tin vay tiền gấp và yêu cầu chuyển vào tài khoản lạ. Em nên làm gì?",a:["Chuyển tiền ngay vì tài khoản có tên bạn thân","Gọi trực tiếp cho bạn để xác minh","Gửi ảnh thẻ ngân hàng cho người đang nhắn tin","Đăng công khai thông tin tài khoản nhận tiền"],c:1,l:"Vận dụng cao"},
+{q:"Khi phát hiện tài khoản cá nhân bị mất quyền kiểm soát hoặc bị giả mạo, em nên làm gì?",a:["Im lặng và chờ tài khoản tự khôi phục lại","Báo cho người thân và đơn vị hỗ trợ","Tiếp tục gửi thông tin cá nhân cho người nhắn tin","Cho người khác mượn tài khoản để kiểm tra"],c:1,l:"Vận dụng"}
+];
+const tf=[
+ ["(Nhận biết) Khi nhận được thông báo đáng ngờ trên Internet, người dùng cần ghi nhớ nguyên tắc “Hãy chậm lại” và không vội vàng làm theo yêu cầu.",true,"NB"],
+ ["(Thông hiểu) Việc tự tìm số điện thoại hoặc địa chỉ liên hệ chính thức của cơ quan, tổ chức để xác minh thông tin giúp hạn chế nguy cơ bị lừa đảo.",true,"TH"],
+ ["(Vận dụng) Khi nhận được email từ địa chỉ lạ yêu cầu mở tệp đính kèm để xác minh tài khoản, em nên mở tệp ngay nếu nội dung email có logo của một tổ chức quen thuộc.",false,"VD"],
+ ["(Vận dụng cao) Một tài khoản mạng xã hội mang tên người quen nhắn tin yêu cầu chuyển tiền gấp. Cách xử lí phù hợp là chủ động gọi cho người đó qua số liên hệ đã biết để xác minh, đồng thời chưa chuyển tiền khi chưa rõ sự việc.",true,"VDC"]
+];
+const mcq=document.getElementById("mcq");
+questions.forEach((q,i)=>{
+ let d=document.createElement("div");d.className="question";
+ d.innerHTML=`<div class="qhead"><span class="qtitle">Câu ${i+1}. ${q.q}</span><span class="level">${q.l}</span></div><div class="options">${q.a.map((a,j)=>`<label class="option" data-q="${i}" data-a="${j}"><input type="radio" name="q${i}" value="${j}"><span>${String.fromCharCode(65+j)}. ${a}</span></label>`).join("")}</div><div class="feedback" id="fb${i}"></div>`;
+ mcq.appendChild(d);
+});
+const tfBox=document.getElementById("tf");
+tf.forEach((q,i)=>{
+ let d=document.createElement("div");d.className="tfrow";d.id="tfrow"+i;
+ d.innerHTML=`<div>${String.fromCharCode(97+i)}) ${q[0]}</div><div class="tfcontrols"><label><input type="radio" name="tf${i}" value="true"> Đúng</label><label><input type="radio" name="tf${i}" value="false"> Sai</label></div>`;
+ tfBox.appendChild(d);
+});
+function grade(){
+ let score=0,total=questions.length+tf.length;
+ questions.forEach((q,i)=>{
+  let chosen=document.querySelector(`input[name="q${i}"]:checked`),fb=document.getElementById("fb"+i);
+  document.querySelectorAll(`[data-q="${i}"]`).forEach(el=>{el.classList.remove("correct","wrong");let n=Number(el.dataset.a);if(n===q.c)el.classList.add("correct");if(chosen&&n===Number(chosen.value)&&n!==q.c)el.classList.add("wrong")});
+  if(chosen&&Number(chosen.value)===q.c){score++;fb.className="feedback show good";fb.textContent="Chính xác! "+q.a[q.c];}
+  else{fb.className="feedback show bad";fb.textContent="Đáp án đúng: "+String.fromCharCode(65+q.c)+". "+q.a[q.c];}
+ });
+ tf.forEach((q,i)=>{
+  let chosen=document.querySelector(`input[name="tf${i}"]:checked`),row=document.getElementById("tfrow"+i);
+  row.classList.remove("correct","wrong");
+  if(chosen&&chosen.value===String(q[1])){score++;row.classList.add("correct");}
+  else row.classList.add("wrong");
+  let old=row.querySelector(".tfanswer");if(old)old.remove();
+  let msg=document.createElement("small");msg.className="tfanswer";msg.textContent=" — Đáp án: "+(q[1]?"Đúng":"Sai");row.appendChild(msg);
+ });
+ let s=document.getElementById("score");s.style.display="block";s.textContent=`Kết quả: ${score}/${total} câu đúng. ${score===total?"Rất tốt!":score>=9?"Em đã nắm khá vững kiến thức.":"Hãy xem lại phần tóm tắt và thử làm lại nhé."}`;
+}
+function resetQuiz(){
+ document.querySelectorAll('#quiz input').forEach(x=>x.checked=false);
+ document.querySelectorAll('.option').forEach(x=>x.classList.remove('correct','wrong'));
+ document.querySelectorAll('.feedback').forEach(x=>{x.className='feedback';x.textContent=''});
+ document.querySelectorAll('.tfrow').forEach(x=>{x.classList.remove('correct','wrong');let a=x.querySelector('.tfanswer');if(a)a.remove()});
+ document.getElementById('score').style.display='none';
+}
+</script>
+</body>
+</html>
