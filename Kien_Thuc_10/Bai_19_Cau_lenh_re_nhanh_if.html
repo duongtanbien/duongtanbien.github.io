@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bài 19 – Câu lệnh rẽ nhánh if</title>
+<style>
+:root{--blue:#1769aa;--navy:#123b63;--sky:#eaf5ff;--ink:#203247;--muted:#60758b;--line:#d7e6f3;--green:#16834a}
+*{box-sizing:border-box}body{margin:0;background:#f3f7fb;color:var(--ink);font:16px/1.65 "Segoe UI",Arial,sans-serif}
+header{background:linear-gradient(120deg,#123b63,#1684c7);color:white;padding:34px 18px;text-align:center}header .tag{display:inline-block;border:1px solid #ffffff80;border-radius:30px;padding:4px 13px;font-size:13px}header h1{margin:12px 0 5px;font-size:clamp(24px,4vw,36px)}header p{margin:0;color:#e2f3ff}
+.container{max-width:1050px;margin:24px auto;padding:0 16px 50px}nav{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:22px}nav a{color:var(--blue);background:white;border:1px solid var(--line);border-radius:9px;padding:8px 13px;text-decoration:none;font-weight:600}
+section{background:white;border:1px solid var(--line);border-radius:16px;padding:24px;margin:18px 0;box-shadow:0 5px 18px #173c5b0a}.section-title{display:flex;align-items:center;gap:12px;margin:0 0 18px;color:var(--navy);font-size:23px}.section-title span{background:var(--blue);color:white;border-radius:9px;padding:4px 10px;font-size:15px}
+.intro{background:var(--sky);border-left:5px solid #2387c8;padding:14px 17px;border-radius:8px;margin-bottom:20px}.topic{border:1px solid #dbeaf6;border-radius:12px;margin:16px 0;overflow:hidden;transition:.2s}.topic:hover{border-color:#65a9d8;box-shadow:0 7px 18px #1769aa18;transform:translateY(-2px)}.topic h3{margin:0;padding:12px 16px;background:linear-gradient(90deg,#e5f3ff,#f7fbff);color:#12558a;font-size:18px;border-bottom:1px solid #dbeaf6}.topic-body{padding:14px 17px}.topic-body li{margin:7px 0}.key{color:#075d9c;font-weight:700;background:#eaf5ff;padding:1px 5px;border-radius:4px}
+code{font-family:Consolas,monospace;background:#f0f4f8;border-radius:5px;padding:2px 5px;color:#9b3c22}pre{white-space:pre-wrap;background:#14283d;color:#e6f4ff;padding:14px 16px;border-radius:10px;overflow:auto;font:14px/1.6 Consolas,monospace}.note{font-size:14px;color:var(--muted)}
+.question{padding:16px 0;border-bottom:1px solid #e8eef4}.question:last-child{border:0}.qtitle{font-weight:700;margin-bottom:9px}.level{font-size:12px;color:#1769aa;background:#eaf5ff;border-radius:20px;padding:2px 8px;margin-left:5px}.options{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px}.option{display:flex;gap:9px;align-items:flex-start;padding:9px 11px;border:1px solid #dce6ef;border-radius:9px;cursor:pointer}.option:hover{background:#f3f9ff;border-color:#8bbfe2}.option input{margin-top:5px;accent-color:#1769aa}
+.tfgrid{display:grid;gap:8px;margin-top:10px}.tfrow{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;padding:9px 11px;border:1px solid #e1eaf2;border-radius:9px}.tfchoices{display:flex;gap:14px;white-space:nowrap}.tfchoices label{cursor:pointer}.tfchoices input{accent-color:#1769aa}
+.essay{background:#fbfdff;border:1px solid #dce9f4;border-radius:12px;padding:16px;margin:15px 0}.essay h3{margin:0 0 8px;color:#164f7c;font-size:17px}textarea{width:100%;min-height:140px;padding:12px;border:1px solid #cbd9e6;border-radius:9px;font:15px/1.5 Consolas,monospace;resize:vertical}.rubric{display:none;background:#f0faf4;border-left:4px solid var(--green);padding:13px 16px;margin-top:12px;border-radius:7px}.rubric.show{display:block}.rubric pre{background:#18372b}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}button{border:0;border-radius:9px;padding:11px 19px;font-weight:700;font-size:15px;cursor:pointer}.primary{background:#1769aa;color:white}.primary:hover{background:#10558d}.secondary{background:#e8f1f8;color:#164f7c}.result{display:none;padding:14px 17px;margin-top:16px;border-radius:10px;background:#edf7ff;border:1px solid #b9d9ef;font-weight:700}.result.show{display:block}.correct{border-color:#42a875!important;background:#effaf4!important}.wrong{border-color:#dc7777!important;background:#fff4f4!important}
+footer{text-align:center;color:#71859a;font-size:13px;padding:10px}@media(max-width:600px){section{padding:17px}.tfrow{grid-template-columns:1fr}.section-title{font-size:20px}}
+</style></head>
+<body>
+<header><span class="tag">TIN HỌC 10 · PYTHON</span><h1>BÀI 19. CÂU LỆNH RẼ NHÁNH IF</h1><p>Ôn tập kiến thức trọng tâm và luyện tập củng cố</p></header>
+<div class="container">
+<nav><a href="#lythuyet">A. Lý thuyết</a><a href="#tracnghiem">B1. Trắc nghiệm</a><a href="#dungsai">B2. Đúng – Sai</a><a href="#tuluan">B3. Tự luận</a></nav>
+<section id="lythuyet"><h2 class="section-title"><span>A</span> TÓM TẮT KIẾN THỨC TRỌNG TÂM</h2>
+<div class="intro">Câu lệnh rẽ nhánh giúp chương trình lựa chọn khối lệnh cần thực hiện tùy theo kết quả kiểm tra điều kiện. Trong Python, điều kiện rẽ nhánh thường là một <b>biểu thức lôgic</b> có giá trị <code>True</code> hoặc <code>False</code>.</div>
+<div class="topic"><h3>I. Biểu thức lôgic trong Python</h3><div class="topic-body"><ul>
+<li><b class="key">Khái niệm:</b> biểu thức lôgic chỉ nhận một trong hai giá trị <code>True</code> (đúng) hoặc <code>False</code> (sai), thuộc kiểu dữ liệu <code>bool</code>. Biểu thức so sánh số hoặc xâu kí tự là những biểu thức lôgic cơ bản.</li>
+<li><b class="key">Các phép so sánh:</b> nhỏ hơn <code>&lt;</code>, lớn hơn <code>&gt;</code>, bằng <code>==</code>, nhỏ hơn hoặc bằng <code>&lt;=</code>, lớn hơn hoặc bằng <code>&gt;=</code>, khác nhau <code>!=</code>. Xâu kí tự cũng có thể được so sánh.</li>
+<li><b class="key">Phép toán and (và):</b> <code>X and Y</code> chỉ đúng khi cả X và Y đều đúng.</li>
+<li><b class="key">Phép toán or (hoặc):</b> <code>X or Y</code> đúng khi có ít nhất một biểu thức thành phần đúng; chỉ sai khi cả hai đều sai.</li>
+<li><b class="key">Phép toán not (phủ định):</b> đảo ngược giá trị lôgic, <code>not True</code> là <code>False</code> và ngược lại.</li></ul>
+<pre>10 > 5             # True
+(3 < 2) or (4 > 1) # True
+not (7 == 7)       # False</pre></div></div>
+<div class="topic"><h3>II. Câu lệnh rẽ nhánh if</h3><div class="topic-body">
+<p><b class="key">1. Dạng thiếu:</b> chỉ thực hiện khối lệnh khi điều kiện đúng; nếu điều kiện sai, chương trình bỏ qua khối lệnh.</p><pre>if &lt;điều kiện&gt;:
+    &lt;khối lệnh&gt;</pre>
+<p><b class="key">2. Dạng đủ:</b> điều kiện đúng thì thực hiện khối lệnh 1; điều kiện sai thì thực hiện khối lệnh 2.</p><pre>if &lt;điều kiện&gt;:
+    &lt;khối lệnh 1&gt;
+else:
+    &lt;khối lệnh 2&gt;</pre>
+<ul><li><b class="key">Dấu hai chấm:</b> sau điều kiện của <code>if</code> và sau từ khóa <code>else</code> phải có dấu <code>:</code>.</li><li><b class="key">Thụt lề:</b> các lệnh trong cùng một khối phải lùi vào và thẳng hàng, thường dùng 4 dấu cách hoặc một tab.</li><li><b class="key">Cách thực hiện:</b> Python kiểm tra điều kiện; dạng đủ sẽ chọn một trong hai nhánh, không thực hiện đồng thời cả hai nhánh.</li></ul>
+</div></div>
+<div class="topic"><h3>III. Câu lệnh if ... else lồng nhau</h3><div class="topic-body"><p>Để xử lí bài toán có nhiều trường hợp, có thể đặt câu lệnh <code>if ... else</code> bên trong một nhánh của câu lệnh <code>if ... else</code> khác. Cách viết này thường dùng khi cần phân loại nhiều mức hoặc biện luận phương trình.</p><pre>if dieu_kien_1:
+    if dieu_kien_2:
+        # Khối lệnh khi cả hai điều kiện đúng
+    else:
+        # Khối lệnh khi điều kiện 1 đúng,
+        # điều kiện 2 sai
+else:
+    # Khối lệnh khi điều kiện 1 sai</pre><div class="intro"><b>Ghi nhớ:</b> chú ý dấu hai chấm và thụt lề để xác định chính xác khối lệnh thuộc nhánh nào.</div></div></div>
+</section>
+<section id="tracnghiem"><h2 class="section-title"><span>B1</span> TRẮC NGHIỆM NHIỀU LỰA CHỌN</h2><p class="note">Chọn một phương án đúng nhất cho mỗi câu. Câu hỏi và thứ tự phương án được giữ cố định khi tải lại trang.</p>
+<div class="question" data-answer="D"><div class="qtitle">Câu 1 <span class="level">Nhận biết</span>. Trong Python, biểu thức lôgic chỉ nhận giá trị thuộc kiểu dữ liệu nào?</div><div class="options">
+<label class="option"><input type="radio" name="mc1" value="A">A. <code>int</code></label><label class="option"><input type="radio" name="mc1" value="B">B. <code>float</code></label><label class="option"><input type="radio" name="mc1" value="C">C. <code>str</code></label><label class="option"><input type="radio" name="mc1" value="D">D. <code>bool</code></label></div></div>
+<div class="question" data-answer="B"><div class="qtitle">Câu 2 <span class="level">Nhận biết</span>. Kí hiệu nào trong Python dùng để so sánh hai giá trị và kiểm tra xem chúng có khác nhau hay không?</div><div class="options">
+<label class="option"><input type="radio" name="mc2" value="A">A. <code>&lt;&gt;</code></label><label class="option"><input type="radio" name="mc2" value="B">B. <code>!=</code></label><label class="option"><input type="radio" name="mc2" value="C">C. <code>==</code></label><label class="option"><input type="radio" name="mc2" value="D">D. <code>=/=</code></label></div></div>
+<div class="question" data-answer="C"><div class="qtitle">Câu 3 <span class="level">Thông hiểu</span>. Biểu thức lôgic nào diễn đạt đúng điều kiện “số <code>y</code> nằm ngoài đoạn [1; 2]”?</div><div class="options">
+<label class="option"><input type="radio" name="mc3" value="A">A. <code>1 &lt;= y &lt;= 2</code></label><label class="option"><input type="radio" name="mc3" value="B">B. <code>y &lt; 1 and y &gt; 2</code></label><label class="option"><input type="radio" name="mc3" value="C">C. <code>y &lt; 1 or y &gt; 2</code></label><label class="option"><input type="radio" name="mc3" value="D">D. <code>1 &lt; y &lt; 2</code></label></div></div>
+<div class="question" data-answer="B"><div class="qtitle">Câu 4 <span class="level">Vận dụng</span>. Một siêu thị bán cam với giá 12 000 đồng/kg nếu mua dưới 5 kg và 10 000 đồng/kg nếu mua từ 5 kg trở lên. Với đoạn chương trình sau, khi nhập <code>c = 5</code>, số tiền được in ra là bao nhiêu?</div><pre>c = float(input("Nhập số kg cam: "))
+if c < 5:
+    print("Số tiền:", c * 12000)
+else:
+    print("Số tiền:", c * 10000)</pre><div class="options">
+<label class="option"><input type="radio" name="mc4" value="A">A. 60 000 đồng</label><label class="option"><input type="radio" name="mc4" value="B">B. 50 000 đồng</label><label class="option"><input type="radio" name="mc4" value="C">C. 55 000 đồng</label><label class="option"><input type="radio" name="mc4" value="D">D. Không có kết quả nào được in</label></div></div>
+<div class="actions"><button class="primary" onclick="gradeMC()">Chấm trắc nghiệm</button><button class="secondary" onclick="resetMC()">Làm lại phần trắc nghiệm</button></div><div id="mcResult" class="result"></div></section>
+<section id="dungsai"><h2 class="section-title"><span>B2</span> TRẮC NGHIỆM ĐÚNG – SAI</h2><p class="note">Với mỗi nhận định, chọn Đúng hoặc Sai.</p>
+<div class="question" data-tf="D,D,S,S"><div class="qtitle">Câu 1. Trong giờ thực hành Tin học 10, bạn An thử các biểu thức lôgic trong cửa sổ tương tác Python:</div><pre>>>> a, b, s = 10, 2, "Number"
+>>> kq1 = (a > 10) or (b < 3)
+>>> kq2 = (s == "number") and (b >= 2)
+>>> kq3 = not kq1</pre><p>Dựa vào kết quả các biểu thức, hãy xác định tính đúng sai của các nhận định:</p><div class="tfgrid">
+<div class="tfrow"><span>a) Phép <code>or</code> chỉ sai khi cả hai vế sai, vì vậy <code>kq1</code> nhận giá trị <code>True</code>.</span><span class="tfchoices"><label><input type="radio" name="tf1a" value="D"> Đúng</label><label><input type="radio" name="tf1a" value="S"> Sai</label></span></div>
+<div class="tfrow"><span>b) Hai xâu <code>"Number"</code> và <code>"number"</code> khác nhau nên <code>kq2</code> có giá trị <code>False</code>.</span><span class="tfchoices"><label><input type="radio" name="tf1b" value="D"> Đúng</label><label><input type="radio" name="tf1b" value="S"> Sai</label></span></div>
+<div class="tfrow"><span>c) Vì <code>kq1</code> là <code>True</code>, nên <code>kq3 = not kq1</code> cũng nhận giá trị <code>True</code>.</span><span class="tfchoices"><label><input type="radio" name="tf1c" value="D"> Đúng</label><label><input type="radio" name="tf1c" value="S"> Sai</label></span></div>
+<div class="tfrow"><span>d) Biểu thức <code>100 % 4 == 0</code> có giá trị <code>False</code> vì <code>==</code> dùng để gán số 0 cho phần dư.</span><span class="tfchoices"><label><input type="radio" name="tf1d" value="D"> Đúng</label><label><input type="radio" name="tf1d" value="S"> Sai</label></span></div></div></div>
+<div class="question" data-tf="D,D,S,S"><div class="qtitle">Câu 2. Bạn Minh viết chương trình nhập một số tự nhiên <code>n</code> và thông báo số chẵn hoặc số lẻ:</div><pre>n = int(input("Nhập số tự nhiên n: "))
+if n % 2 == 0:
+    print("Số đã nhập là số chẵn.")
+else:
+    print("Số đã nhập là số lẻ.")</pre><p>Dựa vào cấu trúc và cách hoạt động của chương trình, hãy xác định tính đúng sai:</p><div class="tfgrid">
+<div class="tfrow"><span>a) Đoạn chương trình sử dụng câu lệnh rẽ nhánh dạng đủ <code>if ... else</code>.</span><span class="tfchoices"><label><input type="radio" name="tf2a" value="D"> Đúng</label><label><input type="radio" name="tf2a" value="S"> Sai</label></span></div>
+<div class="tfrow"><span>b) Hai từ khóa <code>if</code> và <code>else</code> thẳng lề trái; hai lệnh <code>print()</code> được thụt lề và thẳng hàng.</span><span class="tfchoices"><label><input type="radio" name="tf2b" value="D"> Đúng</label><label><input type="radio" name="tf2b" value="S"> Sai</label></span></div>
+<div class="tfrow"><span>c) Nếu nhập <code>n = 7</code>, chương trình thực hiện cả hai lệnh <code>print()</code> để kiểm tra lại.</span><span class="tfchoices"><label><input type="radio" name="tf2c" value="D"> Đúng</label><label><input type="radio" name="tf2c" value="S"> Sai</label></span></div>
+<div class="tfrow"><span>d) Nếu bỏ <code>else:</code> và đưa lệnh in số lẻ ra lề trái, lệnh này chỉ chạy khi <code>n</code> là số lẻ.</span><span class="tfchoices"><label><input type="radio" name="tf2d" value="D"> Đúng</label><label><input type="radio" name="tf2d" value="S"> Sai</label></span></div></div></div>
+<div class="actions"><button class="primary" onclick="gradeTF()">Chấm đúng – sai</button><button class="secondary" onclick="resetTF()">Làm lại phần đúng – sai</button></div><div id="tfResult" class="result"></div></section>
+<section id="tuluan"><h2 class="section-title"><span>B3</span> TỰ LUẬN – VIẾT CHƯƠNG TRÌNH PYTHON</h2><p class="note">Nhập lời giải vào ô bên dưới từng câu. Nhấn “Chấm bài tự luận – Hiện đáp án” để xem đáp án tham khảo và biểu điểm.</p>
+<div class="essay"><h3>Câu 1 <span class="level">Thông hiểu</span> (1,0 điểm)</h3><p>Viết chương trình Python nhập từ bàn phím ba số thực <code>a</code>, <code>b</code>, <code>c</code> là độ dài ba đoạn thẳng. Kiểm tra ba đoạn thẳng có lập thành tam giác hay không (cả ba cạnh dương và tổng độ dài hai cạnh bất kì lớn hơn cạnh còn lại). Nếu lập thành tam giác, tính và in chu vi; nếu không, thông báo “Ba số không lập thành tam giác”.</p><textarea id="essay1" placeholder="Nhập chương trình Python của em tại đây..."></textarea><div class="rubric" id="rubric1"><b>Đáp án tham khảo:</b><pre>a = float(input("Nhập cạnh a: "))
+b = float(input("Nhập cạnh b: "))
+c = float(input("Nhập cạnh c: "))
+if a > 0 and b > 0 and c > 0 and a + b > c and a + c > b and b + c > a:
+    P = a + b + c
+    print("Chu vi tam giác là:", P)
+else:
+    print("Ba số không lập thành tam giác")</pre><b>Biểu điểm:</b> Nhập đúng ba số thực bằng <code>float(input(...))</code> (0,2đ); viết đúng điều kiện kiểm tra tam giác với <code>and</code> (0,4đ); tính chu vi và dùng <code>if ... else</code> in kết quả cho hai trường hợp (0,4đ).</div></div>
+<div class="essay"><h3>Câu 2 <span class="level">Vận dụng</span> (1,0 điểm)</h3><p>Viết chương trình Python nhập hai số thực <code>a</code>, <code>b</code> và dùng cấu trúc <code>if ... else</code> lồng nhau để giải phương trình bậc nhất <code>ax + b = 0</code>. Xử lí ba trường hợp: vô số nghiệm khi <code>a = 0</code> và <code>b = 0</code>; vô nghiệm khi <code>a = 0</code> và <code>b != 0</code>; có nghiệm duy nhất <code>x = -b/a</code> khi <code>a != 0</code>. Làm tròn nghiệm đến 2 chữ số thập phân bằng <code>round()</code>.</p><textarea id="essay2" placeholder="Nhập chương trình Python của em tại đây..."></textarea><div class="rubric" id="rubric2"><b>Đáp án tham khảo:</b><pre>a = float(input("Nhập hệ số a: "))
+b = float(input("Nhập hệ số b: "))
+if a == 0:
+    if b == 0:
+        print("Phương trình có vô số nghiệm")
+    else:
+        print("Phương trình vô nghiệm")
+else:
+    x = -b / a
+    print("Phương trình có nghiệm duy nhất x =", round(x, 2))</pre><b>Biểu điểm:</b> Nhập đúng hai số thực <code>a</code>, <code>b</code> (0,2đ); xử lí đúng trường hợp <code>a == 0</code> bằng nhánh lồng nhau cho <code>b == 0</code> và <code>b != 0</code> (0,4đ); xử lí đúng nhánh <code>a != 0</code>, tính nghiệm và làm tròn (0,4đ).</div></div>
+<div class="essay"><h3>Câu 3 <span class="level">Vận dụng</span> (1,0 điểm)</h3><p>Năm <code>n</code> là năm nhuận nếu chia hết cho 400 hoặc chia hết cho 4 đồng thời không chia hết cho 100. Viết chương trình Python nhập số năm nguyên dương <code>n</code>, kiểm tra và thông báo năm đó có phải năm nhuận hay không; đồng thời in số ngày tương ứng (366 ngày nếu nhuận, 365 ngày nếu không nhuận).</p><textarea id="essay3" placeholder="Nhập chương trình Python của em tại đây..."></textarea><div class="rubric" id="rubric3"><b>Đáp án tham khảo:</b><pre>n = int(input("Nhập số năm n: "))
+if n % 400 == 0 or (n % 4 == 0 and n % 100 != 0):
+    print(n, "là năm nhuận")
+    print("Số ngày của năm là 366 ngày")
+else:
+    print(n, "không là năm nhuận")
+    print("Số ngày của năm là 365 ngày")</pre><b>Biểu điểm:</b> Nhập đúng số nguyên <code>n</code> (0,2đ); viết đúng biểu thức điều kiện kết hợp <code>or</code>, <code>and</code> và ngoặc đơn (0,4đ); tổ chức đúng hai khối lệnh <code>if</code>, <code>else</code> và in thông báo cùng số ngày (0,4đ).</div></div>
+<div class="actions"><button class="primary" onclick="showRubrics()">Chấm bài tự luận – Hiện đáp án</button><button class="secondary" onclick="resetEssays()">Xóa phần trả lời</button></div><div id="essayNotice" class="result">Đã mở đáp án tham khảo và biểu điểm cho cả ba câu. Giáo viên đối chiếu bài làm của học sinh với các tiêu chí chấm.</div></section>
+<footer>Tài liệu ôn tập Tin học 10 · Bài 19: Câu lệnh rẽ nhánh if</footer></div>
+<script>
+function gradeMC(){let total=0,done=0;document.querySelectorAll('#tracnghiem .question').forEach(q=>{q.classList.remove('correct','wrong');let c=q.querySelector('input:checked');if(c){done++;if(c.value===q.dataset.answer){total++;q.classList.add('correct')}else q.classList.add('wrong')}});let b=document.getElementById('mcResult');b.textContent=`Em trả lời đúng ${total}/4 câu (${done}/4 câu đã chọn đáp án).`;b.classList.add('show')}
+function resetMC(){document.querySelectorAll('#tracnghiem input').forEach(x=>x.checked=false);document.querySelectorAll('#tracnghiem .question').forEach(q=>q.classList.remove('correct','wrong'));let b=document.getElementById('mcResult');b.classList.remove('show');b.textContent=''}
+function gradeTF(){let score=0,answered=0;document.querySelectorAll('#dungsai .question').forEach((q,qi)=>q.dataset.tf.split(',').forEach((a,ai)=>{let s=q.querySelector(`input[name="tf${qi+1}${'abcd'[ai]}"]:checked`);if(s){answered++;if(s.value===a)score++}}));let b=document.getElementById('tfResult');b.textContent=`Em xác định đúng ${score}/8 nhận định (${answered}/8 nhận định đã chọn).`;b.classList.add('show')}
+function resetTF(){document.querySelectorAll('#dungsai input').forEach(x=>x.checked=false);let b=document.getElementById('tfResult');b.classList.remove('show');b.textContent=''}
+function showRubrics(){document.querySelectorAll('.rubric').forEach(x=>x.classList.add('show'));document.getElementById('essayNotice').classList.add('show')}
+function resetEssays(){['essay1','essay2','essay3'].forEach(id=>document.getElementById(id).value='');document.querySelectorAll('.rubric').forEach(x=>x.classList.remove('show'));document.getElementById('essayNotice').classList.remove('show')}
+</script></body></html>

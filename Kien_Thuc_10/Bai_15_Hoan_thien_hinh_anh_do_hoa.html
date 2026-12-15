@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bài 15. Hoàn thiện hình ảnh đồ họa</title>
+<style>
+:root{--blue:#174d78;--blue2:#287eaa;--ink:#243447;--muted:#617487;--green:#16836e;--line:#d7e3ec}
+*{box-sizing:border-box}
+body{margin:0;background:#f2f7fb;color:var(--ink);font-family:"Segoe UI",Arial,sans-serif;line-height:1.65}
+header{background:linear-gradient(125deg,#123d62,#287eaa);color:white;padding:34px 18px 30px;text-align:center;box-shadow:0 4px 15px #153b5a25}
+header .tag{display:inline-block;padding:5px 13px;border:1px solid #ffffff70;border-radius:30px;font-size:13px;letter-spacing:.4px}
+header h1{font-size:clamp(23px,4vw,34px);margin:12px 0 5px;text-transform:uppercase}
+header p{margin:0;color:#e3f2fc}
+.wrap{max-width:1080px;margin:24px auto;padding:0 16px 50px}
+.nav{display:flex;flex-wrap:wrap;gap:9px;justify-content:center;margin:0 0 22px}
+.nav a{background:white;border:1px solid var(--line);color:var(--blue);padding:8px 14px;border-radius:24px;text-decoration:none;font-weight:650;font-size:14px;transition:.2s}
+.nav a:hover{background:var(--blue);color:white;transform:translateY(-2px)}
+.section{background:white;border:1px solid var(--line);border-radius:15px;padding:23px;margin:18px 0;box-shadow:0 5px 18px #183e5a0b}
+.section-title{display:flex;align-items:center;gap:11px;color:var(--blue);font-size:21px;margin:0 0 18px;padding-bottom:10px;border-bottom:2px solid #e5eff6}
+.num{display:grid;place-items:center;min-width:34px;height:34px;border-radius:10px;background:var(--blue);color:white;font-size:16px}
+.topic{border-left:5px solid var(--green);background:#f8fbfd;border-radius:9px;padding:15px 17px;margin:15px 0;transition:.22s}
+.topic:hover{background:#eef8f6;box-shadow:0 5px 14px #16836e18;transform:translateX(3px)}
+.topic h3{margin:0 0 9px;color:#147665;font-size:18px}
+.topic h3 span{display:inline-block;background:#d9f2ec;color:#126a5b;border-radius:6px;padding:2px 9px;margin-right:6px}
+.key{font-weight:700;color:#145c91;background:#e4f2ff;padding:1px 5px;border-radius:4px}
+.note{background:#fff8df;border-left:4px solid #e5ad27;padding:11px 14px;border-radius:7px;margin:12px 0}
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:14px}
+th{background:#1d557f;color:white}
+th,td{border:1px solid #cbd8e2;padding:10px;text-align:left;vertical-align:top}
+tr:nth-child(even) td{background:#f5f9fc}
+.pill{display:inline-block;background:#e7f1fa;color:#205c86;border-radius:20px;padding:2px 9px;font-size:12px;font-weight:700;margin-left:5px}
+.question{border:1px solid var(--line);border-radius:12px;padding:17px;margin:15px 0;background:#fff}
+.qhead{font-weight:700;margin-bottom:12px;color:#233f59}
+.level{font-size:11px;color:#fff;background:#5684a5;border-radius:4px;padding:2px 7px;margin-left:6px;white-space:nowrap}
+.options{display:grid;gap:8px}
+.option{display:flex;gap:10px;align-items:flex-start;padding:9px 11px;border:1px solid #dce6ed;border-radius:8px;cursor:pointer;transition:.15s}
+.option:hover{background:#f0f7fc;border-color:#80b4d5}
+.option input{margin-top:5px;accent-color:#17618f}
+.option.correct{background:#fff3bd!important;border:1px solid #e2b52c;color:#8b4c00;font-weight:650}
+.option.wrong{background:#fff0ef!important;border:1px solid #e6a09b;color:#a12a22}
+.tfrow{padding:12px 0;border-top:1px dashed #d8e3eb}
+.tfrow:first-of-type{border-top:0}
+.tftext{margin-bottom:8px}
+.tfchoices{display:flex;gap:18px;flex-wrap:wrap}
+.tfchoices label{cursor:pointer;color:#42566a}
+.tfchoices input{accent-color:#17618f}
+textarea{width:100%;min-height:105px;border:1px solid #c8d7e2;border-radius:9px;padding:11px 12px;font:inherit;resize:vertical;background:#fcfdff}
+textarea:focus{outline:2px solid #9bc8e4;border-color:#397fa9}
+.answer{display:none;margin-top:13px;padding:14px;background:#f0f8f5;border-left:4px solid #16836e;border-radius:8px}
+.answer.show{display:block}
+.rubric{font-size:14px;color:#42566a}
+.actions{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:25px 0}
+button{border:0;border-radius:9px;padding:12px 22px;font-size:15px;font-weight:700;cursor:pointer;transition:.2s}
+button:hover{transform:translateY(-2px);filter:brightness(1.04)}
+.primary{background:var(--blue);color:white;box-shadow:0 4px 10px #174d7830}
+.secondary{background:#e5eef5;color:#244b69}
+#result{display:none;background:#eaf5fb;border:1px solid #b9d5e7;border-radius:12px;padding:18px;text-align:center;margin:20px 0}
+#result.show{display:block}
+#result strong{color:#174d78;font-size:20px}
+.feedback{font-size:13px;margin-top:8px;color:var(--muted)}
+footer{text-align:center;color:#718397;font-size:13px;padding:12px}
+@media(max-width:650px){.section{padding:16px}.section-title{font-size:18px}table{font-size:12px}th,td{padding:7px}.wrap{padding-left:10px;padding-right:10px}}
+</style>
+</head>
+<body>
+<header>
+<div class="tag">ÔN TẬP KIẾN THỨC TIN HỌC</div>
+<h1>Bài 15. Hoàn thiện hình ảnh đồ họa</h1>
+<p>Hệ thống kiến thức trọng tâm – Bài tập củng cố</p>
+</header>
+<main class="wrap">
+<nav class="nav">
+<a href="#lythuyet">📘 Lý thuyết</a><a href="#tracnghiem">✍️ Trắc nghiệm</a>
+<a href="#dungsai">☑ Đúng – Sai</a><a href="#tuluan">📝 Tự luận</a>
+</nav>
+
+<section class="section" id="lythuyet">
+<h2 class="section-title"><span class="num">A</span> TÓM TẮT KIẾN THỨC TRỌNG TÂM</h2>
+<div class="topic">
+<h3><span>I</span> Quy trình phân tích và triển khai một sản phẩm thiết kế đồ họa</h3>
+<p><b>1. Xác định yêu cầu và ý tưởng thiết kế:</b> Trước khi thiết kế sản phẩm số như tờ rơi, banner, băng-rôn, áp phích, poster, logo hoặc thiệp chúc mừng, cần xác định:</p>
+<ul>
+<li>Thông tin cần cung cấp cho người xem và thứ tự quan trọng của thông tin.</li>
+<li>Hình ảnh minh họa phù hợp.</li>
+<li>Màu sắc chủ đạo của sản phẩm.</li>
+</ul>
+<p><b>2. Nguyên tắc chia nhỏ đối tượng:</b> Chia hình vẽ tổng thể thành các nhóm đối tượng độc lập, thực hiện từng phần rồi sắp xếp vào vị trí phù hợp và chỉnh sửa màu sắc.</p>
+<table>
+<thead><tr><th>Thành phần</th><th>Cách thực hiện</th></tr></thead>
+<tbody>
+<tr><td><b>Nền</b></td><td>Tạo các mảng màu bằng hình chữ nhật; kết hợp Union để gộp dây tam giác và Difference để cắt tạo đường răng cưa.</td></tr>
+<tr><td><b>Dây cờ tam giác</b></td><td>Dùng Group để co giãn cả dây cho vừa khung; dùng Ungroup để tô màu riêng từng lá cờ.</td></tr>
+<tr><td><b>Sách và giá sách</b></td><td>Kết hợp hình chữ nhật và màu chuyển sắc để tạo độ cong ở mép gáy. Nên vẽ ngoài vùng nền, Group lại rồi mới đặt vào vị trí. Hoàn thiện sách ở trạng thái thẳng đứng trước khi xoay nghiêng.</td></tr>
+<tr><td><b>Các đoạn văn bản</b></td><td>Nhập từng nội dung thành đối tượng văn bản riêng; thống nhất cỡ chữ và màu sắc.</td></tr>
+<tr><td><b>Bóng hội thoại</b></td><td>Xếp chồng hình elip và hình tam giác, dùng Path / Union để hợp nhất; đặt văn bản vào trong và điều chỉnh thứ tự lớp.</td></tr>
+<tr><td><b>Đường ngăn cách nét đứt</b></td><td>Dùng công cụ Pen vẽ đoạn thẳng; mở Fill and Stroke, chọn Stroke style để chỉnh Width và Dashes.</td></tr>
+</tbody></table>
+<div class="note"><b>Ghi nhớ:</b> Chia sản phẩm thành các nhóm đối tượng nhỏ giúp dễ thiết kế, chỉnh sửa và sắp xếp từng thành phần.</div>
+</div>
+
+<div class="topic">
+<h3><span>II</span> Một số kỹ thuật và lưu ý khi hoàn thiện sản phẩm trong Inkscape</h3>
+<p><b>1. Nhóm và tách nhóm (Group / Ungroup):</b></p>
+<ul>
+<li><span class="key">Group</span>: Nhóm các đối tượng thành phần (ví dụ một quyển sách hoặc cả giá sách) để thay đổi kích thước đồng loạt hoặc di chuyển cả cụm.</li>
+<li><span class="key">Ungroup</span>: Bỏ nhóm khi cần chỉnh sửa riêng từng thành phần bên trong, chẳng hạn đổi màu từng lá cờ hoặc quyển sách.</li>
+</ul>
+<p><b>2. Thao tác với chi tiết nhỏ:</b> Khi cần căn chỉnh khớp các chi tiết nhỏ như dải trang trí trên bìa sách, nên phóng to vùng làm việc bằng cách giữ <span class="key">Ctrl</span> và cuộn chuột; đồng thời tạm thời tắt chế độ bắt dính <span class="key">Snap</span>.</p>
+<p><b>3. Làm việc ngoài vùng nền:</b> Với cụm đối tượng phức tạp như giá sách, nên vẽ ở vùng trống bên ngoài rồi mới ghép vào nền để tránh chọn nhầm đối tượng nền.</p>
+<div class="note"><b>Mẹo thực hành:</b> Group để thao tác cả cụm; Ungroup để chỉnh sửa từng phần; phóng to và tắt Snap để căn chỉnh chi tiết.</div>
+</div>
+
+<div class="topic">
+<h3><span>III</span> Xuất sản phẩm hoàn thiện ra định dạng đồ họa điểm ảnh (PNG)</h3>
+<p>Sau khi hoàn tất thiết kế ở định dạng vectơ <span class="key">.svg</span>, chọn <span class="key">File / Export PNG Image</span> hoặc nhấn <span class="key">Shift + Ctrl + E</span> để xuất sản phẩm thành ảnh điểm ảnh <span class="key">.png</span>, phục vụ chia sẻ, in ấn hoặc đăng tải.</p>
+<table>
+<thead><tr><th>Nhóm thông số</th><th>Tùy chọn / Thành phần</th><th>Ý nghĩa và công dụng</th></tr></thead>
+<tbody>
+<tr><td><b>Export area<br>(Vùng xuất ảnh)</b></td><td><b>Page</b></td><td>Xuất toàn bộ đối tượng nằm trong khung trang giấy in.</td></tr>
+<tr><td></td><td><b>Selection</b></td><td>Chỉ xuất các đối tượng đang được chọn.</td></tr>
+<tr><td></td><td><b>Drawing / Custom</b></td><td>Xuất toàn vùng hình vẽ hoặc theo tọa độ tự chọn.</td></tr>
+<tr><td><b>Image size<br>(Kích thước ảnh)</b></td><td><b>Width, Height, dpi</b></td><td>Thiết lập chiều rộng, chiều cao theo pixel và mật độ điểm ảnh (dpi).</td></tr>
+<tr><td><b>Filename<br>(Tên tệp xuất)</b></td><td><b>Ô nhập tên tệp, Export As..., Export</b></td><td>Xác định tên tệp, thư mục lưu trữ và nhấn Export để hoàn tất xuất ảnh.</td></tr>
+</tbody></table>
+<div class="note"><b>Phân biệt vùng xuất:</b> Page = khung trang in; Selection = đối tượng được chọn; Drawing = toàn vùng hình vẽ; Custom = vùng theo tọa độ tự chọn.</div>
+</div>
+</section>
+
+<section class="section" id="tracnghiem">
+<h2 class="section-title"><span class="num">B1</span> TRẮC NGHIỆM NHIỀU LỰA CHỌN <span class="pill">4 câu có nội dung</span></h2>
+<div id="mcq"></div>
+</section>
+
+<section class="section" id="dungsai">
+<h2 class="section-title"><span class="num">B2</span> TRẮC NGHIỆM ĐÚNG – SAI <span class="pill">2 tình huống</span></h2>
+<div id="tf"></div>
+</section>
+
+<section class="section" id="tuluan">
+<h2 class="section-title"><span class="num">B3</span> TỰ LUẬN TRẢ LỜI NGẮN <span class="pill">3 câu</span></h2>
+<p>Em nhập câu trả lời vào ô bên dưới từng câu. Đáp án tham khảo và hướng dẫn chấm chỉ xuất hiện sau khi nhấn <b>Chấm bài</b>.</p>
+<div id="essays"></div>
+</section>
+
+<div class="actions">
+<button class="primary" id="gradeBtn">✓ CHẤM BÀI</button>
+<button class="secondary" id="resetBtn">↻ LÀM LẠI</button>
+</div>
+<div id="result" aria-live="polite"></div>
+<footer>Ôn tập Tin học – Bài 15. Hoàn thiện hình ảnh đồ họa</footer>
+</main>
+
+<script>
+const mcqData=[
+{q:"Sau khi hoàn thành thiết kế trong Inkscape, muốn xuất sản phẩm thành tệp ảnh điểm ảnh có định dạng .png, em cần sử dụng lệnh nào?",level:"Nhận biết",a:["File / Save","File / Export PNG Image","Path / Object to Path","Objects / Fill and Stroke"],correct:1,why:"Lệnh File / Export PNG Image dùng để xuất sản phẩm thiết kế sang định dạng ảnh điểm ảnh PNG."},
+{q:"Trong hộp thoại Export PNG Image, tùy chọn Page ở mục Export area dùng để xuất phần nào của bản thiết kế?",level:"Nhận biết",a:["Toàn bộ đối tượng trong khung trang in","Chỉ các đối tượng đang được chọn","Toàn vùng hình vẽ kể cả ngoài trang","Vùng ảnh theo tọa độ tự nhập"],correct:0,why:"Page xuất toàn bộ đối tượng nằm trong khung trang giấy in."},
+{q:"Khi tạo đường ngăn cách nét đứt bằng công cụ Pen, em cần thiết lập thông số nào để thay đổi độ dày và kiểu nét?",level:"Thông hiểu",a:["Fill: Opacity và màu tô","Stroke paint: kiểu hoa văn","Stroke style: Width và Dashes","Fill: chọn chế độ trong suốt"],correct:2,why:"Stroke style cho phép chỉnh độ dày nét ở Width và kiểu nét đứt ở Dashes."},
+{q:"Một tấm thiệp đã nằm gọn trong khung trang in nhưng bên ngoài còn các hình nháp. Muốn xuất PNG chỉ chứa phần thiệp trong khung trang, nên chọn vùng xuất nào?",level:"Vận dụng",a:["Drawing","Selection","Page","Custom"],correct:2,why:"Page chỉ xuất phần nằm trong khung trang giấy in, không lấy các hình nháp nằm ngoài khung."}
+];
+const tfData=[
+{title:"Tình huống 1. Thiết kế nền tờ rơi Hội sách Hà Nội",context:"Một nhóm học sinh thiết kế tờ rơi trên Inkscape. Nhóm tạo hình chữ nhật màu xanh, nhân bản các hình tam giác thành dây cờ, dùng Union để hợp nhất dây tam giác rồi dùng Difference với hình chữ nhật xanh để tạo đường biên răng cưa. Cuối cùng, nhóm đặt hình chữ nhật màu vàng ở lớp dưới cùng. Hãy xác định đúng hoặc sai cho từng nhận định.",items:[
+["Chia sản phẩm đồ họa phức tạp thành các nhóm đối tượng nhỏ giúp dễ thực hiện, sắp xếp và chỉnh sửa.",true],
+["Phép Difference có thể cắt phần giao của dây tam giác khỏi hình chữ nhật xanh để tạo đường biên răng cưa.",true],
+["Sau khi Union các tam giác thành một đối tượng, vẫn có thể tô màu riêng từng tam giác mà không cần tách đối tượng.",false],
+["Hình chữ nhật màu vàng phải nằm trên cùng và che hình chữ nhật xanh thì đường răng cưa mới xuất hiện.",false]
+],why:"a đúng vì chia nhỏ đối tượng giúp triển khai sản phẩm thuận lợi. b đúng vì Difference lấy phần hình lớp dưới không thuộc hình lớp trên. c sai vì Union hợp nhất các phần thành một hình thống nhất; muốn chỉnh riêng cần có các đối tượng tách biệt. d sai vì hình chữ nhật vàng được đặt ở lớp dưới cùng, không che phần răng cưa."},
+{title:"Tình huống 2. Hoàn thiện sách và giá sách trên tờ rơi",context:"Bạn Minh vẽ gáy sách và các vạch trang trí ở vùng trống ngoài nền tờ rơi. Khi căn chỉnh chi tiết nhỏ, Minh giữ Ctrl và cuộn chuột để phóng to, đồng thời tắt Snap. Sau khi hoàn thiện một quyển sách, Minh Group các thành phần, sao chép thành nhiều quyển rồi muốn đổi màu từng quyển. Hãy xác định đúng hoặc sai cho từng nhận định.",items:[
+["Vẽ cụm sách và giá sách ở vùng trống ngoài nền trước khi đưa vào giúp hạn chế chọn nhầm đối tượng nền.",true],
+["Phóng to vùng làm việc và tắt Snap giúp căn chỉnh các chi tiết trang trí nhỏ thuận lợi hơn.",true],
+["Sau khi Group các thành phần của quyển sách, có thể đổi màu riêng gáy sách mà không cần Ungroup.",false],
+["Nên xoay nghiêng gáy sách ngay từ đầu rồi mới vẽ các vạch trang trí nằm ngang trên bìa.",false]
+],why:"a, b đúng theo các lưu ý khi hoàn thiện sản phẩm. c sai vì muốn chỉnh thuộc tính riêng của thành phần bên trong nhóm cần Ungroup. d sai vì nên hoàn thiện sách ở trạng thái thẳng đứng trước khi xoay nghiêng để tạo cảm giác tự nhiên."}
+];
+const essayData=[
+{q:"Nêu ý nghĩa của ba nhóm thông số chính (Export area, Image size, Filename) trong cửa sổ File / Export PNG Image của Inkscape.",answer:"Export area dùng để chọn vùng đối tượng cần xuất ra ảnh (Page, Drawing, Selection, Custom). Image size dùng để thiết lập chiều rộng, chiều cao theo pixel và độ phân giải (dpi) của ảnh. Filename dùng để xác định tên tệp và thư mục lưu tệp ảnh.",rubric:["Export area: Chọn vùng đối tượng cần xuất (Page, Drawing, Selection, Custom): 0,35 điểm.","Image size: Thiết lập chiều rộng, chiều cao theo pixel và độ phân giải dpi: 0,35 điểm.","Filename: Xác định tên tệp và đường dẫn thư mục lưu: 0,30 điểm."]},
+{q:"Trong quá trình vẽ dây cờ tam giác và giá sách trên tờ rơi Hội chợ sách, khi nào em cần dùng lệnh Group và khi nào cần dùng lệnh Ungroup?",answer:"Dùng Group khi cần giữ nguyên vị trí tương đối giữa các thành phần để co giãn đồng bộ hoặc di chuyển cả cụm đối tượng. Dùng Ungroup khi cần chọn và chỉnh sửa riêng từng thành phần bên trong nhóm, chẳng hạn tô màu khác nhau cho từng lá cờ hoặc đổi màu từng quyển sách.",rubric:["Nêu đúng trường hợp dùng Group: gom đối tượng để di chuyển hoặc co giãn đồng bộ: 0,5 điểm.","Nêu đúng trường hợp dùng Ungroup: tách nhóm để chỉnh sửa từng thành phần: 0,5 điểm."]},
+{q:"Trình bày các bước để vẽ một bóng hội thoại (như mẫu “Vào cửa tự do”) và chèn chữ vào trong bóng hội thoại đó trên Inkscape.",answer:"Bước 1: Dùng công cụ hình elip và công cụ đa giác để vẽ một hình elip và một hình tam giác. Bước 2: Xếp hai hình chồng lên nhau sao cho tam giác tạo thành đuôi nhọn của bóng hội thoại; chọn cả hai và thực hiện Path / Union để hợp nhất. Bước 3: Tinh chỉnh hình dáng nếu cần và tô màu cho bóng hội thoại. Bước 4: Dùng công cụ Văn bản (A) nhập nội dung, đặt chữ vào trong bóng hội thoại và điều chỉnh thứ tự lớp để chữ hiển thị phía trên.",rubric:["Vẽ hình elip và hình tam giác: 0,25 điểm.","Xếp chồng, chọn cả hai và dùng Path / Union: 0,25 điểm.","Tinh chỉnh hình dáng và tô màu: 0,25 điểm.","Dùng công cụ Văn bản nhập chữ, đặt vào bóng và điều chỉnh thứ tự lớp: 0,25 điểm."]}
+];
+
+const mcqRoot=document.getElementById("mcq");
+mcqData.forEach((q,i)=>{
+ const box=document.createElement("div");box.className="question";box.id="mcq"+i;
+ box.innerHTML=`<div class="qhead">Câu ${i+1}. ${q.q} <span class="level">${q.level}</span></div><div class="options">${q.a.map((v,j)=>`<label class="option"><input type="radio" name="mcq${i}" value="${j}"><span><b>${"ABCD"[j]}.</b> ${v}</span></label>`).join("")}</div><div class="feedback" id="mcqfb${i}"></div>`;
+ mcqRoot.appendChild(box);
+});
+const tfRoot=document.getElementById("tf");
+tfData.forEach((q,i)=>{
+ const box=document.createElement("div");box.className="question";
+ box.innerHTML=`<div class="qhead">${q.title}</div><p>${q.context}</p>${q.items.map((it,j)=>`<div class="tfrow"><div class="tftext"><b>${"abcd"[j]})</b> ${it[0]}</div><div class="tfchoices"><label><input type="radio" name="tf${i}_${j}" value="true"> Đúng</label><label><input type="radio" name="tf${i}_${j}" value="false"> Sai</label></div><div class="feedback" id="tffb${i}_${j}"></div></div>`).join("")}<div class="answer" id="tfwhy${i}"><b>Giải thích:</b> ${q.why}</div>`;
+ tfRoot.appendChild(box);
+});
+const essayRoot=document.getElementById("essays");
+essayData.forEach((q,i)=>{
+ const box=document.createElement("div");box.className="question";
+ box.innerHTML=`<div class="qhead">Câu ${i+1}. ${q.q} <span class="level">${["Nhận biết","Thông hiểu","Vận dụng"][i]}</span></div><textarea id="essay${i}" placeholder="Nhập câu trả lời của em tại đây..."></textarea><div class="answer" id="essayAns${i}"><b>Đáp án tham khảo:</b><p>${q.answer}</p><b>Hướng dẫn chấm:</b><ul class="rubric">${q.rubric.map(x=>`<li>${x}</li>`).join("")}</ul></div>`;
+ essayRoot.appendChild(box);
+});
+let graded=false;
+document.getElementById("gradeBtn").addEventListener("click",()=>{
+ if(graded)return;graded=true;
+ let mc=0,tfCorrect=0,tfTotal=0,mcAnswered=0,tfAnswered=0;
+ mcqData.forEach((q,i)=>{
+  const selected=document.querySelector(`input[name="mcq${i}"]:checked`);
+  document.querySelectorAll(`#mcq${i} .option`).forEach((lab,j)=>{
+   if(j===q.correct)lab.classList.add("correct");
+   if(selected&&j===Number(selected.value)&&j!==q.correct)lab.classList.add("wrong");
+  });
+  if(selected){mcAnswered++;if(Number(selected.value)===q.correct)mc++;}
+  document.getElementById(`mcqfb${i}`).textContent=selected?(Number(selected.value)===q.correct?"✓ Chính xác. ":"✗ Chưa chính xác. ")+q.why:"Chưa chọn. Đáp án đúng: "+ "ABCD"[q.correct]+". "+q.why;
+ });
+ tfData.forEach((q,i)=>{
+  q.items.forEach((it,j)=>{
+   tfTotal++;const selected=document.querySelector(`input[name="tf${i}_${j}"]:checked`);
+   const fb=document.getElementById(`tffb${i}_${j}`);const correct=String(it[1]);
+   if(selected){tfAnswered++;if(selected.value===correct)tfCorrect++;}
+   fb.textContent=selected?(selected.value===correct?"✓ Chính xác. ":"✗ Chưa chính xác. ")+`Đáp án: ${it[1]?"Đúng":"Sai"}.`:`Chưa chọn. Đáp án: ${it[1]?"Đúng":"Sai"}.`;
+  });
+  document.getElementById(`tfwhy${i}`).classList.add("show");
+ });
+ essayData.forEach((q,i)=>document.getElementById(`essayAns${i}`).classList.add("show"));
+ const result=document.getElementById("result");
+ result.innerHTML=`<strong>ĐÃ CHẤM BÀI</strong><p>Trắc nghiệm: <b>${mc}/${mcqData.length}</b> câu đúng (${mcAnswered} câu đã trả lời).</p><p>Đúng – Sai: <b>${tfCorrect}/${tfTotal}</b> ý đúng (${tfAnswered} ý đã trả lời).</p><p>Phần tự luận đã hiển thị đáp án tham khảo và thang điểm để em tự đối chiếu.</p><div class="feedback">Các câu chưa chọn vẫn được hiển thị đáp án để học sinh ôn tập.</div>`;
+ result.classList.add("show");result.scrollIntoView({behavior:"smooth",block:"center"});
+ document.getElementById("gradeBtn").textContent="✓ ĐÃ CHẤM BÀI";
+});
+document.getElementById("resetBtn").addEventListener("click",()=>{
+ document.querySelectorAll('input[type="radio"]').forEach(x=>x.checked=false);
+ document.querySelectorAll("textarea").forEach(x=>x.value="");
+ document.querySelectorAll(".option").forEach(x=>x.classList.remove("correct","wrong"));
+ document.querySelectorAll(".feedback").forEach(x=>x.textContent="");
+ document.querySelectorAll(".answer").forEach(x=>x.classList.remove("show"));
+ document.getElementById("result").classList.remove("show");
+ document.getElementById("gradeBtn").textContent="✓ CHẤM BÀI";graded=false;
+ window.scrollTo({top:0,behavior:"smooth"});
+});
+</script>
+</body>
+</html>

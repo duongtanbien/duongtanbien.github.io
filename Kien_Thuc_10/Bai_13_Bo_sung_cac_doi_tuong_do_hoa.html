@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bài 13. Bổ sung các đối tượng đồ họa</title>
+<style>
+:root{--blue:#174d78;--blue2:#287eaa;--pale:#eaf4fb;--ink:#243447;--muted:#617487;--green:#16836e;--line:#d7e3ec}
+*{box-sizing:border-box}body{margin:0;background:#f2f7fb;color:var(--ink);font-family:"Segoe UI",Arial,sans-serif;line-height:1.65}
+header{background:linear-gradient(125deg,#123d62,#287eaa);color:white;padding:34px 18px 30px;text-align:center;box-shadow:0 4px 15px #153b5a25}
+header .tag{display:inline-block;padding:5px 13px;border:1px solid #ffffff70;border-radius:30px;font-size:13px}
+header h1{font-size:clamp(23px,4vw,34px);margin:12px 0 5px;text-transform:uppercase}header p{margin:0;color:#e3f2fc}
+.wrap{max-width:1080px;margin:24px auto;padding:0 16px 50px}.nav{display:flex;flex-wrap:wrap;gap:9px;justify-content:center;margin:0 0 22px}
+.nav a{background:white;border:1px solid var(--line);color:var(--blue);padding:8px 14px;border-radius:24px;text-decoration:none;font-weight:650;font-size:14px;transition:.2s}
+.nav a:hover{background:var(--blue);color:white;transform:translateY(-2px)}
+.section{background:white;border:1px solid var(--line);border-radius:15px;padding:23px;margin:18px 0;box-shadow:0 5px 18px #183e5a0b}
+.section-title{display:flex;align-items:center;gap:11px;color:var(--blue);font-size:21px;margin:0 0 18px;padding-bottom:10px;border-bottom:2px solid #e5eff6}
+.num{display:grid;place-items:center;min-width:34px;height:34px;border-radius:10px;background:var(--blue);color:white;font-size:16px}
+.topic{border-left:5px solid var(--green);background:#f8fbfd;border-radius:9px;padding:15px 17px;margin:15px 0;transition:.22s}
+.topic:hover{background:#eef8f6;box-shadow:0 5px 14px #16836e18;transform:translateX(3px)}
+.topic h3{margin:0 0 9px;color:#147665;font-size:18px}.topic h3 span{display:inline-block;background:#d9f2ec;color:#126a5b;border-radius:6px;padding:2px 9px;margin-right:6px}
+.key{font-weight:700;color:#145c91;background:#e4f2ff;padding:1px 5px;border-radius:4px}
+.note{background:#fff8df;border-left:4px solid #e5ad27;padding:11px 14px;border-radius:7px;margin:12px 0}
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:14px}th{background:#1d557f;color:white}th,td{border:1px solid #cbd8e2;padding:10px;text-align:left;vertical-align:top}tr:nth-child(even) td{background:#f5f9fc}
+.pill{display:inline-block;background:#e7f1fa;color:#205c86;border-radius:20px;padding:2px 9px;font-size:12px;font-weight:700;margin-left:5px}
+.question{border:1px solid var(--line);border-radius:12px;padding:17px;margin:15px 0;background:#fff}.qhead{font-weight:700;margin-bottom:12px;color:#233f59}
+.level{font-size:11px;color:#fff;background:#5684a5;border-radius:4px;padding:2px 7px;margin-left:6px;white-space:nowrap}
+.options{display:grid;gap:8px}.option{display:flex;gap:10px;align-items:flex-start;padding:9px 11px;border:1px solid #dce6ed;border-radius:8px;cursor:pointer;transition:.15s}
+.option:hover{background:#f0f7fc;border-color:#80b4d5}.option input{margin-top:5px;accent-color:#17618f}
+.option.correct{background:#fff3bd!important;border:1px solid #e2b52c;color:#8b4c00;font-weight:650}.option.wrong{background:#fff0ef!important;border:1px solid #e6a09b;color:#a12a22}
+.tfrow{padding:12px 0;border-top:1px dashed #d8e3eb}.tfrow:first-of-type{border-top:0}.tftext{margin-bottom:8px}
+.tfchoices{display:flex;gap:18px;flex-wrap:wrap}.tfchoices label{cursor:pointer;color:#42566a}.tfchoices input{accent-color:#17618f}
+textarea{width:100%;min-height:105px;border:1px solid #c8d7e2;border-radius:9px;padding:11px 12px;font:inherit;resize:vertical;background:#fcfdff}
+textarea:focus{outline:2px solid #9bc8e4;border-color:#397fa9}
+.answer{display:none;margin-top:13px;padding:14px;background:#f0f8f5;border-left:4px solid #16836e;border-radius:8px}.answer.show{display:block}
+.rubric{font-size:14px;color:#42566a}.actions{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:25px 0}
+button{border:0;border-radius:9px;padding:12px 22px;font-size:15px;font-weight:700;cursor:pointer;transition:.2s}button:hover{transform:translateY(-2px);filter:brightness(1.04)}
+.primary{background:var(--blue);color:white;box-shadow:0 4px 10px #174d7830}.secondary{background:#e5eef5;color:#244b69}
+#result{display:none;background:#eaf5fb;border:1px solid #b9d5e7;border-radius:12px;padding:18px;text-align:center;margin:20px 0}#result.show{display:block}
+#result strong{color:#174d78;font-size:20px}.feedback{font-size:13px;margin-top:8px;color:var(--muted)}
+footer{text-align:center;color:#718397;font-size:13px;padding:12px}
+@media(max-width:650px){.section{padding:16px}.section-title{font-size:18px}table{font-size:12px}th,td{padding:7px}.wrap{padding-left:10px;padding-right:10px}}
+</style></head>
+<body>
+<header><div class="tag">ÔN TẬP KIẾN THỨC TIN HỌC</div><h1>Bài 13. Bổ sung các đối tượng đồ họa</h1><p>Hệ thống kiến thức trọng tâm – Bài tập củng cố</p></header>
+<main class="wrap">
+<nav class="nav"><a href="#lythuyet">📘 Lý thuyết</a><a href="#tracnghiem">✍️ Trắc nghiệm</a><a href="#dungsai">☑ Đúng – Sai</a><a href="#tuluan">📝 Tự luận</a></nav>
+<section class="section" id="lythuyet">
+<h2 class="section-title"><span class="num">A</span> TÓM TẮT KIẾN THỨC TRỌNG TÂM</h2>
+<div class="topic"><h3><span>I</span> Các đối tượng hình khối và thuộc tính cơ bản</h3>
+<p>Inkscape cung cấp sẵn các đối tượng hình khối trong hộp công cụ như hình chữ nhật, hình vuông, hình tròn, hình elip, vòng cung, ngôi sao và đa giác. Các thuộc tính đặc trưng có thể điều chỉnh trên <span class="key">Thanh điều khiển thuộc tính</span>.</p>
+<table><thead><tr><th>Đối tượng hình khối</th><th>Thuộc tính</th><th>Ý nghĩa</th></tr></thead><tbody>
+<tr><td>Hình vuông, hình chữ nhật</td><td><b>W, H</b></td><td>Chiều rộng và chiều dài của hình.</td></tr>
+<tr><td>Hình vuông, hình chữ nhật</td><td><b>Rx, Ry</b></td><td>Bán kính góc bo; bằng 0 nếu góc vuông.</td></tr>
+<tr><td>Hình tròn, hình elip</td><td><b>Rx, Ry</b></td><td>Bán kính theo phương ngang và phương thẳng đứng.</td></tr>
+<tr><td>Hình tròn, hình elip</td><td><b>Start, End</b></td><td>Góc điểm đầu và điểm cuối (độ) khi vẽ hình quạt hoặc cung tròn.</td></tr>
+<tr><td>Hình đa giác, hình sao</td><td><b>Corners</b></td><td>Số đỉnh của đa giác hoặc số cánh của hình sao.</td></tr>
+<tr><td>Hình đa giác, hình sao</td><td><b>Rounded</b></td><td>Độ cong tại các đỉnh, giúp đỉnh nhọn trở nên cong hoặc tù.</td></tr>
+<tr><td>Hình đa giác, hình sao</td><td><b>Spoke ratio</b></td><td>Tỉ lệ bán kính từ tâm đến góc trong và từ tâm đến đỉnh đầu hình sao.</td></tr>
+<tr><td>Hình đa giác, hình sao</td><td><b>Randomized</b></td><td>Tham số làm méo hình ngẫu nhiên.</td></tr>
+</tbody></table><div class="note"><b>Ghi nhớ nhanh:</b> Corners quyết định số cánh/số đỉnh; Rounded làm mềm đỉnh; Spoke ratio điều chỉnh tỉ lệ phần cánh; Randomized tạo biến dạng ngẫu nhiên.</div></div>
+
+<div class="topic"><h3><span>II</span> Thiết lập màu tô, màu vẽ và tô màu cho đối tượng</h3>
+<p>Màu tô và màu vẽ có thể thiết lập độc lập trong hộp thoại <span class="key">Fill and Stroke</span>, mở bằng lệnh Objects / Fill and Stroke hoặc nháy chuột phải vào đối tượng rồi chọn Fill and Stroke.</p>
+<ul>
+<li><b>Trang Fill:</b> Chọn kiểu tô cho phần nền bên trong đối tượng.</li>
+<li><b>Trang Stroke paint:</b> Chọn kiểu tô cho đường viền đối tượng.</li>
+<li><b>Trang Stroke style:</b> Thiết lập kiểu nét (liền, đứt...) và độ dày nét vẽ (Width).</li>
+</ul>
+<p><b>Các kiểu tô chính:</b> Không màu/trong suốt (No paint); màu đồng nhất; màu chuyển sắc tuyến tính hoặc tỏa tròn; hoa văn; và tùy chọn hủy đặt để loại bỏ thiết lập màu.</p>
+<p><b>Chỉnh màu chuyển và độ trong suốt:</b> Nháy biểu tượng cây bút phía dưới hộp thoại Fill and Stroke để chỉnh thông số màu chuyển. <span class="key">Opacity</span> (hoặc giá trị A – alpha) thể hiện độ trong suốt của màu khi tô. Kết hợp với Duplicate (Ctrl + D) có thể tạo hiệu ứng bóng sáng, khối 3D.</p>
+<div class="note"><b>Phân biệt:</b> Fill = phần bên trong; Stroke paint = màu đường viền; Stroke style = kiểu và độ dày đường viền.</div></div>
+
+<div class="topic"><h3><span>III</span> Các phép ghép đối tượng đồ họa</h3>
+<p>Các hình phức tạp có thể được tạo bằng cách ghép hoặc cắt từ hai hay nhiều đối tượng đơn giản thông qua các lệnh trong bảng chọn <span class="key">Path</span>.</p>
+<table><thead><tr><th>Phép ghép</th><th>Tên lệnh và phím tắt</th><th>Ý nghĩa / Kết quả</th></tr></thead><tbody>
+<tr><td><b>Phép hợp</b></td><td>Union (Ctrl + +)</td><td>Gộp các phần thuộc một trong các hình thành một hình thống nhất.</td></tr>
+<tr><td><b>Phép hiệu</b></td><td>Difference (Ctrl + -)</td><td>Lấy phần thuộc hình lớp dưới nhưng không thuộc hình lớp trên.</td></tr>
+<tr><td><b>Phép giao</b></td><td>Intersection (Ctrl + *)</td><td>Lấy phần chung thuộc cả hai hình được chọn.</td></tr>
+<tr><td><b>Phép hiệu đối xứng</b></td><td>Exclusion (Ctrl + ^)</td><td>Lấy phần thuộc các hình nhưng loại trừ phần giao nhau ở giữa.</td></tr>
+<tr><td><b>Phép chia</b></td><td>Division (Ctrl + /)</td><td>Chia hình lớp dưới thành các phần rời nhau theo đường nét hình lớp trên.</td></tr>
+<tr><td><b>Phép cắt</b></td><td>Cut Path (Ctrl + Alt + /)</td><td>Cắt hình lớp dưới tại các điểm giao ở viền với hình lớp trên; kết quả là các hình mới không có màu tô.</td></tr>
+</tbody></table><div class="note"><b>Mẹo nhớ:</b> Union – gộp; Difference – trừ phần hình trên khỏi hình dưới; Intersection – lấy phần chung.</div></div>
+</section>
+
+<section class="section" id="tracnghiem"><h2 class="section-title"><span class="num">B1</span> TRẮC NGHIỆM NHIỀU LỰA CHỌN <span class="pill">4 câu</span></h2><div id="mcq"></div></section>
+<section class="section" id="dungsai"><h2 class="section-title"><span class="num">B2</span> TRẮC NGHIỆM ĐÚNG – SAI <span class="pill">2 tình huống</span></h2><div id="tf"></div></section>
+<section class="section" id="tuluan"><h2 class="section-title"><span class="num">B3</span> TỰ LUẬN TRẢ LỜI NGẮN <span class="pill">3 câu</span></h2><p>Nhập câu trả lời vào ô bên dưới từng câu. Đáp án tham khảo và hướng dẫn chấm chỉ xuất hiện sau khi nhấn <b>Chấm bài</b>.</p><div id="essays"></div></section>
+<div class="actions"><button class="primary" id="gradeBtn">✓ CHẤM BÀI</button><button class="secondary" id="resetBtn">↻ LÀM LẠI</button></div><div id="result" aria-live="polite"></div>
+<footer>Ôn tập Tin học – Bài 13. Bổ sung các đối tượng đồ họa</footer></main>
+<script>
+const mcqData=[
+{q:"Khi muốn làm cong các đỉnh nhọn của một hình sao trong Inkscape, em cần điều chỉnh tham số nào?",level:"Nhận biết",a:["Corners","Rounded","Spoke ratio","Randomized"],correct:1,why:"Rounded điều chỉnh độ cong tại các đỉnh, làm đỉnh nhọn trở nên cong hoặc tù."},
+{q:"Muốn thiết lập đường viền dạng nét đứt và thay đổi độ dày của nét, em cần mở trang nào trong Fill and Stroke?",level:"Nhận biết",a:["Fill","Stroke paint","Stroke style","Fill và Stroke paint"],correct:2,why:"Stroke style dùng để thiết lập kiểu nét vẽ và độ dày nét (Width)."},
+{q:"Khi vẽ cung tròn hình chữ C bằng công cụ hình tròn, hai thuộc tính nào dùng để điều chỉnh góc mở của cung?",level:"Thông hiểu",a:["W và H","Corners và Rounded","Start và End","Opacity và Width"],correct:2,why:"Start và End xác định góc điểm đầu và điểm cuối khi vẽ ở chế độ hình quạt hoặc cung tròn."},
+{q:"Muốn ghép nhiều hình tròn chồng lên nhau thành một hình đám mây liền mạch, em nên dùng lệnh nào trong Path?",level:"Vận dụng",a:["Union (Ctrl + +)","Difference (Ctrl + -)","Intersection (Ctrl + *)","Cut Path (Ctrl + Alt + /)"],correct:0,why:"Union gộp các phần thuộc một trong các hình đơn thành một hình thống nhất."}
+];
+const tfData=[
+{title:"Tình huống 1. Thiết kế bông hoa 10 cánh",context:"Trong giờ thực hành, bạn An tạo bông hoa bằng Inkscape: vẽ hình sao, đặt Corners = 10, Spoke ratio = 0.4, Rounded = 0.4; sau đó vẽ hình tròn làm nhụy hoa và chỉnh Rx = Ry = 15. Hãy xác định đúng hoặc sai cho từng nhận định.",items:[
+["Tham số Corners = 10 quy định hình sao có 10 cánh.",true],
+["Tăng Rounded giúp các đỉnh nhọn của ngôi sao cong hơn, tạo cánh hoa mềm mại.",true],
+["Spoke ratio là tham số làm méo hình ngôi sao một cách ngẫu nhiên.",false],
+["Nếu đặt Start = 0 và End = 180 độ ở chế độ hình quạt, nhụy hoa vẫn là hình tròn khép kín.",false]
+],why:"a, b đúng: Corners quy định số cánh và Rounded làm cong đỉnh. c sai: Randomized mới là tham số làm méo ngẫu nhiên; Spoke ratio quy định tỉ lệ bán kính. d sai: Start và End điều chỉnh góc đầu/cuối nên hình không còn là hình tròn khép kín 360 độ."},
+{title:"Tình huống 2. Tạo quả cầu có hiệu ứng ánh sáng",context:"Bạn Bình vẽ hình chữ nhật nền vàng, một hình tròn đen và một hình tròn trắng. Bạn dùng Fill and Stroke để tạo chuyển sắc tuyến tính cho hình tròn đen, chuyển sắc tỏa tròn cho hình tròn trắng và giảm Opacity để tạo điểm sáng. Hãy xác định đúng hoặc sai cho từng nhận định.",items:[
+["Fill and Stroke cho phép thiết lập màu tô và màu vẽ độc lập với nhau.",true],
+["Opacity thể hiện mức độ trong suốt của màu khi tô lên đối tượng.",true],
+["Muốn đặt màu đường viền trong suốt, cần vào Stroke style và chọn dấu hỏi để xóa màu.",false],
+["Muốn chỉnh hướng chuyển màu, cần nháy biểu tượng ống hút màu ở dưới hộp thoại.",false]
+],why:"a, b đúng theo chức năng của Fill and Stroke và Opacity. c sai: dấu hỏi là tùy chọn hủy đặt thiết lập màu, không phải thao tác mô tả trong Stroke style. d sai: tài liệu hướng dẫn nháy biểu tượng cây bút để chỉnh thông số màu chuyển, không phải ống hút màu."}
+];
+const essayData=[
+{q:"Nêu ý nghĩa của hai thuộc tính Corners và Spoke ratio khi vẽ hình đa giác, hình sao trong Inkscape.",answer:"Corners quy định số đỉnh của đa giác hoặc số cánh của hình sao. Spoke ratio quy định tỉ lệ bán kính từ tâm đến góc trong và từ tâm đến đỉnh đầu hình sao.",rubric:["Nêu đúng ý nghĩa Corners: 0,5 điểm.","Nêu đúng ý nghĩa Spoke ratio: 0,5 điểm."]},
+{q:"Phân biệt ngắn gọn kết quả của phép hiệu (Difference) và phép giao (Intersection) khi thực hiện trên hai đối tượng đồ họa.",answer:"Phép hiệu (Difference) lấy phần thuộc hình lớp dưới nhưng không thuộc hình lớp trên. Phép giao (Intersection) lấy phần chung thuộc cả hai hình được chọn.",rubric:["Nêu đúng kết quả phép hiệu: 0,5 điểm.","Nêu đúng kết quả phép giao: 0,5 điểm."]},
+{q:"Trình bày các bước cơ bản để vẽ một hình đám mây đơn giản bằng các hình tròn và phép ghép hình trong Inkscape.",answer:"Bước 1: Dùng công cụ hình tròn vẽ nhiều hình tròn chồng lên nhau tạo dáng đám mây. Bước 2: Chọn tất cả các hình tròn vừa vẽ bằng cách kéo thả chuột hoặc giữ Shift để chọn từng hình. Bước 3: Chọn Path / Union hoặc nhấn Ctrl + + để hợp nhất thành hình đám mây hoàn chỉnh.",rubric:["Vẽ nhiều hình tròn chồng lên nhau tạo dáng đám mây: 0,25 điểm.","Chọn tất cả các hình tròn: 0,25 điểm.","Dùng Path / Union hoặc Ctrl + + để hợp nhất: 0,50 điểm."]}
+];
+const mcqRoot=document.getElementById("mcq");
+mcqData.forEach((q,i)=>{const box=document.createElement("div");box.className="question";box.id="mcq"+i;box.innerHTML=`<div class="qhead">Câu ${i+1}. ${q.q} <span class="level">${q.level}</span></div><div class="options">${q.a.map((v,j)=>`<label class="option" data-option="${j}"><input type="radio" name="mcq${i}" value="${j}"><span><b>${"ABCD"[j]}.</b> ${v}</span></label>`).join("")}</div><div class="feedback" id="mcqfb${i}"></div>`;mcqRoot.appendChild(box);});
+const tfRoot=document.getElementById("tf");
+tfData.forEach((q,i)=>{const box=document.createElement("div");box.className="question";box.innerHTML=`<div class="qhead">${q.title}</div><p>${q.context}</p>${q.items.map((it,j)=>`<div class="tfrow"><div class="tftext"><b>${"abcd"[j]})</b> ${it[0]}</div><div class="tfchoices"><label><input type="radio" name="tf${i}_${j}" value="true"> Đúng</label><label><input type="radio" name="tf${i}_${j}" value="false"> Sai</label></div><div class="feedback" id="tffb${i}_${j}"></div></div>`).join("")}<div class="answer" id="tfwhy${i}"><b>Giải thích:</b> ${q.why}</div>`;tfRoot.appendChild(box);});
+const essayRoot=document.getElementById("essays");
+essayData.forEach((q,i)=>{const box=document.createElement("div");box.className="question";box.innerHTML=`<div class="qhead">Câu ${i+1}. ${q.q} <span class="level">${["Nhận biết","Thông hiểu","Vận dụng"][i]}</span></div><textarea id="essay${i}" placeholder="Nhập câu trả lời của em tại đây..."></textarea><div class="answer" id="essayAns${i}"><b>Đáp án tham khảo:</b><p>${q.answer}</p><b>Hướng dẫn chấm:</b><ul class="rubric">${q.rubric.map(x=>`<li>${x}</li>`).join("")}</ul></div>`;essayRoot.appendChild(box);});
+let graded=false;
+document.getElementById("gradeBtn").addEventListener("click",()=>{if(graded)return;graded=true;let mc=0,tfCorrect=0,tfTotal=0,mcAnswered=0,tfAnswered=0;
+mcqData.forEach((q,i)=>{const selected=document.querySelector(`input[name="mcq${i}"]:checked`);document.querySelectorAll(`#mcq${i} .option`).forEach((lab,j)=>{if(j===q.correct)lab.classList.add("correct");if(selected&&j===Number(selected.value)&&j!==q.correct)lab.classList.add("wrong");});if(selected){mcAnswered++;if(Number(selected.value)===q.correct)mc++;}document.getElementById(`mcqfb${i}`).textContent=selected?(Number(selected.value)===q.correct?"✓ Chính xác. ":"✗ Chưa chính xác. ")+q.why:"Chưa chọn. Đáp án đúng: "+ "ABCD"[q.correct]+". "+q.why;});
+tfData.forEach((q,i)=>{q.items.forEach((it,j)=>{tfTotal++;const selected=document.querySelector(`input[name="tf${i}_${j}"]:checked`);const fb=document.getElementById(`tffb${i}_${j}`);const correct=String(it[1]);if(selected){tfAnswered++;if(selected.value===correct)tfCorrect++;}fb.textContent=selected?(selected.value===correct?"✓ Chính xác. ":"✗ Chưa chính xác. ")+`Đáp án: ${it[1]?"Đúng":"Sai"}.`:`Chưa chọn. Đáp án: ${it[1]?"Đúng":"Sai"}.`;});document.getElementById(`tfwhy${i}`).classList.add("show");});
+essayData.forEach((q,i)=>document.getElementById(`essayAns${i}`).classList.add("show"));
+const result=document.getElementById("result");result.innerHTML=`<strong>ĐÃ CHẤM BÀI</strong><p>Trắc nghiệm: <b>${mc}/${mcqData.length}</b> câu đúng (${mcAnswered} câu đã trả lời).</p><p>Đúng – Sai: <b>${tfCorrect}/${tfTotal}</b> ý đúng (${tfAnswered} ý đã trả lời).</p><p>Phần tự luận đã hiển thị đáp án tham khảo và thang điểm để em tự đối chiếu.</p><div class="feedback">Các câu chưa chọn vẫn được hiển thị đáp án để học sinh ôn tập.</div>`;result.classList.add("show");result.scrollIntoView({behavior:"smooth",block:"center"});document.getElementById("gradeBtn").textContent="✓ ĐÃ CHẤM BÀI";});
+document.getElementById("resetBtn").addEventListener("click",()=>{document.querySelectorAll('input[type="radio"]').forEach(x=>x.checked=false);document.querySelectorAll("textarea").forEach(x=>x.value="");document.querySelectorAll(".option").forEach(x=>x.classList.remove("correct","wrong"));document.querySelectorAll(".feedback").forEach(x=>x.textContent="");document.querySelectorAll(".answer").forEach(x=>x.classList.remove("show"));document.getElementById("result").classList.remove("show");document.getElementById("gradeBtn").textContent="✓ CHẤM BÀI";graded=false;window.scrollTo({top:0,behavior:"smooth"});});
+</script></body></html>

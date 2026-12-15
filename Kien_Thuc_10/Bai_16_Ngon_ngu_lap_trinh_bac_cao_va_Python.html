@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bài 16. Ngôn ngữ lập trình bậc cao và Python</title>
+<style>
+:root{--blue:#174d78;--blue2:#287eaa;--ink:#243447;--muted:#617487;--green:#16836e;--line:#d7e3ec}
+*{box-sizing:border-box}
+body{margin:0;background:#f2f7fb;color:var(--ink);font-family:"Segoe UI",Arial,sans-serif;line-height:1.65}
+header{background:linear-gradient(125deg,#123d62,#287eaa);color:white;padding:34px 18px 30px;text-align:center;box-shadow:0 4px 15px #153b5a25}
+header .tag{display:inline-block;padding:5px 13px;border:1px solid #ffffff70;border-radius:30px;font-size:13px;letter-spacing:.4px}
+header h1{font-size:clamp(23px,4vw,34px);margin:12px 0 5px;text-transform:uppercase}
+header p{margin:0;color:#e3f2fc}
+.wrap{max-width:1080px;margin:24px auto;padding:0 16px 50px}
+.nav{display:flex;flex-wrap:wrap;gap:9px;justify-content:center;margin:0 0 22px}
+.nav a{background:white;border:1px solid var(--line);color:var(--blue);padding:8px 14px;border-radius:24px;text-decoration:none;font-weight:650;font-size:14px;transition:.2s}
+.nav a:hover{background:var(--blue);color:white;transform:translateY(-2px)}
+.section{background:white;border:1px solid var(--line);border-radius:15px;padding:23px;margin:18px 0;box-shadow:0 5px 18px #183e5a0b}
+.section-title{display:flex;align-items:center;gap:11px;color:var(--blue);font-size:21px;margin:0 0 18px;padding-bottom:10px;border-bottom:2px solid #e5eff6}
+.num{display:grid;place-items:center;min-width:34px;height:34px;border-radius:10px;background:var(--blue);color:white;font-size:16px}
+.topic{border-left:5px solid var(--green);background:#f8fbfd;border-radius:9px;padding:15px 17px;margin:15px 0;transition:.22s}
+.topic:hover{background:#eef8f6;box-shadow:0 5px 14px #16836e18;transform:translateX(3px)}
+.topic h3{margin:0 0 9px;color:#147665;font-size:18px}
+.topic h3 span{display:inline-block;background:#d9f2ec;color:#126a5b;border-radius:6px;padding:2px 9px;margin-right:6px}
+.key{font-weight:700;color:#145c91;background:#e4f2ff;padding:1px 5px;border-radius:4px}
+.note{background:#fff8df;border-left:4px solid #e5ad27;padding:11px 14px;border-radius:7px;margin:12px 0}
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:14px}
+th{background:#1d557f;color:white}
+th,td{border:1px solid #cbd8e2;padding:10px;text-align:left;vertical-align:top}
+tr:nth-child(even) td{background:#f5f9fc}
+.pill{display:inline-block;background:#e7f1fa;color:#205c86;border-radius:20px;padding:2px 9px;font-size:12px;font-weight:700;margin-left:5px}
+.question{border:1px solid var(--line);border-radius:12px;padding:17px;margin:15px 0;background:#fff}
+.qhead{font-weight:700;margin-bottom:12px;color:#233f59}
+.level{font-size:11px;color:#fff;background:#5684a5;border-radius:4px;padding:2px 7px;margin-left:6px;white-space:nowrap}
+.options{display:grid;gap:8px}
+.option{display:flex;gap:10px;align-items:flex-start;padding:9px 11px;border:1px solid #dce6ed;border-radius:8px;cursor:pointer;transition:.15s}
+.option:hover{background:#f0f7fc;border-color:#80b4d5}
+.option input{margin-top:5px;accent-color:#17618f}
+.option.correct{background:#fff3bd!important;border:1px solid #e2b52c;color:#8b4c00;font-weight:650}
+.option.wrong{background:#fff0ef!important;border:1px solid #e6a09b;color:#a12a22}
+.tfrow{padding:12px 0;border-top:1px dashed #d8e3eb}
+.tfrow:first-of-type{border-top:0}
+.tftext{margin-bottom:8px}
+.tfchoices{display:flex;gap:18px;flex-wrap:wrap}
+.tfchoices label{cursor:pointer;color:#42566a}
+.tfchoices input{accent-color:#17618f}
+textarea{width:100%;min-height:105px;border:1px solid #c8d7e2;border-radius:9px;padding:11px 12px;font:inherit;resize:vertical;background:#fcfdff}
+textarea:focus{outline:2px solid #9bc8e4;border-color:#397fa9}
+.answer{display:none;margin-top:13px;padding:14px;background:#f0f8f5;border-left:4px solid #16836e;border-radius:8px}
+.answer.show{display:block}
+.rubric{font-size:14px;color:#42566a}
+.actions{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:25px 0}
+button{border:0;border-radius:9px;padding:12px 22px;font-size:15px;font-weight:700;cursor:pointer;transition:.2s}
+button:hover{transform:translateY(-2px);filter:brightness(1.04)}
+.primary{background:var(--blue);color:white;box-shadow:0 4px 10px #174d7830}
+.secondary{background:#e5eef5;color:#244b69}
+#result{display:none;background:#eaf5fb;border:1px solid #b9d5e7;border-radius:12px;padding:18px;text-align:center;margin:20px 0}
+#result.show{display:block}
+#result strong{color:#174d78;font-size:20px}
+.feedback{font-size:13px;margin-top:8px;color:var(--muted)}
+footer{text-align:center;color:#718397;font-size:13px;padding:12px}
+@media(max-width:650px){.section{padding:16px}.section-title{font-size:18px}table{font-size:12px}th,td{padding:7px}.wrap{padding-left:10px;padding-right:10px}}
+</style>
+</head>
+<body>
+<header>
+<div class="tag">ÔN TẬP KIẾN THỨC TIN HỌC</div>
+<h1>Bài 16. Ngôn ngữ lập trình bậc cao và Python</h1>
+<p>Hệ thống kiến thức trọng tâm – Bài tập củng cố</p>
+</header>
+<main class="wrap">
+<nav class="nav">
+<a href="#lythuyet">📘 Lý thuyết</a><a href="#tracnghiem">✍️ Trắc nghiệm</a>
+<a href="#dungsai">☑ Đúng – Sai</a><a href="#tuluan">📝 Tự luận</a>
+</nav>
+
+<section class="section" id="lythuyet">
+<h2 class="section-title"><span class="num">A</span> TÓM TẮT KIẾN THỨC TRỌNG TÂM</h2>
+<div class="topic">
+<h3><span>I</span> Ngôn ngữ lập trình bậc cao</h3>
+<p><span class="key">Ngôn ngữ lập trình</span> là công cụ giúp con người mô tả thuật toán để máy tính thực hiện. Dựa vào mức độ gần với ngôn ngữ tự nhiên hay phần cứng, ngôn ngữ lập trình được chia thành ba nhóm:</p>
+<table><thead><tr><th>Nhóm ngôn ngữ</th><th>Đặc điểm</th></tr></thead><tbody>
+<tr><td><b>Ngôn ngữ máy</b></td><td>Câu lệnh viết bằng mã nhị phân gồm các bit 0 và 1. Máy tính hiểu trực tiếp nhưng con người khó viết và đọc hiểu.</td></tr>
+<tr><td><b>Hợp ngữ (Assembly)</b></td><td>Sử dụng các từ viết tắt, thường bằng tiếng Anh; vẫn phụ thuộc chặt chẽ vào phần cứng và khó đọc hiểu.</td></tr>
+<tr><td><b>Ngôn ngữ lập trình bậc cao</b></td><td>Câu lệnh gần với ngôn ngữ tự nhiên, giúp viết, đọc và hiểu chương trình dễ dàng hơn. Cần chương trình dịch chuyển đổi sang ngôn ngữ máy.</td></tr>
+</tbody></table>
+<p>Một số ngôn ngữ lập trình bậc cao thông dụng: <span class="key">Java, C/C++, Python</span>.</p>
+<div class="note"><b>Điểm nhấn – Python:</b> Do <b>Guido van Rossum</b> tạo ra, ra mắt lần đầu năm <b>1991</b>. Python có cú pháp đơn giản, mã nguồn mở, thư viện phong phú và không phụ thuộc hệ điều hành. Python được ứng dụng trong trí tuệ nhân tạo, phân tích dữ liệu, robot, nghiên cứu và giáo dục.</div>
+</div>
+
+<div class="topic">
+<h3><span>II</span> Môi trường lập trình Python</h3>
+<p>Python cung cấp môi trường soạn thảo chương trình, hỗ trợ gỡ lỗi, phân tích cú pháp và thực hiện chương trình. Trong IDLE có hai chế độ làm việc chính:</p>
+<table><thead><tr><th>Tiêu chí</th><th>Chế độ gõ lệnh trực tiếp</th><th>Chế độ soạn thảo</th></tr></thead><tbody>
+<tr><td><b>Cách thực hiện</b></td><td>Gõ từng lệnh sau dấu nhắc <span class="key">&gt;&gt;&gt;</span>, nhấn Enter để thực hiện ngay.</td><td>Chọn File / New File, viết các lệnh trong cửa sổ soạn thảo, thường mỗi lệnh trên một dòng.</td></tr>
+<tr><td><b>Mục đích</b></td><td>Tính toán nhanh và kiểm tra từng câu lệnh đơn lẻ.</td><td>Viết chương trình nhiều dòng, lưu thành tệp .py rồi chạy chương trình.</td></tr>
+</tbody></table>
+<p>Ngoài IDLE, có thể soạn thảo và chạy Python bằng các môi trường khác như <span class="key">Wingware, PyCharm, Thonny, Visual Studio</span>.</p>
+<div class="note"><b>Phân biệt dấu nhắc:</b> Dấu <b>&gt;&gt;&gt;</b> xuất hiện ở chế độ gõ lệnh trực tiếp, không cần gõ dấu này trong cửa sổ soạn thảo New File.</div>
+</div>
+
+<div class="topic">
+<h3><span>III</span> Một số lệnh Python đầu tiên và quy trình thực hiện chương trình</h3>
+<p><b>1. Dữ liệu và phép toán cơ bản</b></p>
+<ul>
+<li>Số nguyên: ví dụ <code>5</code>; số thực: ví dụ <code>2.6</code>.</li>
+<li>Xâu kí tự đặt trong dấu nháy đơn <code>' '</code>, nháy kép <code>" "</code> hoặc ba dấu nháy kép <code>"""..."""</code> khi cần xuống dòng.</li>
+<li>Các phép toán số học: cộng <code>+</code>, trừ <code>-</code>, nhân <code>*</code>, chia <code>/</code>. Phép chia <code>/</code> luôn trả về kết quả dạng số thực, ví dụ <code>5/2</code> cho kết quả <code>2.5</code>.</li>
+</ul>
+<p><b>2. Lệnh xuất dữ liệu <span class="key">print()</span></b></p>
+<p>Cú pháp: <code>print(v1, v2, ..., vn)</code>. Lệnh dùng để in một hoặc nhiều giá trị/biểu thức ra màn hình; các giá trị trên cùng một dòng được ngăn cách bởi dấu cách.</p>
+<div class="note"><b>Ví dụ:</b><br><code>print("Xin chào!")</code><br><code>print("Tổng =", 5 + 2)</code></div>
+<p><b>3. Chú thích trong chương trình</b></p>
+<p>Kí hiệu <span class="key">#</span> đánh dấu phần chú thích trên một dòng. Chú thích giúp người đọc hiểu ý nghĩa chương trình và không ảnh hưởng đến việc thực thi.</p>
+<p><b>4. Quy trình 6 bước tạo và chạy chương trình Bai1.py</b></p>
+<ol>
+<li>Khởi động phần mềm Python.</li>
+<li>Chọn <span class="key">File / New File</span> để mở cửa sổ soạn thảo.</li>
+<li>Nhập nội dung chương trình, mỗi lệnh trên một dòng; có thể thêm chú thích bắt đầu bằng #.</li>
+<li>Chọn <span class="key">File / Save</span> hoặc nhấn <span class="key">Ctrl + S</span>, lưu tệp với phần mở rộng <b>.py</b>.</li>
+<li>Chọn <span class="key">Run / Run Module</span> hoặc nhấn <span class="key">F5</span> để chạy chương trình.</li>
+<li>Kết thúc bằng nút đóng cửa sổ hoặc gõ <code>quit()</code>/<code>exit()</code> rồi nhấn Enter.</li>
+</ol>
+</div>
+</section>
+
+<section class="section" id="tracnghiem">
+<h2 class="section-title"><span class="num">B1</span> TRẮC NGHIỆM NHIỀU LỰA CHỌN <span class="pill">4 câu có nội dung</span></h2>
+<div id="mcq"></div>
+</section>
+
+<section class="section" id="dungsai">
+<h2 class="section-title"><span class="num">B2</span> TRẮC NGHIỆM ĐÚNG – SAI <span class="pill">2 tình huống</span></h2>
+<div id="tf"></div>
+</section>
+
+<section class="section" id="tuluan">
+<h2 class="section-title"><span class="num">B3</span> TỰ LUẬN TRẢ LỜI NGẮN <span class="pill">3 câu</span></h2>
+<p>Em nhập câu trả lời vào ô bên dưới từng câu. Đáp án tham khảo và hướng dẫn chấm chỉ xuất hiện sau khi nhấn <b>Chấm bài</b>.</p>
+<div id="essays"></div>
+</section>
+
+<div class="actions"><button class="primary" id="gradeBtn">✓ CHẤM BÀI</button><button class="secondary" id="resetBtn">↻ LÀM LẠI</button></div>
+<div id="result" aria-live="polite"></div>
+<footer>Ôn tập Tin học – Bài 16. Ngôn ngữ lập trình bậc cao và Python</footer>
+</main>
+
+<script>
+const mcqData=[
+{q:"Ngôn ngữ lập trình Python do ai tạo ra và được giới thiệu lần đầu vào năm nào?",level:"Nhận biết",a:["Bill Gates, năm 1995","Guido van Rossum, năm 1991","Dennis Ritchie, năm 1972","James Gosling, năm 1991"],correct:1,why:"Python do Guido van Rossum tạo ra và ra mắt lần đầu vào năm 1991."},
+{q:"Để máy tính có thể thực hiện chương trình viết bằng ngôn ngữ lập trình bậc cao, cần sử dụng công cụ nào để chuyển đổi chương trình?",level:"Nhận biết",a:["Trình duyệt web","Hệ điều hành","Chương trình dịch","Phần mềm diệt virus"],correct:2,why:"Chương trình dịch chuyển đổi chương trình viết bằng ngôn ngữ bậc cao sang ngôn ngữ máy."},
+{q:"Khi thực hiện lệnh print(\"10 + 7/2 =\", 10 + 7/2), Python hiển thị kết quả nào?",level:"Thông hiểu",a:["10 + 7/2 = 13","10 + 7/2 = 13.5","10 + 7/2 = 10 + 3.5","Thông báo lỗi vì có cả chữ và số"],correct:1,why:"Phép chia 7/2 cho kết quả 3.5; do đó 10 + 3.5 = 13.5. Lệnh print có thể in nhiều giá trị cùng lúc."},
+{q:"Trong các câu lệnh sau, câu lệnh nào gây lỗi cú pháp do sử dụng dấu nháy không phù hợp?",level:"Vận dụng",a:["print(\"Xin chào!\")","print(10, 3.4 + 4.1, \"hoà bình\")","print(\"\"\"Không có việc gì khó\"\"\")","print(\"Bạn tên là \"Nguyễn Việt Anh\"\")"],correct:3,why:"Ở phương án D, xâu đã được mở bằng dấu nháy kép nhưng lại chứa dấu nháy kép không được xử lí ở giữa, làm Python hiểu sai vị trí kết thúc xâu."}
+];
+const tfData=[
+{title:"Tình huống 1. Tìm hiểu về ngôn ngữ lập trình và Python",context:"Trong tiết Tin học đầu tiên làm quen với lập trình, giáo viên cho học sinh quan sát cùng một đoạn chương trình được biểu diễn bằng ngôn ngữ máy, hợp ngữ Assembly và Python. Sau đó, giáo viên giới thiệu Python là ngôn ngữ lập trình bậc cao được sử dụng trong chương trình học. Hãy xác định đúng hoặc sai cho từng nhận định.",items:[
+["Ngôn ngữ lập trình bậc cao có câu lệnh gần với ngôn ngữ tự nhiên nên dễ đọc và hiểu hơn.",true],
+["Python có mã nguồn mở, thư viện phong phú và hỗ trợ nhiều hệ điều hành.",true],
+["Máy tính thực hiện trực tiếp mã Python mà không cần chương trình dịch.",false],
+["Python chỉ chạy trên máy tính Windows, không dùng được trên điện thoại hay robot.",false]
+],why:"a, b đúng theo đặc điểm của ngôn ngữ bậc cao và Python. c sai vì chương trình bậc cao cần được dịch sang ngôn ngữ máy. d sai vì Python không phụ thuộc hệ điều hành và có thể dùng trên nhiều thiết bị."},
+{title:"Tình huống 2. Sử dụng hai chế độ làm việc trong Python",context:"Bạn Minh mở IDLE Shell để tính thử biểu thức 12 * 5. Sau đó, Minh muốn viết chương trình nhiều dòng để lưu và nộp cho giáo viên nên chọn File / New File, nhập hai lệnh print(), lưu tệp Bai1.py rồi chạy chương trình. Hãy xác định đúng hoặc sai cho từng nhận định.",items:[
+["Chế độ gõ lệnh trực tiếp cho phép nhập lệnh sau dấu nhắc >>> và nhấn Enter để thực hiện ngay.",true],
+["Chế độ soạn thảo cho phép viết nhiều dòng lệnh, lưu thành tệp và chạy cả chương trình.",true],
+["Trong cửa sổ New File, mỗi dòng lệnh bắt buộc phải bắt đầu bằng dấu nhắc >>>.",false],
+["Python chỉ có IDLE, không thể dùng PyCharm, Thonny hoặc Wingware để lập trình.",false]
+],why:"a, b đúng với chức năng của hai chế độ. c sai vì dấu >>> chỉ xuất hiện ở chế độ gõ lệnh trực tiếp. d sai vì có nhiều môi trường khác hỗ trợ soạn thảo và chạy Python."}
+];
+const essayData=[
+{q:"Nêu khái niệm ngôn ngữ lập trình bậc cao và giải thích vì sao chương trình viết bằng ngôn ngữ này cần có chương trình dịch.",answer:"Ngôn ngữ lập trình bậc cao có các câu lệnh được viết gần với ngôn ngữ tự nhiên, giúp con người viết, đọc và hiểu chương trình dễ dàng hơn. Chương trình cần được dịch vì máy tính chỉ hiểu và thực hiện các lệnh ở dạng ngôn ngữ máy (mã nhị phân).",rubric:["Nêu đúng khái niệm: câu lệnh gần với ngôn ngữ tự nhiên, dễ viết/đọc/hiểu: 0,50 điểm.","Giải thích máy tính cần lệnh ở dạng ngôn ngữ máy nên phải có chương trình dịch: 0,50 điểm."]},
+{q:"Nêu điểm giống nhau và khác nhau cơ bản giữa chế độ gõ lệnh trực tiếp và chế độ soạn thảo trong môi trường Python.",answer:"Giống nhau: cả hai đều dùng để nhập và thực hiện các câu lệnh Python. Khác nhau: chế độ gõ lệnh trực tiếp nhập từng lệnh sau dấu nhắc >>> rồi nhấn Enter để thực hiện ngay; chế độ soạn thảo cho phép viết nhiều dòng lệnh vào một tệp, lưu lại và chạy cả chương trình.",rubric:["Nêu được điểm giống nhau: đều dùng để nhập và thực hiện lệnh Python: 0,25 điểm.","Mô tả đúng chế độ gõ lệnh trực tiếp: 0,35 điểm.","Mô tả đúng chế độ soạn thảo: 0,40 điểm."]},
+{q:"Trình bày các bước cơ bản để tạo, lưu và chạy chương trình Python hoàn chỉnh đầu tiên có tên Bai1.py, bắt đầu từ cửa sổ soạn thảo.",answer:"Bước 1: Chọn File / New File để mở cửa sổ soạn thảo. Bước 2: Nhập nội dung chương trình, mỗi lệnh trên một dòng. Bước 3: Chọn File / Save hoặc nhấn Ctrl + S, lưu tệp với tên Bai1.py. Bước 4: Chọn Run / Run Module hoặc nhấn F5 để chạy chương trình.",rubric:["Mở cửa sổ soạn thảo bằng File / New File: 0,25 điểm.","Nhập nội dung chương trình: 0,25 điểm.","Lưu tệp Bai1.py bằng File / Save hoặc Ctrl + S: 0,25 điểm.","Chạy chương trình bằng Run / Run Module hoặc F5: 0,25 điểm."]}
+];
+
+const mcqRoot=document.getElementById("mcq");
+mcqData.forEach((q,i)=>{
+ const box=document.createElement("div");box.className="question";box.id="mcq"+i;
+ box.innerHTML=`<div class="qhead">Câu ${i+1}. ${q.q} <span class="level">${q.level}</span></div><div class="options">${q.a.map((v,j)=>`<label class="option"><input type="radio" name="mcq${i}" value="${j}"><span><b>${"ABCD"[j]}.</b> ${v}</span></label>`).join("")}</div><div class="feedback" id="mcqfb${i}"></div>`;
+ mcqRoot.appendChild(box);
+});
+const tfRoot=document.getElementById("tf");
+tfData.forEach((q,i)=>{
+ const box=document.createElement("div");box.className="question";
+ box.innerHTML=`<div class="qhead">${q.title}</div><p>${q.context}</p>${q.items.map((it,j)=>`<div class="tfrow"><div class="tftext"><b>${"abcd"[j]})</b> ${it[0]}</div><div class="tfchoices"><label><input type="radio" name="tf${i}_${j}" value="true"> Đúng</label><label><input type="radio" name="tf${i}_${j}" value="false"> Sai</label></div><div class="feedback" id="tffb${i}_${j}"></div></div>`).join("")}<div class="answer" id="tfwhy${i}"><b>Giải thích:</b> ${q.why}</div>`;
+ tfRoot.appendChild(box);
+});
+const essayRoot=document.getElementById("essays");
+essayData.forEach((q,i)=>{
+ const box=document.createElement("div");box.className="question";
+ box.innerHTML=`<div class="qhead">Câu ${i+1}. ${q.q} <span class="level">${["Nhận biết","Thông hiểu","Vận dụng"][i]}</span></div><textarea id="essay${i}" placeholder="Nhập câu trả lời của em tại đây..."></textarea><div class="answer" id="essayAns${i}"><b>Đáp án tham khảo:</b><p>${q.answer}</p><b>Hướng dẫn chấm:</b><ul class="rubric">${q.rubric.map(x=>`<li>${x}</li>`).join("")}</ul></div>`;
+ essayRoot.appendChild(box);
+});
+let graded=false;
+document.getElementById("gradeBtn").addEventListener("click",()=>{
+ if(graded)return;graded=true;
+ let mc=0,tfCorrect=0,tfTotal=0,mcAnswered=0,tfAnswered=0;
+ mcqData.forEach((q,i)=>{
+  const selected=document.querySelector(`input[name="mcq${i}"]:checked`);
+  document.querySelectorAll(`#mcq${i} .option`).forEach((lab,j)=>{
+   if(j===q.correct)lab.classList.add("correct");
+   if(selected&&j===Number(selected.value)&&j!==q.correct)lab.classList.add("wrong");
+  });
+  if(selected){mcAnswered++;if(Number(selected.value)===q.correct)mc++;}
+  document.getElementById(`mcqfb${i}`).textContent=selected?(Number(selected.value)===q.correct?"✓ Chính xác. ":"✗ Chưa chính xác. ")+q.why:"Chưa chọn. Đáp án đúng: "+ "ABCD"[q.correct]+". "+q.why;
+ });
+ tfData.forEach((q,i)=>{
+  q.items.forEach((it,j)=>{
+   tfTotal++;const selected=document.querySelector(`input[name="tf${i}_${j}"]:checked`);
+   const fb=document.getElementById(`tffb${i}_${j}`);const correct=String(it[1]);
+   if(selected){tfAnswered++;if(selected.value===correct)tfCorrect++;}
+   fb.textContent=selected?(selected.value===correct?"✓ Chính xác. ":"✗ Chưa chính xác. ")+`Đáp án: ${it[1]?"Đúng":"Sai"}.`:`Chưa chọn. Đáp án: ${it[1]?"Đúng":"Sai"}.`;
+  });
+  document.getElementById(`tfwhy${i}`).classList.add("show");
+ });
+ essayData.forEach((q,i)=>document.getElementById(`essayAns${i}`).classList.add("show"));
+ const result=document.getElementById("result");
+ result.innerHTML=`<strong>ĐÃ CHẤM BÀI</strong><p>Trắc nghiệm: <b>${mc}/${mcqData.length}</b> câu đúng (${mcAnswered} câu đã trả lời).</p><p>Đúng – Sai: <b>${tfCorrect}/${tfTotal}</b> ý đúng (${tfAnswered} ý đã trả lời).</p><p>Phần tự luận đã hiển thị đáp án tham khảo và thang điểm để em tự đối chiếu.</p><div class="feedback">Các câu chưa chọn vẫn được hiển thị đáp án để học sinh ôn tập.</div>`;
+ result.classList.add("show");result.scrollIntoView({behavior:"smooth",block:"center"});
+ document.getElementById("gradeBtn").textContent="✓ ĐÃ CHẤM BÀI";
+});
+document.getElementById("resetBtn").addEventListener("click",()=>{
+ document.querySelectorAll('input[type="radio"]').forEach(x=>x.checked=false);
+ document.querySelectorAll("textarea").forEach(x=>x.value="");
+ document.querySelectorAll(".option").forEach(x=>x.classList.remove("correct","wrong"));
+ document.querySelectorAll(".feedback").forEach(x=>x.textContent="");
+ document.querySelectorAll(".answer").forEach(x=>x.classList.remove("show"));
+ document.getElementById("result").classList.remove("show");
+ document.getElementById("gradeBtn").textContent="✓ CHẤM BÀI";graded=false;
+ window.scrollTo({top:0,behavior:"smooth"});
+});
+</script>
+</body>
+</html>

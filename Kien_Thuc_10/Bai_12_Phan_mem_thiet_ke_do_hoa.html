@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bài 12. Phần mềm thiết kế đồ họa</title>
+<style>
+:root{--blue:#174d78;--blue2:#236b9b;--pale:#eaf4fb;--ink:#243447;--muted:#617487;--green:#16836e;--gold:#fff2bd;--red:#b42318;--line:#d7e3ec}
+*{box-sizing:border-box}
+body{margin:0;background:#f2f7fb;color:var(--ink);font-family:"Segoe UI",Arial,sans-serif;line-height:1.65}
+header{background:linear-gradient(125deg,#123d62,#287eaa);color:white;padding:34px 18px 30px;text-align:center;box-shadow:0 4px 15px #153b5a25}
+header .tag{display:inline-block;padding:5px 13px;border:1px solid #ffffff70;border-radius:30px;font-size:13px;letter-spacing:.5px}
+header h1{font-size:clamp(23px,4vw,34px);margin:12px 0 5px;text-transform:uppercase}
+header p{margin:0;color:#e3f2fc}
+.wrap{max-width:1080px;margin:24px auto;padding:0 16px 50px}
+.nav{display:flex;flex-wrap:wrap;gap:9px;justify-content:center;margin:0 0 22px}
+.nav a{background:white;border:1px solid var(--line);color:var(--blue);padding:8px 14px;border-radius:24px;text-decoration:none;font-weight:650;font-size:14px;transition:.2s}
+.nav a:hover{background:var(--blue);color:white;transform:translateY(-2px)}
+.section{background:white;border:1px solid var(--line);border-radius:15px;padding:23px;margin:18px 0;box-shadow:0 5px 18px #183e5a0b}
+.section-title{display:flex;align-items:center;gap:11px;color:var(--blue);font-size:21px;margin:0 0 18px;padding-bottom:10px;border-bottom:2px solid #e5eff6}
+.section-title .num{display:grid;place-items:center;min-width:34px;height:34px;border-radius:10px;background:var(--blue);color:white;font-size:16px}
+.topic{border-left:5px solid var(--green);background:#f8fbfd;border-radius:9px;padding:15px 17px;margin:15px 0;transition:.22s}
+.topic:hover{background:#eef8f6;box-shadow:0 5px 14px #16836e18;transform:translateX(3px)}
+.topic h3{margin:0 0 9px;color:#147665;font-size:18px}
+.topic h3 span{display:inline-block;background:#d9f2ec;color:#126a5b;border-radius:6px;padding:2px 9px;margin-right:6px}
+.key{font-weight:700;color:#145c91;background:#e4f2ff;padding:1px 5px;border-radius:4px}
+.note{background:#fff8df;border-left:4px solid #e5ad27;padding:11px 14px;border-radius:7px;margin:12px 0}
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:14px}
+th{background:#1d557f;color:white}
+th,td{border:1px solid #cbd8e2;padding:10px;text-align:left;vertical-align:top}
+tr:nth-child(even) td{background:#f5f9fc}
+.pill{display:inline-block;background:#e7f1fa;color:#205c86;border-radius:20px;padding:2px 9px;font-size:12px;font-weight:700;margin-left:5px}
+.question{border:1px solid var(--line);border-radius:12px;padding:17px;margin:15px 0;background:#fff}
+.qhead{font-weight:700;margin-bottom:12px;color:#233f59}
+.level{font-size:11px;color:#fff;background:#5684a5;border-radius:4px;padding:2px 7px;margin-left:6px;white-space:nowrap}
+.options{display:grid;gap:8px}
+.option{display:flex;gap:10px;align-items:flex-start;padding:9px 11px;border:1px solid #dce6ed;border-radius:8px;cursor:pointer;transition:.15s}
+.option:hover{background:#f0f7fc;border-color:#80b4d5}
+.option input{margin-top:5px;accent-color:#17618f}
+.option.correct{background:#fff3bd!important;border:1px solid #e2b52c;color:#8b4c00;font-weight:650}
+.option.wrong{background:#fff0ef!important;border:1px solid #e6a09b;color:#a12a22}
+.tfrow{padding:12px 0;border-top:1px dashed #d8e3eb}
+.tfrow:first-of-type{border-top:0}
+.tftext{margin-bottom:8px}
+.tfchoices{display:flex;gap:18px;flex-wrap:wrap}
+.tfchoices label{cursor:pointer;color:#42566a}
+.tfchoices input{accent-color:#17618f}
+textarea{width:100%;min-height:105px;border:1px solid #c8d7e2;border-radius:9px;padding:11px 12px;font:inherit;resize:vertical;background:#fcfdff}
+textarea:focus{outline:2px solid #9bc8e4;border-color:#397fa9}
+.answer{display:none;margin-top:13px;padding:14px;background:#f0f8f5;border-left:4px solid #16836e;border-radius:8px}
+.answer.show{display:block}
+.rubric{font-size:14px;color:#42566a}
+.actions{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:25px 0}
+button{border:0;border-radius:9px;padding:12px 22px;font-size:15px;font-weight:700;cursor:pointer;transition:.2s}
+button:hover{transform:translateY(-2px);filter:brightness(1.04)}
+.primary{background:var(--blue);color:white;box-shadow:0 4px 10px #174d7830}
+.secondary{background:#e5eef5;color:#244b69}
+#result{display:none;background:#eaf5fb;border:1px solid #b9d5e7;border-radius:12px;padding:18px;text-align:center;margin:20px 0}
+#result.show{display:block}
+#result strong{color:#174d78;font-size:20px}
+.feedback{font-size:13px;margin-top:8px;color:var(--muted)}
+footer{text-align:center;color:#718397;font-size:13px;padding:12px}
+@media(max-width:650px){.section{padding:16px}.section-title{font-size:18px}table{font-size:12px}th,td{padding:7px}.wrap{padding-left:10px;padding-right:10px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="tag">ÔN TẬP KIẾN THỨC TIN HỌC</div>
+  <h1>Bài 12. Phần mềm thiết kế đồ họa</h1>
+  <p>Hệ thống kiến thức trọng tâm – Bài tập củng cố</p>
+</header>
+<main class="wrap">
+<nav class="nav">
+  <a href="#lythuyet">📘 Lý thuyết</a><a href="#tracnghiem">✍️ Trắc nghiệm</a>
+  <a href="#dungsai">☑ Đúng – Sai</a><a href="#tuluan">📝 Tự luận</a>
+</nav>
+
+<section class="section" id="lythuyet">
+<h2 class="section-title"><span class="num">A</span> TÓM TẮT KIẾN THỨC TRỌNG TÂM</h2>
+<div class="topic">
+<h3><span>I</span> Thiết kế đồ họa và hai loại đồ họa cơ bản</h3>
+<p><span class="key">Thiết kế đồ họa (graphic design)</span> là quá trình thiết kế các thông điệp truyền thông bằng hình ảnh; giải quyết vấn đề thông qua sự kết hợp giữa hình ảnh, kiểu chữ với ý tưởng để truyền tải thông tin đến người xem.</p>
+<p><b>Hai loại đồ họa cơ bản:</b> Đồ họa điểm ảnh (bitmap) và đồ họa vectơ (vector).</p>
+<table>
+<thead><tr><th>Tiêu chí</th><th>Đồ họa điểm ảnh (Bitmap)</th><th>Đồ họa vectơ (Vector)</th></tr></thead>
+<tbody>
+<tr><td><b>Cách biểu diễn</b></td><td>Tập hợp các điểm ảnh (pixel), mỗi điểm ảnh có màu riêng.</td><td>Được xác định bằng phương trình toán học, dựa trên đường nét và các điểm.</td></tr>
+<tr><td><b>Ứng dụng</b></td><td>Chỉnh sửa ảnh chụp, hình ảnh nhiều chi tiết và màu sắc chân thực.</td><td>Tạo logo, hình minh họa và bản vẽ kĩ thuật.</td></tr>
+<tr><td><b>Khi phóng to</b></td><td>Dễ bị nhòe, vỡ hình nếu phóng to quá mức.</td><td>Có thể phóng to, thu nhỏ mà vẫn giữ nguyên độ nét.</td></tr>
+<tr><td><b>Kích thước tệp</b></td><td>Ảnh có độ chi tiết cao thường có tệp dung lượng lớn.</td><td>Có thể tạo bản in nhiều kích thước; dung lượng tệp không phụ thuộc trực tiếp vào kích thước in.</td></tr>
+<tr><td><b>Chuyển đổi</b></td><td>Không thể chuyển sang vectơ mà giữ nguyên hoàn toàn chất lượng.</td><td>Có thể chuyển đổi sang đồ họa điểm ảnh.</td></tr>
+</tbody></table>
+<div class="note"><b>Ghi nhớ:</b> Bitmap phù hợp với ảnh chụp; Vector phù hợp với logo và hình cần thay đổi kích thước linh hoạt.</div>
+</div>
+
+<div class="topic">
+<h3><span>II</span> Phần mềm đồ họa và giao diện Inkscape</h3>
+<p><b>Hai nhóm phần mềm đồ họa chính:</b></p>
+<ul>
+<li>Phần mềm tạo, chỉnh sửa hình vectơ: Adobe Illustrator, CorelDRAW, <span class="key">Inkscape</span>,...</li>
+<li>Phần mềm xử lí ảnh bitmap: Adobe Photoshop, <span class="key">GIMP</span>,...</li>
+</ul>
+<p><b>Inkscape và GIMP là các phần mềm mã nguồn mở miễn phí.</b></p>
+<table>
+<thead><tr><th>Thành phần giao diện</th><th>Chức năng chính</th></tr></thead>
+<tbody>
+<tr><td><b>Thanh bảng chọn (Menu bar)</b></td><td>Chứa lệnh liên quan đến tệp tin, tạo và biến đổi đối tượng.</td></tr>
+<tr><td><b>Hộp công cụ (Tool box)</b></td><td>Chứa công cụ khởi tạo, vẽ và điều chỉnh đối tượng đồ họa.</td></tr>
+<tr><td><b>Thanh điều khiển thuộc tính (Tool control bar)</b></td><td>Hiển thị thuộc tính của đối tượng đang chọn; nội dung thay đổi theo đối tượng.</td></tr>
+<tr><td><b>Vùng làm việc (Canvas) và trang in</b></td><td>Canvas là vùng để thêm, sắp xếp đối tượng; khung trang in thể hiện kích thước sản phẩm khi in.</td></tr>
+<tr><td><b>Bảng màu (Color Palette)</b></td><td>Chọn nhanh màu tô và màu vẽ cho đối tượng.</td></tr>
+<tr><td><b>Thanh trạng thái (Status bar)</b></td><td>Hiển thị kiểu, lớp vẽ, vị trí con trỏ, mức thu phóng và kích thước cửa sổ.</td></tr>
+</tbody></table>
+</div>
+
+<div class="topic">
+<h3><span>III</span> Các đối tượng đồ họa của hình vẽ trong Inkscape</h3>
+<p><b>1. Thứ tự lớp (Layer):</b> Đối tượng vẽ trước nằm ở lớp dưới; đối tượng vẽ sau nằm ở lớp trên và có thể che khuất đối tượng phía dưới. Có thể thay đổi thứ tự lớp.</p>
+<p><b>2. Thêm đối tượng có sẵn:</b></p>
+<ol><li>Chọn công cụ tương ứng trên hộp công cụ (hình chữ nhật, hình elip, hình đa giác/ngôi sao, bút vẽ hoặc văn bản).</li><li>Điều chỉnh tùy chọn trên thanh điều khiển thuộc tính nếu cần.</li><li>Xác định vị trí, kéo thả chuột trên vùng làm việc để vẽ.</li></ol>
+<p><b>3. Chọn và biến đổi đối tượng:</b> Dùng công cụ <span class="key">Select</span> nháy vào đối tượng. Nháy lần đầu để di chuyển, phóng to hoặc thu nhỏ; nháy lần hai để chuyển sang chế độ quay. Có thể nhân bản bằng lệnh <span class="key">Duplicate</span>.</p>
+<p><b>4. Thiết lập màu sắc:</b></p>
+<ul><li>Nháy chuột vào ô màu trên Bảng màu để chọn <span class="key">màu tô (Fill Color)</span>.</li><li>Giữ phím <span class="key">Shift</span> và nháy vào ô màu để chọn <span class="key">màu vẽ/đường viền (Stroke Color)</span>.</li></ul>
+<p><b>5. Lưu sản phẩm:</b> Chọn <span class="key">File → Save</span> hoặc nhấn <span class="key">Ctrl + S</span>. Tệp vectơ của Inkscape có phần mở rộng mặc định là <span class="key">.svg</span>.</p>
+<div class="note"><b>Mẹo nhớ màu:</b> Nháy chuột = màu tô; Shift + nháy chuột = màu đường viền.</div>
+</div>
+</section>
+
+<section class="section" id="tracnghiem">
+<h2 class="section-title"><span class="num">B1</span> TRẮC NGHIỆM NHIỀU LỰA CHỌN <span class="pill">4 câu</span></h2>
+<div id="mcq"></div>
+</section>
+
+<section class="section" id="dungsai">
+<h2 class="section-title"><span class="num">B2</span> TRẮC NGHIỆM ĐÚNG – SAI <span class="pill">2 tình huống</span></h2>
+<div id="tf"></div>
+</section>
+
+<section class="section" id="tuluan">
+<h2 class="section-title"><span class="num">B3</span> TỰ LUẬN TRẢ LỜI NGẮN <span class="pill">3 câu</span></h2>
+<p>Em nhập câu trả lời vào ô bên dưới từng câu. Đáp án tham khảo và hướng dẫn chấm chỉ xuất hiện sau khi nhấn <b>Chấm bài</b>.</p>
+<div id="essays"></div>
+</section>
+
+<div class="actions">
+<button class="primary" id="gradeBtn">✓ CHẤM BÀI</button>
+<button class="secondary" id="resetBtn">↻ LÀM LẠI</button>
+</div>
+<div id="result" aria-live="polite"></div>
+<footer>Ôn tập Tin học – Bài 12. Phần mềm thiết kế đồ họa</footer>
+</main>
+<script>
+const mcqData = [
+ {q:"Quá trình kết hợp hình ảnh, kiểu chữ và ý tưởng để truyền tải thông tin đến người xem được gọi là gì?",level:"Nhận biết",a:["Thiết kế hình ảnh","Thiết kế truyền thông","Thiết kế quảng cáo","Thiết kế đồ họa"],correct:3,why:"Thiết kế đồ họa là quá trình thiết kế thông điệp truyền thông bằng hình ảnh, kết hợp hình ảnh, kiểu chữ và ý tưởng."},
+ {q:"Trong đồ họa vectơ, hình ảnh được mô tả chủ yếu dựa trên cơ sở nào sau đây?",level:"Nhận biết",a:["Các phương trình toán học xác định đường nét","Tập hợp điểm ảnh mang các màu riêng","Các ô màu cố định trên màn hình","Thông tin nén của tệp ảnh số"],correct:0,why:"Đồ họa vectơ được xác định bằng phương trình toán học, dựa trên đường nét và các điểm."},
+ {q:"Khi đang chọn một ngôi sao trong Inkscape và muốn thay đổi số cánh hoặc tỉ lệ tia, em cần sử dụng thành phần giao diện nào?",level:"Thông hiểu",a:["Bảng màu (Color Palette)","Thanh điều khiển thuộc tính (Tool control bar)","Thanh trạng thái (Status bar)","Thanh bảng chọn (Menu bar)"],correct:1,why:"Thanh điều khiển thuộc tính hiển thị các thuộc tính của đối tượng đang chọn, trong đó có các thông số của hình sao."},
+ {q:"Một học sinh chọn hình tròn, nháy màu vàng trên Bảng màu, sau đó giữ Shift và nháy màu đỏ. Hình tròn nhận được kết quả nào?",level:"Vận dụng",a:["Màu tô đỏ, đường viền vàng","Cả màu tô và đường viền màu đỏ","Màu tô vàng, đường viền đỏ","Màu tô vàng, không có đường viền"],correct:2,why:"Nháy chuột trực tiếp chọn màu tô; giữ Shift và nháy chuột chọn màu vẽ/đường viền."}
+];
+const tfData = [
+ {title:"Tình huống 1. Lựa chọn đồ họa và phần mềm",context:"Câu lạc bộ Truyền thông cần thiết kế logo để in ở nhiều kích cỡ và chỉnh sửa ánh sáng, màu sắc cho ảnh chụp tập thể. Hãy xác định tính đúng hoặc sai của từng nhận định.",items:[
+  ["Logo nên được thiết kế bằng đồ họa vectơ để có thể phóng to, thu nhỏ mà vẫn giữ nguyên độ nét.",true],
+  ["Ảnh chụp tập thể thuộc đồ họa bitmap; ảnh có thể nhòe, vỡ khi phóng to quá mức.",true],
+  ["GIMP và Photoshop là phần mềm xử lí bitmap, phù hợp nhất để tạo logo vectơ co giãn không giảm chất lượng.",false],
+  ["Có thể chuyển ảnh bitmap sang vectơ mà vẫn giữ nguyên hoàn toàn chi tiết và màu sắc ban đầu.",false]
+ ],why:"a, b đúng vì vectơ phù hợp với logo nhiều kích thước, còn ảnh chụp thường là bitmap. c, d sai vì GIMP và Photoshop chủ yếu xử lí bitmap; chuyển bitmap sang vectơ không bảo toàn hoàn toàn chất lượng gốc."},
+ {title:"Tình huống 2. Vẽ Quốc kì Việt Nam bằng Inkscape",context:"Bạn An vẽ ngôi sao năm cánh, sau đó vẽ hình chữ nhật màu đỏ chồng lên ngôi sao và sử dụng lệnh hạ lớp cho hình chữ nhật. Hãy xác định tính đúng hoặc sai của từng nhận định.",items:[
+  ["Đối tượng vẽ trước thường nằm ở lớp dưới; hình chữ nhật vẽ sau nằm trên và có thể che ngôi sao.",true],
+  ["Thanh điều khiển thuộc tính cho phép thay đổi các thông số như Corners và Spoke ratio của ngôi sao đang chọn.",true],
+  ["Người dùng chỉ có thể vẽ bên trong trang in, không thể đặt đối tượng ở vùng Canvas bên ngoài trang.",false],
+  ["Muốn tô màu vàng cho ngôi sao, bắt buộc phải giữ Shift khi nháy vào ô màu vàng.",false]
+ ],why:"a, b đúng theo thứ tự lớp và chức năng thanh điều khiển thuộc tính. c sai vì Canvas là vùng làm việc, có thể chứa đối tượng ngoài khung trang in. d sai vì nháy chuột chọn màu tô; Shift + nháy chuột chọn màu đường viền."}
+];
+const essayData = [
+ {q:"Nêu sự khác nhau cơ bản giữa đồ họa điểm ảnh (bitmap) và đồ họa vectơ (vector) về cách biểu diễn hình ảnh và chất lượng khi phóng to.",answer:"Đồ họa điểm ảnh được tạo thành từ các điểm ảnh (pixel), mỗi điểm ảnh mang một màu riêng; khi phóng to quá mức ảnh dễ bị nhòe, vỡ hình. Đồ họa vectơ được xác định theo đường nét bằng phương trình toán học; có thể phóng to, thu nhỏ mà vẫn giữ nguyên độ nét.",rubric:["Nêu đúng cách biểu diễn bitmap bằng các pixel: 0,25 điểm.","Nêu đúng cách biểu diễn vectơ bằng phương trình toán học/đường nét: 0,25 điểm.","Nêu đúng hiện tượng bitmap bị nhòe, vỡ khi phóng to: 0,25 điểm.","Nêu đúng vectơ giữ nguyên độ nét khi phóng to: 0,25 điểm."]},
+ {q:"Phân biệt chức năng của Inkscape và GIMP. Khi cần thiết kế áp phích quảng cáo hoặc logo cho câu lạc bộ trường, em chọn phần mềm nào? Vì sao?",answer:"Inkscape là phần mềm thiết kế, chỉnh sửa đồ họa vectơ; GIMP là phần mềm xử lí ảnh điểm ảnh (bitmap). Em chọn Inkscape vì áp phích và logo thường gồm hình khối, chữ viết, cần sử dụng ở nhiều kích thước mà vẫn giữ được độ nét.",rubric:["Nêu đúng Inkscape dùng để thiết kế, chỉnh sửa đồ họa vectơ: 0,25 điểm.","Nêu đúng GIMP dùng để xử lí ảnh bitmap: 0,25 điểm.","Chọn Inkscape và giải thích phù hợp với logo/áp phích, có thể thay đổi kích thước mà vẫn rõ nét: 0,50 điểm."]},
+ {q:"Trình bày các bước cơ bản để vẽ một hình ngôi sao 5 cánh màu vàng, có đường viền màu đỏ trong Inkscape và lưu sản phẩm.",answer:"Bước 1: Chọn công cụ Hình đa giác, hình sao; chọn chế độ ngôi sao, đặt Corners = 5 và Spoke ratio = 0.4. Bước 2: Kéo thả chuột trên vùng làm việc để vẽ ngôi sao. Bước 3: Nháy ô màu vàng để chọn màu tô; giữ Shift và nháy ô màu đỏ để chọn màu đường viền. Bước 4: Chọn File → Save hoặc nhấn Ctrl + S để lưu tệp .svg.",rubric:["Chọn công cụ hình sao, đặt Corners = 5 và Spoke ratio = 0.4: 0,30 điểm.","Kéo thả chuột để vẽ ngôi sao: 0,20 điểm.","Chọn màu tô vàng và Shift + nháy chọn đường viền đỏ: 0,30 điểm.","Lưu bằng File/Save hoặc Ctrl + S, định dạng .svg: 0,20 điểm."]}
+];
+
+const mcqRoot=document.getElementById("mcq");
+mcqData.forEach((q,i)=>{
+ const box=document.createElement("div");box.className="question";box.id="mcq"+i;
+ box.innerHTML=`<div class="qhead">Câu ${i+1}. ${q.q} <span class="level">${q.level}</span></div><div class="options">${q.a.map((v,j)=>`<label class="option" data-option="${j}"><input type="radio" name="mcq${i}" value="${j}"><span><b>${"ABCD"[j]}.</b> ${v}</span></label>`).join("")}</div><div class="feedback" id="mcqfb${i}"></div>`;
+ mcqRoot.appendChild(box);
+});
+const tfRoot=document.getElementById("tf");
+tfData.forEach((q,i)=>{
+ const box=document.createElement("div");box.className="question";
+ box.innerHTML=`<div class="qhead">${q.title}</div><p>${q.context}</p>${q.items.map((it,j)=>`<div class="tfrow"><div class="tftext"><b>${"abcd"[j]})</b> ${it[0]}</div><div class="tfchoices"><label><input type="radio" name="tf${i}_${j}" value="true"> Đúng</label><label><input type="radio" name="tf${i}_${j}" value="false"> Sai</label></div><div class="feedback" id="tffb${i}_${j}"></div></div>`).join("")}<div class="answer" id="tfwhy${i}"><b>Giải thích:</b> ${q.why}</div>`;
+ tfRoot.appendChild(box);
+});
+const essayRoot=document.getElementById("essays");
+essayData.forEach((q,i)=>{
+ const box=document.createElement("div");box.className="question";
+ box.innerHTML=`<div class="qhead">Câu ${i+1}. ${q.q} <span class="level">${["Nhận biết","Thông hiểu","Vận dụng"][i]}</span></div><textarea id="essay${i}" placeholder="Nhập câu trả lời của em tại đây..."></textarea><div class="answer" id="essayAns${i}"><b>Đáp án tham khảo:</b><p>${q.answer}</p><b>Hướng dẫn chấm:</b><ul class="rubric">${q.rubric.map(x=>`<li>${x}</li>`).join("")}</ul></div>`;
+ essayRoot.appendChild(box);
+});
+let graded=false;
+document.getElementById("gradeBtn").addEventListener("click",()=>{
+ if(graded)return;
+ graded=true;
+ let mc=0,tfCorrect=0,tfTotal=0,mcAnswered=0,tfAnswered=0;
+ mcqData.forEach((q,i)=>{
+  const selected=document.querySelector(`input[name="mcq${i}"]:checked`);
+  const labels=document.querySelectorAll(`#mcq${i} .option`);
+  labels.forEach((lab,j)=>{if(j===q.correct)lab.classList.add("correct");if(selected&&j===Number(selected.value)&&j!==q.correct)lab.classList.add("wrong");});
+  if(selected){mcAnswered++;if(Number(selected.value)===q.correct)mc++;}
+  document.getElementById(`mcqfb${i}`).textContent=selected?(Number(selected.value)===q.correct?"✓ Chính xác. ":"✗ Chưa chính xác. ")+q.why:"Chưa chọn đáp án. Đáp án đúng: "+ "ABCD"[q.correct]+". "+q.why;
+ });
+ tfData.forEach((q,i)=>{
+  q.items.forEach((it,j)=>{
+   tfTotal++;const selected=document.querySelector(`input[name="tf${i}_${j}"]:checked`);
+   const fb=document.getElementById(`tffb${i}_${j}`);
+   const correct=String(it[1]);
+   if(selected){tfAnswered++;if(selected.value===correct)tfCorrect++;}
+   fb.textContent=selected?(selected.value===correct?"✓ Chính xác. ":"✗ Chưa chính xác. ")+`Đáp án: ${it[1]?"Đúng":"Sai"}.`:`Chưa chọn. Đáp án: ${it[1]?"Đúng":"Sai"}.`;
+  });
+  document.getElementById(`tfwhy${i}`).classList.add("show");
+ });
+ essayData.forEach((q,i)=>document.getElementById(`essayAns${i}`).classList.add("show"));
+ const result=document.getElementById("result");
+ result.innerHTML=`<strong>ĐÃ CHẤM BÀI</strong><p>Trắc nghiệm: <b>${mc}/${mcqData.length}</b> câu đúng (${mcAnswered} câu đã trả lời).</p><p>Đúng – Sai: <b>${tfCorrect}/${tfTotal}</b> ý đúng (${tfAnswered} ý đã trả lời).</p><p>Phần tự luận đã hiển thị đáp án tham khảo và thang điểm để em đối chiếu câu trả lời.</p><div class="feedback">Các câu chưa chọn vẫn được hiển thị đáp án để học sinh tự ôn tập.</div>`;
+ result.classList.add("show");result.scrollIntoView({behavior:"smooth",block:"center"});
+ document.getElementById("gradeBtn").textContent="✓ ĐÃ CHẤM BÀI";
+});
+document.getElementById("resetBtn").addEventListener("click",()=>{
+ document.querySelectorAll('input[type="radio"]').forEach(x=>x.checked=false);
+ document.querySelectorAll("textarea").forEach(x=>x.value="");
+ document.querySelectorAll(".option").forEach(x=>x.classList.remove("correct","wrong"));
+ document.querySelectorAll(".feedback").forEach(x=>x.textContent="");
+ document.querySelectorAll(".answer").forEach(x=>x.classList.remove("show"));
+ document.getElementById("result").classList.remove("show");
+ document.getElementById("gradeBtn").textContent="✓ CHẤM BÀI";
+ graded=false;window.scrollTo({top:0,behavior:"smooth"});
+});
+</script>
+</body>
+</html>

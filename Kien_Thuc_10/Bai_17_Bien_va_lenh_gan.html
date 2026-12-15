@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bài 17 – Biến và lệnh gán</title>
+<style>
+:root{--blue:#1769aa;--navy:#123b63;--sky:#eaf5ff;--ink:#203247;--muted:#60758b;--line:#d7e6f3;--green:#16834a;--red:#c43d45}
+*{box-sizing:border-box}body{margin:0;background:#f3f7fb;color:var(--ink);font:16px/1.65 "Segoe UI",Arial,sans-serif}
+header{background:linear-gradient(120deg,#123b63,#1684c7);color:white;padding:34px 18px;text-align:center}
+header .tag{display:inline-block;border:1px solid #ffffff80;border-radius:30px;padding:4px 13px;font-size:13px;letter-spacing:.5px}
+header h1{margin:12px 0 5px;font-size:clamp(24px,4vw,36px)}header p{margin:0;color:#e2f3ff}
+.container{max-width:1050px;margin:24px auto;padding:0 16px 50px}
+nav{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:22px}
+nav a{color:var(--blue);background:white;border:1px solid var(--line);border-radius:9px;padding:8px 13px;text-decoration:none;font-weight:600}
+section{background:white;border:1px solid var(--line);border-radius:16px;padding:24px;margin:18px 0;box-shadow:0 5px 18px #173c5b0a}
+.section-title{display:flex;align-items:center;gap:12px;margin:0 0 18px;color:var(--navy);font-size:23px}
+.section-title span{background:var(--blue);color:white;border-radius:9px;padding:4px 10px;font-size:15px}
+.intro{background:var(--sky);border-left:5px solid #2387c8;padding:14px 17px;border-radius:8px;margin-bottom:20px}
+.topic{border:1px solid #dbeaf6;border-radius:12px;margin:16px 0;overflow:hidden;transition:.2s}
+.topic:hover{border-color:#65a9d8;box-shadow:0 7px 18px #1769aa18;transform:translateY(-2px)}
+.topic h3{margin:0;padding:12px 16px;background:linear-gradient(90deg,#e5f3ff,#f7fbff);color:#12558a;font-size:18px;border-bottom:1px solid #dbeaf6}
+.topic-body{padding:14px 17px}.topic-body ul{margin:6px 0;padding-left:22px}.topic-body li{margin:7px 0}
+.key{color:#075d9c;font-weight:700;background:#eaf5ff;padding:1px 5px;border-radius:4px}
+code,.code{font-family:Consolas,monospace;background:#f0f4f8;border-radius:5px;padding:2px 5px;color:#9b3c22}
+pre{white-space:pre-wrap;background:#14283d;color:#e6f4ff;padding:14px 16px;border-radius:10px;overflow:auto;font:14px/1.6 Consolas,monospace}
+.note{font-size:14px;color:var(--muted)}
+.question{padding:16px 0;border-bottom:1px solid #e8eef4}.question:last-child{border:0}
+.qtitle{font-weight:700;margin-bottom:9px}.level{font-size:12px;color:#1769aa;background:#eaf5ff;border-radius:20px;padding:2px 8px;margin-left:5px}
+.options{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px}
+.option{display:flex;gap:9px;align-items:flex-start;padding:9px 11px;border:1px solid #dce6ef;border-radius:9px;cursor:pointer;transition:.15s}
+.option:hover{background:#f3f9ff;border-color:#8bbfe2}.option input{margin-top:5px;accent-color:#1769aa}
+.tfgrid{display:grid;grid-template-columns:1fr;gap:8px;margin-top:10px}
+.tfrow{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;padding:9px 11px;border:1px solid #e1eaf2;border-radius:9px}
+.tfchoices{display:flex;gap:14px;white-space:nowrap}.tfchoices label{cursor:pointer}.tfchoices input{accent-color:#1769aa}
+textarea{width:100%;min-height:125px;padding:12px;border:1px solid #cbd9e6;border-radius:9px;font:15px/1.5 Consolas,monospace;resize:vertical}
+.essay{background:#fbfdff;border:1px solid #dce9f4;border-radius:12px;padding:16px;margin:15px 0}
+.essay h3{margin:0 0 8px;color:#164f7c;font-size:17px}
+.rubric{display:none;background:#f0faf4;border-left:4px solid var(--green);padding:13px 16px;margin-top:12px;border-radius:7px}
+.rubric.show{display:block}.rubric pre{background:#18372b}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+button{border:0;border-radius:9px;padding:11px 19px;font-weight:700;font-size:15px;cursor:pointer}
+.primary{background:#1769aa;color:white}.primary:hover{background:#10558d}.secondary{background:#e8f1f8;color:#164f7c}
+.result{display:none;padding:14px 17px;margin-top:16px;border-radius:10px;background:#edf7ff;border:1px solid #b9d9ef;font-weight:700}
+.result.show{display:block}.correct{border-color:#42a875!important;background:#effaf4!important}.wrong{border-color:#dc7777!important;background:#fff4f4!important}
+footer{text-align:center;color:#71859a;font-size:13px;padding:10px}
+@media(max-width:600px){section{padding:17px}.tfrow{grid-template-columns:1fr}.tfchoices{padding-left:3px}.section-title{font-size:20px}}
+</style>
+</head>
+<body>
+<header><span class="tag">TIN HỌC 10 · PYTHON</span><h1>BÀI 17. BIẾN VÀ LỆNH GÁN</h1><p>Ôn tập kiến thức trọng tâm và luyện tập củng cố</p></header>
+<div class="container">
+<nav><a href="#lythuyet">A. Lý thuyết</a><a href="#tracnghiem">B1. Trắc nghiệm</a><a href="#dungsai">B2. Đúng – Sai</a><a href="#tuluan">B3. Tự luận</a></nav>
+<section id="lythuyet">
+<h2 class="section-title"><span>A</span> TÓM TẮT KIẾN THỨC TRỌNG TÂM</h2>
+<div class="intro">Trong Python, <b>biến</b> dùng để đại diện cho các giá trị dữ liệu được lưu trong bộ nhớ. Nhờ có biến, chương trình linh hoạt và thuận tiện hơn khi xử lí biểu thức tính toán.</div>
+<div class="topic"><h3>I. Biến và lệnh gán</h3><div class="topic-body">
+<ul>
+<li><b class="key">Biến (Variable):</b> là tên định danh của một vùng nhớ dùng để lưu trữ dữ liệu; giá trị của biến có thể thay đổi khi chương trình chạy.</li>
+<li><b class="key">Kiểu dữ liệu tự động:</b> biến được tạo khi thực hiện lệnh gán và kiểu dữ liệu được xác định theo giá trị được gán, không cần khai báo trước.</li>
+<li><b class="key">Cú pháp lệnh gán:</b> <code>biến = biểu_thức</code>. Python tính biểu thức ở bên phải rồi gán kết quả cho biến ở bên trái.</li>
+<li><b class="key">Gán đồng thời:</b> có thể gán một giá trị cho nhiều biến hoặc gán nhiều giá trị cho nhiều biến:
+<pre>x = y = 1
+a, b = 2, 3
+x, y = y, x  # Hoán đổi giá trị hai biến</pre>
+Số biến ở vế trái phải tương ứng với số giá trị ở vế phải.</li>
+<li><b class="key">Quy tắc đặt tên:</b> dùng chữ cái tiếng Anh, chữ số và dấu gạch dưới; không bắt đầu bằng chữ số; phân biệt chữ hoa và chữ thường. Ví dụ <code>abc</code> khác <code>ABC</code>.</li>
+</ul></div></div>
+<div class="topic"><h3>II. Các phép toán trên một số kiểu dữ liệu cơ bản</h3><div class="topic-body">
+<p><b class="key">Phép toán số học:</b></p>
+<div class="options"><div>• Cộng: <code>+</code></div><div>• Trừ: <code>-</code></div><div>• Nhân: <code>*</code></div><div>• Chia: <code>/</code></div><div>• Thương nguyên: <code>//</code></div><div>• Số dư: <code>%</code></div><div>• Lũy thừa: <code>**</code></div></div>
+<p><b class="key">Thứ tự ưu tiên:</b> ngoặc → lũy thừa → nhân, chia, chia nguyên, lấy dư → cộng, trừ. Các phép toán cùng mức thường thực hiện từ trái sang phải; riêng lũy thừa thực hiện từ phải sang trái.</p>
+<pre>4**2**3 = 4**(2**3) = 65536</pre>
+<ul><li>Phép chia <code>/</code> luôn trả về kết quả kiểu số thực.</li><li>Biểu thức có số thực và số nguyên thường cho kết quả kiểu số thực.</li></ul>
+<p><b class="key">Phép toán với xâu kí tự:</b> phép <code>+</code> nối hai xâu; phép <code>*</code> lặp xâu theo số lần chỉ định.</p>
+<pre>"Hà Nội" + "Việt Nam"  # 'Hà NộiViệt Nam'
+"123" * 5              # '123123123123123'</pre>
+</div></div>
+<div class="topic"><h3>III. Từ khóa (Keyword)</h3><div class="topic-body">
+<ul><li><b class="key">Khái niệm:</b> từ khóa là các từ dành riêng, tham gia vào cấu trúc và quy định của ngôn ngữ Python, chẳng hạn <code>False</code>, <code>None</code>, <code>True</code>, <code>and</code>, <code>break</code>, <code>class</code>, <code>def</code>, <code>for</code>, <code>if</code>, <code>return</code>, <code>while</code>, <code>with</code>.</li><li><b class="key">Quy tắc:</b> không dùng từ khóa làm tên biến. Ví dụ <code>if = 12</code> hoặc <code>with = "Độ rộng"</code> gây lỗi cú pháp.</li></ul>
+</div></div>
+</section>
+<section id="tracnghiem">
+<h2 class="section-title"><span>B1</span> TRẮC NGHIỆM NHIỀU LỰA CHỌN</h2>
+<p class="note">Chọn một phương án đúng nhất cho mỗi câu. Câu hỏi và thứ tự phương án được giữ cố định khi tải lại trang.</p>
+<div class="question" data-answer="A"><div class="qtitle">Câu 1 <span class="level">Nhận biết</span>. Tên biến nào dưới đây tuân thủ quy tắc đặt tên biến trong Python?</div><div class="options">
+<label class="option"><input type="radio" name="mc1" value="A">A. <code>_name</code></label><label class="option"><input type="radio" name="mc1" value="B">B. <code>12abc</code></label><label class="option"><input type="radio" name="mc1" value="C">C. <code>My country</code></label><label class="option"><input type="radio" name="mc1" value="D">D. <code>m123&amp;b</code></label></div></div>
+<div class="question" data-answer="C"><div class="qtitle">Câu 2 <span class="level">Nhận biết</span>. Khi cần lấy phần thương nguyên của phép chia hai số nguyên trong Python, em sử dụng phép toán nào?</div><div class="options">
+<label class="option"><input type="radio" name="mc2" value="A">A. <code>/</code></label><label class="option"><input type="radio" name="mc2" value="B">B. <code>%</code></label><label class="option"><input type="radio" name="mc2" value="C">C. <code>//</code></label><label class="option"><input type="radio" name="mc2" value="D">D. <code>**</code></label></div></div>
+<div class="question" data-answer="C"><div class="qtitle">Câu 3 <span class="level">Thông hiểu</span>. Cho đoạn lệnh sau. Sau khi thực hiện xong, cặp giá trị của hai biến <code>a</code> và <code>b</code> là phương án nào?</div><pre>a, b = 2, 3
+a, b = a + b, a - b</pre><div class="options">
+<label class="option"><input type="radio" name="mc3" value="A">A. <code>a = 5, b = 2</code></label><label class="option"><input type="radio" name="mc3" value="B">B. <code>a = 5, b = 3</code></label><label class="option"><input type="radio" name="mc3" value="C">C. <code>a = 5, b = -1</code></label><label class="option"><input type="radio" name="mc3" value="D">D. <code>a = 2, b = -1</code></label></div></div>
+<div class="question" data-answer="A"><div class="qtitle">Câu 4 <span class="level">Vận dụng</span>. Khi thực hiện lệnh <code>"10" + "0"*5</code> trong Python, kết quả thu được là xâu kí tự nào?</div><div class="options">
+<label class="option"><input type="radio" name="mc4" value="A">A. <code>'100000'</code></label><label class="option"><input type="radio" name="mc4" value="B">B. <code>'1000000'</code></label><label class="option"><input type="radio" name="mc4" value="C">C. <code>'100100100100100'</code></label><label class="option"><input type="radio" name="mc4" value="D">D. Báo lỗi do không thể nhân xâu với số nguyên.</label></div></div>
+<div class="actions"><button class="primary" onclick="gradeMC()">Chấm trắc nghiệm</button><button class="secondary" onclick="resetMC()">Làm lại phần trắc nghiệm</button></div><div id="mcResult" class="result" aria-live="polite"></div>
+</section>
+<section id="dungsai">
+<h2 class="section-title"><span>B2</span> TRẮC NGHIỆM ĐÚNG – SAI</h2>
+<p class="note">Với mỗi nhận định, chọn Đúng hoặc Sai.</p>
+<div class="question" data-tf="D,D,S,S">
+<div class="qtitle">Câu 1. Trong giờ thực hành Tin học 10, bạn An thử các lệnh sau trong cửa sổ tương tác Python:</div>
+<pre>>>> x = 5
+>>> y = "Tin học 10"
+>>> 123a = x + 1
+>>> global = 10</pre>
+<p>Khi quan sát kết quả thực hiện, hãy xác định tính đúng sai của các nhận định sau:</p>
+<div class="tfgrid">
+<div class="tfrow"><span>a) Biến <code>x</code> nhận giá trị số nguyên 5 và biến <code>y</code> nhận một xâu kí tự mà không cần khai báo kiểu trước.</span><span class="tfchoices"><label><input type="radio" name="tf1a" value="D"> Đúng</label><label><input type="radio" name="tf1a" value="S"> Sai</label></span></div>
+<div class="tfrow"><span>b) Tên biến <code>123a</code> không hợp lệ vì tên biến không được bắt đầu bằng chữ số.</span><span class="tfchoices"><label><input type="radio" name="tf1b" value="D"> Đúng</label><label><input type="radio" name="tf1b" value="S"> Sai</label></span></div>
+<div class="tfrow"><span>c) Lệnh <code>global = 10</code> thực hiện thành công vì <code>global</code> không phải từ khóa Python.</span><span class="tfchoices"><label><input type="radio" name="tf1c" value="D"> Đúng</label><label><input type="radio" name="tf1c" value="S"> Sai</label></span></span></div>
+<div class="tfrow"><span>d) Lệnh <code>z = x + y</code> tự động đổi số 5 thành xâu và tạo kết quả <code>'5Tin học 10'</code>.</span><span class="tfchoices"><label><input type="radio" name="tf1d" value="D"> Đúng</label><label><input type="radio" name="tf1d" value="S"> Sai</label></span></div>
+</div></div>
+<div class="question" data-tf="D,D,S,S">
+<div class="qtitle">Câu 2. Bạn Bình sử dụng Python để tính toán các biểu thức số học với những lệnh sau:</div>
+<pre>>>> a, b = 10, 3
+>>> kq1 = (a//b)*b + a%b
+>>> kq2 = b/2
+>>> kq3 = 3/2 + 4*2**2 - 5//2**2</pre>
+<p>Dựa vào kết quả và quy tắc ưu tiên phép toán, hãy xác định tính đúng sai của các nhận định:</p>
+<div class="tfgrid">
+<div class="tfrow"><span>a) Phép <code>//</code> lấy thương nguyên và <code>%</code> lấy số dư, nên <code>kq1</code> có giá trị bằng 10.</span><span class="tfchoices"><label><input type="radio" name="tf2a" value="D"> Đúng</label><label><input type="radio" name="tf2a" value="S"> Sai</label></span></div>
+<div class="tfrow"><span>b) Biến <code>kq2</code> nhận giá trị 1.5 thuộc kiểu số thực vì phép chia <code>/</code> luôn trả về số thực.</span><span class="tfchoices"><label><input type="radio" name="tf2b" value="D"> Đúng</label><label><input type="radio" name="tf2b" value="S"> Sai</label></span></div>
+<div class="tfrow"><span>c) Trong biểu thức <code>kq3</code>, phép cộng và trừ được ưu tiên trước phép nhân và chia nguyên.</span><span class="tfchoices"><label><input type="radio" name="tf2c" value="D"> Đúng</label><label><input type="radio" name="tf2c" value="S"> Sai</label></span></div>
+<div class="tfrow"><span>d) Biểu thức <code>4**2**3</code> cho kết quả 4096 vì phép lũy thừa được thực hiện từ trái sang phải.</span><span class="tfchoices"><label><input type="radio" name="tf2d" value="D"> Đúng</label><label><input type="radio" name="tf2d" value="S"> Sai</label></span></div>
+</div></div>
+<div class="actions"><button class="primary" onclick="gradeTF()">Chấm đúng – sai</button><button class="secondary" onclick="resetTF()">Làm lại phần đúng – sai</button></div><div id="tfResult" class="result" aria-live="polite"></div>
+</section>
+<section id="tuluan">
+<h2 class="section-title"><span>B3</span> TỰ LUẬN – VIẾT CHƯƠNG TRÌNH PYTHON</h2>
+<p class="note">Học sinh nhập lời giải vào ô bên dưới từng câu. Nhấn “Chấm bài tự luận” để xem đáp án tham khảo và biểu điểm.</p>
+<div class="essay"><h3>Câu 1 <span class="level">Thông hiểu</span> (1,0 điểm)</h3>
+<p>Cho hình thang cân có đáy lớn <code>a = 12.5</code>, đáy nhỏ <code>b = 7.5</code>, chiều cao <code>h = 6</code> và cạnh bên <code>c = 6.5</code> (cm). Hãy viết chương trình Python dùng lệnh gán đồng thời để gán giá trị cho bốn biến; tính đường trung bình <code>m</code>, diện tích <code>S</code> và chu vi <code>P</code>; sau đó in kết quả kèm chú thích.</p>
+<textarea id="essay1" placeholder="Nhập chương trình Python của em tại đây..."></textarea>
+<div class="rubric" id="rubric1"><b>Đáp án tham khảo:</b><pre>a, b, h, c = 12.5, 7.5, 6, 6.5
+m = (a + b) / 2
+S = m * h
+P = a + b + 2 * c
+print("Độ dài đường trung bình:", m)
+print("Diện tích hình thang:", S)
+print("Chu vi hình thang cân:", P)</pre><b>Biểu điểm:</b> Gán đúng đồng thời bốn biến (0,25đ); tính đúng <code>m</code> (0,25đ); tính đúng <code>S</code> và <code>P</code> (0,35đ); in đủ ba kết quả kèm chú thích (0,15đ).</div>
+</div>
+<div class="essay"><h3>Câu 2 <span class="level">Vận dụng</span> (1,0 điểm)</h3>
+<p>Cho <code>ss = 684500</code> là tổng số giây. Sử dụng phép chia lấy thương nguyên <code>//</code>, phép chia lấy dư <code>%</code> và lệnh gán đồng thời để đổi thành số ngày (<code>day</code>), giờ (<code>hour</code>), phút (<code>minute</code>) và số giây còn lại (<code>sec</code>). Đồng thời tính tổng số giờ dưới dạng số thập phân (<code>tong_gio</code>) và in kết quả. Biết 1 ngày = 86 400 giây, 1 giờ = 3 600 giây, 1 phút = 60 giây.</p>
+<textarea id="essay2" placeholder="Nhập chương trình Python của em tại đây..."></textarea>
+<div class="rubric" id="rubric2"><b>Đáp án tham khảo:</b><pre>ss = 684500
+day, s = ss // 86400, ss % 86400
+hour, s = s // 3600, s % 3600
+minute, sec = s // 60, s % 60
+tong_gio = ss / 3600
+print(ss, "giây =", day, "ngày", hour, "giờ",
+      minute, "phút", sec, "giây")
+print("Tổng số giờ quy đổi:", tong_gio)</pre><b>Biểu điểm:</b> Gán <code>ss</code> và tính đúng ngày, phần dư (0,25đ); tính đúng giờ, phút, giây bằng gán đồng thời (0,45đ); tính đúng <code>tong_gio</code> (0,15đ); in kết quả rõ ràng (0,15đ).</div>
+</div>
+<div class="essay"><h3>Câu 3 <span class="level">Vận dụng</span> (1,0 điểm)</h3>
+<p>Cho hai số nguyên <code>x = 2</code>, <code>y = 3</code> và số nguyên dương có ba chữ số <code>n = 479</code>. Viết chương trình Python để: (1) tính <code>A = (x + y)**2 + x**y**2</code>; (2) dùng <code>//</code> và <code>%</code> tách chữ số hàng trăm, hàng chục, hàng đơn vị, tính tổng các chữ số và số đảo ngược; (3) hoán đổi <code>x</code> và <code>y</code> bằng một lệnh gán đồng thời. In các kết quả.</p>
+<textarea id="essay3" placeholder="Nhập chương trình Python của em tại đây..."></textarea>
+<div class="rubric" id="rubric3"><b>Đáp án tham khảo:</b><pre>x, y, n = 2, 3, 479
+A = (x + y)**2 + x**y**2
+tram = n // 100
+chuc = (n // 10) % 10
+dv = n % 10
+tong_cs = tram + chuc + dv
+dao_nguoc = dv * 100 + chuc * 10 + tram
+x, y = y, x
+print("Giá trị biểu thức A =", A)
+print("Tổng các chữ số:", tong_cs,
+      "| Số đảo ngược:", dao_nguoc)
+print("Sau khi hoán đổi: x =", x, ", y =", y)</pre><b>Biểu điểm:</b> Gán đúng <code>x, y, n</code> và tính <code>A = 537</code> (0,25đ); tách đúng ba chữ số (0,3đ); tính tổng chữ số 20 và số đảo ngược 974 (0,2đ); hoán đổi và in đầy đủ kết quả (0,25đ).</div>
+</div>
+<div class="actions"><button class="primary" onclick="showRubrics()">Chấm bài tự luận – Hiện đáp án</button><button class="secondary" onclick="resetEssays()">Xóa phần trả lời</button></div>
+<div id="essayNotice" class="result">Đã mở đáp án tham khảo và biểu điểm cho cả ba câu. Giáo viên có thể đối chiếu phần làm của học sinh với các tiêu chí chấm.</div>
+</section>
+<footer>Tài liệu ôn tập Tin học 10 · Bài 17: Biến và lệnh gán</footer>
+</div>
+<script>
+function gradeMC(){
+ let total=0,done=0;
+ document.querySelectorAll('#tracnghiem .question').forEach((q,i)=>{
+  q.classList.remove('correct','wrong');let chosen=q.querySelector('input:checked');
+  if(chosen){done++;if(chosen.value===q.dataset.answer){total++;q.classList.add('correct')}else q.classList.add('wrong')}
+ });
+ let box=document.getElementById('mcResult');box.textContent=`Em trả lời đúng ${total}/4 câu (${done}/4 câu đã chọn đáp án).`;box.classList.add('show');
+}
+function resetMC(){document.querySelectorAll('#tracnghiem input').forEach(x=>x.checked=false);document.querySelectorAll('#tracnghiem .question').forEach(q=>q.classList.remove('correct','wrong'));let b=document.getElementById('mcResult');b.classList.remove('show');b.textContent=''}
+function gradeTF(){
+ let score=0,answered=0;
+ document.querySelectorAll('#dungsai .question').forEach((q,qi)=>{
+  let ans=q.dataset.tf.split(',');
+  ans.forEach((a,ai)=>{let name=`tf${qi+1}${'abcd'[ai]}`;let selected=q.querySelector(`input[name="${name}"]:checked`);if(selected){answered++;if(selected.value===a)score++}});
+ });
+ let b=document.getElementById('tfResult');b.textContent=`Em xác định đúng ${score}/8 nhận định (${answered}/8 nhận định đã chọn).`;b.classList.add('show');
+}
+function resetTF(){document.querySelectorAll('#dungsai input').forEach(x=>x.checked=false);let b=document.getElementById('tfResult');b.classList.remove('show');b.textContent=''}
+function showRubrics(){document.querySelectorAll('.rubric').forEach(x=>x.classList.add('show'));let b=document.getElementById('essayNotice');b.classList.add('show')}
+function resetEssays(){['essay1','essay2','essay3'].forEach(id=>document.getElementById(id).value='');document.querySelectorAll('.rubric').forEach(x=>x.classList.remove('show'));document.getElementById('essayNotice').classList.remove('show')}
+</script>
+</body></html>
