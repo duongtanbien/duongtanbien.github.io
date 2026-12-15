@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bài tập ôn tập Tin học 11 - Cuối HKI</title>
+<style>
+:root{--blue:#2457a7;--navy:#173765;--pale:#edf4ff;--line:#d9e2f0;--text:#243247;--muted:#65748b;--green:#16834b;--red:#c0392b}
+*{box-sizing:border-box}body{margin:0;background:#f3f6fb;color:var(--text);font:16px/1.55 Arial,Helvetica,sans-serif}
+header{background:linear-gradient(120deg,#173765,#2874c7);color:#fff;padding:30px 18px;text-align:center}
+header h1{margin:0 0 7px;font-size:clamp(23px,4vw,32px)}header p{margin:0;color:#e5efff}
+main{max-width:980px;margin:24px auto;padding:0 15px 45px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px;margin-bottom:18px;box-shadow:0 5px 18px #1737650b}
+.intro{text-align:center;padding:32px 22px}.intro h2{color:var(--navy);margin-top:0}
+button{border:0;border-radius:9px;padding:12px 20px;font-weight:700;font-size:15px;cursor:pointer}
+.primary{background:var(--blue);color:#fff}.secondary{background:#e8eef8;color:var(--navy)}button:disabled{opacity:.55;cursor:not-allowed}
+.rules{display:flex;justify-content:center;gap:18px;flex-wrap:wrap;color:var(--muted);margin:18px 0}
+.hidden{display:none!important}.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;position:sticky;top:0;z-index:5;background:#f3f6fb;padding:10px 0}
+.timer{font-size:20px;font-weight:800;color:var(--navy);background:#fff;border:1px solid var(--line);padding:8px 14px;border-radius:9px}
+.timer.warning{color:var(--red);border-color:#e9b7b1}.progress{color:var(--muted);font-size:14px}
+h2.section{color:var(--navy);font-size:21px;margin:25px 0 12px}
+.question{border:1px solid var(--line);border-radius:12px;padding:18px;margin:13px 0;background:#fff}
+.qhead{font-weight:700;margin-bottom:12px}.lesson{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:#56749d;font-weight:700;margin-bottom:5px}
+.option{display:flex;gap:10px;align-items:flex-start;padding:9px 10px;border-radius:8px;margin:5px 0;cursor:pointer}
+.option:hover{background:#f4f7fc}.option input{margin-top:5px;accent-color:var(--blue);flex:none}
+.tfrow{padding:12px 0;border-top:1px solid #edf0f5}.tfrow:first-of-type{border-top:0}.tfstatement{margin-bottom:8px}
+.tfchoices{display:flex;gap:18px}.tfchoices label{display:flex;align-items:center;gap:6px;cursor:pointer}
+.result{text-align:center}.score{font-size:42px;color:var(--blue);font-weight:800;margin:5px 0}
+.stats{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin:18px 0}.stat{background:var(--pale);border-radius:10px;padding:12px 18px;min-width:150px}
+.stat strong{display:block;font-size:23px;color:var(--navy)}.actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:20px}
+.review-good{border-left:4px solid var(--green)}.review-bad{border-left:4px solid var(--red)}
+.correct-text{color:var(--green);font-weight:700}.wrong-text{color:var(--red);font-weight:700}
+.note{font-size:13px;color:var(--muted);margin-top:14px}
+@media(max-width:600px){.panel{padding:16px}.question{padding:14px}.topbar{position:static}.tfchoices{gap:14px}}
+</style>
+</head>
+<body>
+<header>
+  <h1>ÔN TẬP TIN HỌC 11 – CUỐI HỌC KÌ I</h1>
+  <p>Hệ thống luyện tập trắc nghiệm theo ngân hàng câu hỏi ôn tập</p>
+</header>
+<main>
+  <section id="startPanel" class="panel intro">
+    <h2>Sẵn sàng ôn tập?</h2>
+    <p>Đề gồm <b>12 câu trắc nghiệm một đáp án đúng</b> và <b>4 câu trắc nghiệm đúng/sai</b>.</p>
+    <div class="rules"><span>⏱ Thời gian: <b>25 phút</b></span><span>🔀 Câu hỏi và thứ tự đáp án được trộn ngẫu nhiên</span><span>📊 Kết quả: 16 câu</span></div>
+    <button class="primary" id="startBtn">BẮT ĐẦU ÔN TẬP</button>
+    <p class="note">Mỗi đề mới sẽ ưu tiên chọn những câu chưa xuất hiện ở đề ngay trước đó.</p>
+  </section>
+
+  <section id="quizPanel" class="hidden">
+    <div class="topbar">
+      <div><b>Đề ôn tập Tin học 11</b><div class="progress" id="progressText">0/16 câu đã trả lời</div></div>
+      <div class="timer" id="timer">25:00</div>
+    </div>
+    <div class="panel" id="mcArea"><h2 class="section">PHẦN I. TRẮC NGHIỆM MỘT ĐÁP ÁN ĐÚNG</h2></div>
+    <div class="panel" id="tfArea"><h2 class="section">PHẦN II. TRẮC NGHIỆM ĐÚNG / SAI</h2><p class="note">Ở mỗi câu, chọn Đúng hoặc Sai cho từng nhận định a), b), c), d).</p></div>
+    <div class="actions"><button class="primary" id="submitBtn">NỘP BÀI</button></div>
+  </section>
+
+  <section id="resultPanel" class="panel result hidden">
+    <h2 id="resultTitle">KẾT QUẢ ÔN TẬP</h2>
+    <div class="score" id="totalScore">0/16</div>
+    <p id="resultMessage"></p>
+    <div class="stats">
+      <div class="stat"><strong id="mcScore">0/12</strong>Trắc nghiệm một đáp án</div>
+      <div class="stat"><strong id="tfScore">0/4</strong>Câu đúng / sai</div>
+      <div class="stat"><strong id="tfStatements">0/16</strong>Nhận định đúng / sai</div>
+    </div>
+    <p class="note">Một câu đúng/sai được tính đúng khi cả bốn nhận định a), b), c), d) đều được chọn chính xác.</p>
+    <div class="actions">
+      <button class="secondary" id="reviewBtn">XEM LẠI BÀI ĐÃ LÀM</button>
+      <button class="primary" id="newBtn">LÀM ĐỀ MỚI</button>
+    </div>
+  </section>
+  <section id="reviewPanel" class="hidden">
+    <div class="panel"><h2 class="section">XEM LẠI BÀI ĐÃ LÀM</h2><p class="note">Đáp án đúng được đánh dấu màu xanh; lựa chọn chưa chính xác được đánh dấu màu đỏ.</p></div>
+    <div class="panel" id="reviewContent"></div>
+    <div class="actions"><button class="primary" id="newFromReviewBtn">LÀM ĐỀ MỚI</button><button class="secondary" id="backResultBtn">QUAY LẠI KẾT QUẢ</button></div>
+  </section>
+</main>
+
+<script>
+const BANK = {"mc": [{"lesson": "Bài 5", "q": "Các thiết bị vào ra của máy tính được hiểu là nhóm thiết bị nào?", "opts": {"A": "Nhóm thiết bị dùng để lưu dữ liệu tạm thời trong bộ nhớ.", "B": "Nhóm thiết bị dùng để lưu trữ dữ liệu lâu dài bên ngoài máy tính.", "C": "Nhóm thiết bị ngoại vi đa dạng, thực hiện việc đưa dữ liệu vào hoặc đưa kết quả ra.", "D": "Nhóm thiết bị chỉ chứa dữ liệu trong bộ nhớ trong."}, "ans": "C", "id": "mc1"}, {"lesson": "Bài 5", "q": "Trong các thiết bị sau, thiết bị nào vừa có thể đưa dữ liệu vào vừa có thể đưa dữ liệu ra khỏi máy tính?", "opts": {"A": "Máy in.", "B": "Máy quét ảnh.", "C": "USB.", "D": "Máy chiếu."}, "ans": "C", "id": "mc2"}, {"lesson": "Bài 6", "q": "Khi đăng ký sử dụng dịch vụ lưu trữ trực tuyến, người dùng thường được cấp một không gian lưu trữ được gọi là gì?", "opts": {"A": "Nhà lưu trữ.", "B": "Cầu kết nối.", "C": "Bát online.", "D": "Đĩa trực tuyến (cloud drive)."}, "ans": "D", "id": "mc3"}, {"lesson": "Bài 6", "q": "Ưu điểm nào sau đây thể hiện đúng khả năng chia sẻ của dịch vụ lưu trữ thông tin trực tuyến?", "opts": {"A": "Cho phép người dùng chia sẻ thư mục và tệp với người khác theo quyền truy cập.", "B": "Ngăn người dùng chia sẻ thư mục và tệp với người khác.", "C": "Cho phép mua bán thông tin cá nhân của người dùng.", "D": "Cho phép mọi người tự do truy cập mọi thư mục riêng tư."}, "ans": "A", "id": "mc4"}, {"lesson": "Bài 7", "q": "Để tìm kiếm chính xác một cụm từ xuất hiện nguyên vẹn trên máy tìm kiếm Google, cụm từ đó phải được đặt trong ký hiệu nào sau đây?", "opts": {"A": "Dấu ngoặc vuông [ ]", "B": "Dấu ngoặc kép \" \"", "C": "Dấu ngoặc nhọn { }", "D": "Dấu ngoặc đơn ( )"}, "ans": "B", "id": "mc5"}, {"lesson": "Bài 7", "q": "Cú pháp tìm kiếm nào sau đây giúp tìm kiếm các tài liệu có định dạng PDF chứa từ khóa \"Tin học 11\"?", "opts": {"A": "\"Tin học 11\" type:pdf", "B": "\"Tin học 11\" format:pdf", "C": "\"Tin học 11\" filetype:pdf", "D": "\"Tin học 11\" extension:pdf"}, "ans": "C", "id": "mc6"}, {"lesson": "Bài 7", "q": "Khi tìm kiếm thông tin về \"Lịch sử Việt Nam\", nếu máy tìm kiếm trả về quá nhiều kết quả rộng và không liên quan, phương án xử lý nào sau đây hiệu quả nhất?", "opts": {"A": "Nhập lại từ khóa dài thành một đoạn văn miêu tả chi tiết.", "B": "Bổ sung thêm các từ khóa đặc trưng hẹp hơn và đặt cụm từ quan trọng trong dấu ngoặc kép.", "C": "Chuyển sang sử dụng mạng xã hội để tìm kiếm thay vì máy tìm kiếm.", "D": "Duyệt lần lượt từ trang kết quả thứ nhất đến trang kết quả cuối cùng."}, "ans": "B", "id": "mc7"}, {"lesson": "Bài 7", "q": "Việc sử dụng toán tử site:edu.vn trong câu lệnh tìm kiếm mang lại ý nghĩa gì cho người dùng?", "opts": {"A": "Tìm kiếm các bài viết giới thiệu về ngành Giáo dục và Đào tạo.", "B": "Giới hạn phạm vi tìm kiếm chỉ nằm trong các website thuộc tên miền giáo dục Việt Nam.", "C": "Tự động tải về tất cả các tệp tài liệu giáo trình thuộc tên miền edu.vn.", "D": "Kiểm tra tính chính xác tuyệt đối của tất cả các nội dung tìm kiếm được."}, "ans": "B", "id": "mc8"}, {"lesson": "Bài 7", "q": "Bạn muốn tìm tệp quy chế tuyển sinh dạng PDF năm 2026 của Trường Đại học Bách khoa Hà Nội trên tên miền giáo dục. Câu lệnh tìm kiếm nào sau đây là tối ưu nhất?", "opts": {"A": "Tuyển sinh Đại học Bách khoa Hà Nội năm 2026 dạng pdf", "B": "\"Đại học Bách khoa Hà Nội\" \"quy chế tuyển sinh 2026\" site:edu.vn filetype:pdf", "C": "Quy chế tuyển sinh site:pdf filetype:edu.vn \"Bách khoa\"", "D": "ĐH Bách khoa Hà Nội tuyển sinh 2026 xem file pdf"}, "ans": "B", "id": "mc9"}, {"lesson": "Bài 8", "q": "Trong dịch vụ thư điện tử Gmail, công cụ nào giúp người dùng gom nhóm và phân loại các email theo chủ đề một cách khoa học?", "opts": {"A": "Chữ ký (Signature)", "B": "Nhãn (Label)", "C": "Trả lời tự động (Auto-reply)", "D": "Đèn báo trực tuyến"}, "ans": "A", "id": "mc10"}, {"lesson": "Bài 8", "q": "Trên mạng xã hội Facebook, tính năng nào giúp bạn kiểm soát và ngăn chặn các bài viết do người khác gắn thẻ (tag) bạn xuất hiện tự do trên trang cá nhân?", "opts": {"A": "Bật xác thực 2 yếu tố (2FA)", "B": "Phê duyệt bài viết được gắn thẻ (Review tags)", "C": "Ẩn danh sách bạn bè", "D": "Khóa bảo vệ avatar"}, "ans": "B", "id": "mc11"}, {"lesson": "Bài 8", "q": "Việc cài đặt chế độ riêng tư cho danh sách bạn bè trên mạng xã hội ở mức \"Chỉ mình tôi\" mang lại lợi ích chủ yếu nào?", "opts": {"A": "Giúp tăng tốc độ kết nối Internet khi truy cập mạng xã hội.", "B": "Giảm thiểu nguy cơ kẻ xấu thu thập thông tin danh bạ bạn bè để mạo danh lừa đảo.", "C": "Tự động từ chối các lời mời kết bạn từ người lạ.", "D": "Ẩn tất cả các bài viết cũ của bạn trên trang cá nhân."}, "ans": "B", "id": "mc12"}, {"lesson": "Bài 8", "q": "Ý nghĩa chính của việc tạo \"Bộ lọc thư\" (Filter) tự động trong hộp thư điện tử là gì?", "opts": {"A": "Giúp gửi email đến hàng loạt người nhận cùng lúc.", "B": "Tự động thực hiện các hành động (như gắn nhãn, chuyển tiếp, di chuyển) cho các thư thỏa mãn điều kiện.", "C": "Kiểm tra lỗi chính tả văn bản trước khi gửi thư đi.", "D": "Tăng dung lượng lưu trữ của hộp thư điện tử."}, "ans": "B", "id": "mc13"}, {"lesson": "Bài 8", "q": "Bạn An là Lớp trưởng lớp 11A. Hằng tuần An nhận được rất nhiều email nộp bài tập của 40 học sinh. Để hộp thư không bị lộn xộn và dễ dàng tìm kiếm bài tập khi cần, giải pháp xử lý nào sau đây là chuyên nghiệp nhất?", "opts": {"A": "Xóa ngay các email bài tập sau khi tải tệp đính kèm về máy tính.", "B": "Yêu cầu các bạn chỉ được gửi bài tập vào một ngày duy nhất trong tuần.", "C": "Tạo nhãn \"Bài tập 11A\" và tạo Bộ lọc tự động gắn nhãn này cho mọi thư có tiêu đề chứa \"Bài tập 11A\".", "D": "Đánh dấu sao cho tất cả các thư nhận được trong hộp thư đến."}, "ans": "C", "id": "mc14"}, {"lesson": "Bài 9", "q": "Hình thức lừa đảo qua mạng trong đó kẻ gian giả mạo tổ chức uy tín gửi tin nhắn chứa liên kết độc hại nhằm đánh cắp mật khẩu và mã OTP của người dùng được gọi là gì?", "opts": {"A": "Cyberbullying", "B": "Phishing", "C": "Spamming", "D": "Hacking"}, "ans": "B", "id": "mc15"}, {"lesson": "Bài 9", "q": "Tiêu chuẩn nào sau đây thể hiện một mật khẩu tài khoản trực tuyến mang tính an toàn và mạnh?", "opts": {"A": "Đặt theo số điện thoại cá nhân hoặc chuỗi số 12345678.", "B": "Đặt theo ngày tháng năm sinh của bản thân.", "C": "Độ dài từ 8 ký tự trở lên, kết hợp chữ hoa, chữ thường, chữ số và ký tự đặc biệt.", "D": "Sử dụng tên riêng của người thân trong gia đình."}, "ans": "C", "id": "mc16"}, {"lesson": "Bài 9", "q": "Tại sao tính năng Xác thực hai yếu tố (2FA) lại giúp nâng cao đáng kể mức độ an toàn cho tài khoản trực tuyến?", "opts": {"A": "2FA giúp tự động đổi mật khẩu sau mỗi 30 ngày.", "B": "Ngay cả khi lộ mật khẩu, kẻ xấu vẫn không thể đăng nhập nếu không có mã xác thực gửi về điện thoại/ứng dụng của bạn.", "C": "2FA giúp ngăn chặn tất cả các loại virus máy tính.", "D": "2FA tự động ẩn bài viết riêng tư trên mạng xã hội."}, "ans": "B", "id": "mc17"}, {"lesson": "Bài 9", "q": "Theo quy định của Luật An ninh mạng và chuẩn mực văn hóa môi trường số, hành vi nào sau đây là VI PHẠM pháp luật?", "opts": {"A": "Báo cáo (Report) một bài viết chứa thông tin lừa đảo.", "B": "Đăng tải thông tin bịa đặt, sai sự thật gây hoang mang trong nhân dân hoặc xúc phạm danh dự người khác.", "C": "Cài đặt mật khẩu có lớp xác thực hai yếu tố.", "D": "Chia sẻ bài viết chính thống từ các báo điện tử của Nhà nước."}, "ans": "B", "id": "mc18"}, {"lesson": "Bài 9", "q": "Nhận được tin nhắn từ tài khoản Facebook của bạn thân hỏi vay 5 triệu đồng chuyển vào một số tài khoản lạ do đang có việc gấp, hành động ứng xử an toàn nhất của bạn là gì?", "opts": {"A": "Chuyển tiền ngay lập tức vì là bạn thân đang gặp nguy cấp.", "B": "Nhắn tin lại yêu cầu bạn chụp ảnh CCCD rồi mới chuyển tiền.", "C": "Gọi điện thoại trực tiếp hoặc gặp mặt xác minh chính xác thông tin với người bạn đó trước khi giao dịch.", "D": "Chuyển trước 1 triệu đồng để hỗ trợ cấp bách."}, "ans": "C", "id": "mc19"}, {"lesson": "Bài 10", "q": "Trong các công việc sau đây của bài toán quản lý thư viện, công việc nào KHÔNG thuộc nhóm công việc cập nhật dữ liệu?", "opts": {"A": "Bổ sung thông tin một cuốn sách mới nhập về kho.", "B": "Sửa lại số điện thoại của độc giả bị nhập sai.", "C": "Xóa thông tin độc giả đã hết hạn thẻ và không gia hạn.", "D": "Lập danh sách 10 cuốn sách được mượn nhiều nhất trong tháng."}, "ans": "D", "id": "mc20"}, {"lesson": "Bài 10", "q": "Trong bài toán quản lý điểm học sinh, công việc \"Sắp xếp danh sách học sinh theo thứ tự giảm dần của Điểm trung bình\" thuộc nhóm công việc nào?", "opts": {"A": "Tạo lập hồ sơ", "B": "Cập nhật dữ liệu", "C": "Khai thác thông tin", "D": "Sao lưu dữ liệu"}, "ans": "C", "id": "mc21"}, {"lesson": "Bài 10", "q": "Nguyên nhân chính khiến việc lưu trữ dữ liệu bằng sổ sách truyền thống không còn đáp ứng được yêu cầu của các tổ chức quy mô lớn là gì?", "opts": {"A": "Sổ sách giấy không thể ghi chép được chữ tiếng Việt.", "B": "Cồng kềnh, tốn diện tích, dễ rách hỏng, việc tìm kiếm và thống kê cực kỳ chậm và tốn sức.", "C": "Không thể di chuyển sổ sách từ nơi này sang nơi khác.", "D": "Chi phí mua giấy viết đắt hơn mua máy tính."}, "ans": "B", "id": "mc22"}, {"lesson": "Bài 10", "q": "Ý nghĩa cốt lõi của hoạt động \"Khai thác thông tin\" trong bài toán quản lý là gì?", "opts": {"A": "Giúp giảm bớt dung lượng đĩa cứng lưu trữ.", "B": "Biến dữ liệu thô đã lưu trữ thành các báo cáo tổng hợp, tri thức có giá trị giúp người quản lý đưa ra quyết định.", "C": "Tự động sửa các lỗi chính tả trong hồ sơ.", "D": "Xóa bớt các dữ liệu cũ không dùng đến."}, "ans": "B", "id": "mc23"}, {"lesson": "Bài 10", "q": "Siêu thị X cần xác định danh sách các mặt hàng có số lượng tồn kho dưới 10 sản phẩm để kịp thời nhập thêm hàng. Quy trình xử lý thông tin nào cần thực hiện trên hệ thống dữ liệu?", "opts": {"A": "Thực hiện thao tác Xóa tất cả các mặt hàng có số lượng tồn kho dưới 10.", "B": "Thực hiện thao tác Tìm kiếm / Lọc dữ liệu mặt hàng theo điều kiện Số lượng tồn < 10 và xuất báo cáo.", "C": "Thực hiện thao tác Sửa tên các mặt hàng tồn kho thành 'Hàng sắp hết'.", "D": "Nhập mới dữ liệu của tất cả các mặt hàng."}, "ans": "B", "id": "mc24"}, {"lesson": "Bài 11", "q": "Phát biểu nào sau đây phản ánh đúng nhất về khái niệm Cơ sở dữ liệu (CSDL)?", "opts": {"A": "Là một tệp văn bản duy nhất chứa thông tin của một cá nhân lưu trên máy tính.", "B": "Là tập hợp dữ liệu có liên quan với nhau, được lưu trữ có tổ chức trên máy tính để đáp ứng nhu cầu khai thác của nhiều người dùng.", "C": "Là phần mềm dùng để soạn thảo văn bản và lập bảng biểu quản lý nhân sự.", "D": "Là tập hợp tất cả các tệp hình ảnh và video được lưu trữ trong ổ cứng máy tính."}, "ans": "B", "id": "mc25"}, {"lesson": "Bài 11", "q": "Việc lưu trữ dữ liệu dư thừa (trùng lặp) trong hệ thống quản lý dữ liệu dẫn đến hậu quả trực tiếp nào?", "opts": {"A": "Làm tăng tốc độ truy xuất dữ liệu của phần mềm.", "B": "Tốn dung lượng lưu trữ và dễ gây ra sự không nhất quán dữ liệu khi cập nhật.", "C": "Làm cho dữ liệu tự động bị xóa sau một thời gian.", "D": "Giúp dữ liệu được bảo mật tuyệt đối trước các truy cập trái phép."}, "ans": "B", "id": "mc26"}, {"lesson": "Bài 11", "q": "Thuộc tính nào của CSDL đảm bảo dữ liệu trong CSDL luôn chính xác, hợp lệ và tuân thủ các quy tắc logic thực tế?", "opts": {"A": "Tính độc lập.", "B": "Tính phi dư thừa.", "C": "Tính toàn vẹn.", "D": "Tính chia sẻ."}, "ans": "C", "id": "mc27"}, {"lesson": "Bài 11", "q": "Sự độc lập giữa dữ liệu và chương trình ứng dụng có ý nghĩa quan trọng nào sau đây?", "opts": {"A": "Khi thay đổi cấu trúc lưu trữ dữ liệu, không bắt buộc phải sửa đổi chương trình ứng dụng khai thác.", "B": "Chương trình ứng dụng có thể chạy mà không cần bất kỳ dữ liệu nào.", "C": "Dữ liệu có thể tự động sửa chữa các lỗi lập trình trong phần mềm.", "D": "Giúp máy tính không cần sử dụng hệ điều hành vẫn vận hành được CSDL."}, "ans": "A", "id": "mc28"}, {"lesson": "Bài 11", "q": "Thuộc tính cho phép nhiều người dùng hoặc nhiều ứng dụng khác nhau cùng truy cập và sử dụng CSDL tại một thời điểm là:", "opts": {"A": "Tính phi dư thừa.", "B": "Tính cấu trúc.", "C": "Tính chia sẻ.", "D": "Tính an toàn."}, "ans": "C", "id": "mc29"}, {"lesson": "Bài 12", "q": "Phần mềm cung cấp các phương thức để khởi tạo, lưu trữ, cập nhật và truy xuất dữ liệu trong CSDL được gọi là:", "opts": {"A": "Hệ điều hành.", "B": "Hệ quản trị cơ sở dữ liệu.", "C": "Phần mềm ứng dụng văn phòng.", "D": "Ngôn ngữ lập trình bậc cao."}, "ans": "B", "id": "mc30"}, {"lesson": "Bài 12", "q": "Chức năng nào sau đây thuộc nhóm chức năng định nghĩa dữ liệu của Hệ QTCSDL?", "opts": {"A": "Thêm một bản ghi mới vào bảng học sinh.", "B": "Khai báo tên CSDL, tạo lập cấu trúc bảng và các ràng buộc toàn vẹn.", "C": "Sao lưu dữ liệu ra ổ cứng ngoài.", "D": "Tìm kiếm danh sách học sinh có điểm trung bình trên 8.0."}, "ans": "B", "id": "mc31"}, {"lesson": "Bài 12", "q": "Thành phần nào sau đây KHÔNG thuộc về một Hệ cơ sở dữ liệu (Hệ CSDL)?", "opts": {"A": "Cơ sở dữ liệu (CSDL).", "B": "Hệ quản trị CSDL.", "C": "Các phần mềm ứng dụng CSDL.", "D": "Thiết bị phần cứng máy in."}, "ans": "D", "id": "mc32"}, {"lesson": "Bài 12", "q": "Việc giải quyết xung đột khi nhiều người cùng thay đổi dữ liệu một bản ghi tại một thời điểm thuộc nhóm chức năng nào của Hệ QTCSDL?", "opts": {"A": "Định nghĩa dữ liệu.", "B": "Cập nhật dữ liệu.", "C": "Bảo mật và an toàn CSDL (quản lý giao dịch).", "D": "Truy xuất dữ liệu."}, "ans": "C", "id": "mc33"}, {"lesson": "Bài 12", "q": "Đặc điểm cơ bản để phân biệt Hệ CSDL tập trung và Hệ CSDL phân tán là:", "opts": {"A": "Số lượng người sử dụng phần mềm ứng dụng.", "B": "Vị trí vật lý lưu trữ CSDL và kiến trúc xử lý của Hệ QTCSDL.", "C": "Loại ngôn ngữ lập trình được dùng để viết phần mềm ứng dụng.", "D": "Dung lượng của các tệp dữ liệu lưu trong máy tính."}, "ans": "B", "id": "mc34"}, {"lesson": "Bài 13", "q": "Trong CSDL quan hệ, mỗi cột của bảng được gọi là gì và thể hiện điều gì?", "opts": {"A": "Bản ghi (Record) – thể hiện một đối tượng cụ thể.", "B": "Trường (Field) – thể hiện một thuộc tính của đối tượng.", "C": "Khóa ngoài (Foreign Key) – thể hiện liên kết với bảng khác.", "D": "Kiểu dữ liệu – thể hiện số lượng bản ghi."}, "ans": "B", "id": "mc35"}, {"lesson": "Bài 13", "q": "Phát biểu nào sau đây mô tả ĐÚNG nhất về Khóa chính (Primary Key)?", "opts": {"A": "Là một cột bất kỳ trong bảng chứa dữ liệu dạng số.", "B": "Là một trường hoặc nhóm trường xác định duy nhất mỗi bản ghi trong bảng, không trùng lặp và không rỗng.", "C": "Là trường dùng để liên kết đến bảng dữ liệu ở máy tính khác.", "D": "Là trường chứa tên của người tạo ra bảng dữ liệu."}, "ans": "B", "id": "mc36"}, {"lesson": "Bài 13", "q": "Vai trò chính của Khóa ngoài (Foreign Key) trong CSDL quan hệ là:", "opts": {"A": "Tăng tốc độ tính toán các dữ liệu số học trong bảng.", "B": "Thiết lập mối liên kết giữa các bảng và đảm bảo ràng buộc toàn vẹn tham chiếu.", "C": "Tự động mã hóa dữ liệu để bảo mật thông tin.", "D": "Định danh duy nhất cho các hàng trong cùng một bảng."}, "ans": "B", "id": "mc37"}, {"lesson": "Bài 13", "q": "Giả sử bảng 'HOC_SINH' có khóa chính là 'MaHS'. Bảng 'DIEM' chứa dữ liệu điểm số cũng có cột 'MaHS' liên kết đến bảng 'HOC_SINH'. Khi đó cột 'MaHS' trong bảng 'DIEM' đóng vai trò là:", "opts": {"A": "Khóa chính.", "B": "Khóa ngoài.", "C": "Trường dữ liệu tự do.", "D": "Bản ghi phụ."}, "ans": "B", "id": "mc38"}, {"lesson": "Bài 13", "q": "Yêu cầu nào sau đây là BẮT BUỘC đối với giá trị của trường khóa chính trong một bảng quan hệ?", "opts": {"A": "Phải là chuỗi ký tự chữ cái viết hoa.", "B": "Không được chứa giá trị trùng lặp và không được để trống (NULL).", "C": "Phải có giá trị tăng dần theo thứ tự nhập liệu.", "D": "Phải trùng với tên của bảng dữ liệu."}, "ans": "C", "id": "mc39"}], "tf": [{"lesson": "Bài 7", "q": "Xét các nhận định về sử dụng toán tử và tính năng tìm kiếm nâng cao trên máy tìm kiếm Internet:", "items": {"a": "Toán tử site: giúp giới hạn phạm vi tìm kiếm trong một website hoặc một tên miền cụ thể.", "b": "Máy tìm kiếm hiện nay chỉ hỗ trợ nhập từ khóa bằng bàn phím chứ không hỗ trợ tìm kiếm bằng giọng nói hay hình ảnh.", "c": "Khi thêm cú pháp filetype:docx vào từ khóa tìm kiếm, máy tìm kiếm vẫn sẽ ưu tiên hiển thị các trang web giao diện HTML thông thường.", "d": "Khi chuẩn bị bài thuyết trình về \"Biến đổi khí hậu\", việc dùng cụm từ \"biến đổi khí hậu\" filetype:pptx sẽ giúp tìm nhanh các bản trình chiếu có sẵn."}, "ans": {"a": true, "b": false, "c": false, "d": true}, "id": "tf1"}, {"lesson": "Bài 8", "q": "Xét các nhận định về việc khai thác các tính năng nâng cao của Thư điện tử (Email):", "items": {"a": "Chữ ký email (Email Signature) là đoạn văn bản tự động đính kèm ở cuối mỗi thư điện tử gửi đi.", "b": "Trong dịch vụ Gmail, một thư điện tử chỉ có thể được gán duy nhất một Nhãn (Label).", "c": "Tính năng Gắn dấu sao (Starred) giúp đánh dấu các email quan trọng để truy cập nhanh từ danh mục riêng.", "d": "Khi nghỉ phép hoặc đi công tác 1 tuần, việc bật chế độ 'Trả lời tự động' (Out of Office) giúp tự động gửi thư phản hồi thông báo cho người gửi."}, "ans": {"a": true, "b": false, "c": true, "d": true}, "id": "tf2"}, {"lesson": "Bài 9", "q": "Xét các nhận định về ứng xử văn minh và phòng chống thông tin độc hại trên Internet:", "items": {"a": "Những bài viết trên mạng xã hội có hàng trăm nghìn lượt chia sẻ (share) đều chắc chắn là thông tin đúng sự thật.", "b": "Việc chia sẻ (share) lại một bài viết chứa tin giả kèm lời bình luận phản đối vẫn có thể vô tình làm tăng sự lan truyền của tin giả đó.", "c": "Luật An ninh mạng Việt Nam bảo vệ quyền và lợi ích hợp pháp của tổ chức, cá nhân trên không gian mạng.", "d": "Thấy bài viết bôi nhọ giáo viên, học sinh không bình luận hùa theo mà báo cho nhà trường và dùng tính năng Report của mạng xã hội là ứng xử có văn hóa."}, "ans": {"a": false, "b": true, "c": true, "d": true}, "id": "tf3"}, {"lesson": "Bài 10", "q": "Xét các nhận định về các công việc xử lý dữ liệu trong bài toán quản lý:", "items": {"a": "Thao tác xóa một sản phẩm đã ngừng sản xuất khỏi cơ sở dữ liệu thuộc công việc Cập nhật dữ liệu.", "b": "Thao tác sắp xếp danh sách học sinh theo thứ tự điểm số từ cao xuống thấp làm thay đổi nội dung dữ liệu cá nhân của học sinh.", "c": "Lập báo cáo là việc tổng hợp các thông tin đã khai thác theo mẫu quy định để trình lên cấp có thẩm quyền.", "d": "Khi học sinh thay đổi số điện thoại liên lạc, việc nhân viên văn thư cập nhật số điện thoại mới là công việc sửa đổi dữ liệu."}, "ans": {"a": true, "b": false, "c": true, "d": true}, "id": "tf4"}, {"lesson": "Bài 11", "q": "Một trường học chuyển từ việc quản lý điểm bằng các tệp Excel riêng rẽ sang hệ thống Cơ sở dữ liệu tập trung. Xét các nhận định sau:", "items": {"a": "Việc chuyển sang CSDL giúp khắc phục tình trạng giáo viên chủ nhiệm và giáo viên bộ môn lưu trữ hai bản điểm mâu thuẫn nhau.", "b": "Khi cấu trúc bảng điểm được bổ sung thêm cột 'Điểm đánh giá rèn luyện', tất cả phần mềm tra cứu điểm cũ sẽ bị hỏng hoàn toàn do mất tính độc lập dữ liệu.", "c": "Tính chia sẻ của CSDL cho phép ban giám hiệu, giáo viên và học sinh có thể đồng thời tra cứu dữ liệu điểm theo phân quyền phù hợp.", "d": "Tính toàn vẹn dữ liệu cho phép người dùng nhập điểm môn học là 15 điểm (thang điểm 10) mà hệ thống vẫn chấp nhận bình thường."}, "ans": {"a": true, "b": false, "c": true, "d": false}, "id": "tf5"}, {"lesson": "Bài 12", "q": "Xét kiến trúc của các Hệ cơ sở dữ liệu trong thực tế:", "items": {"a": "Hệ thống vé máy bay trực tuyến toàn cầu kết nối nhiều trung tâm dữ liệu tại các châu lục là ví dụ điển hình của Hệ CSDL phân tán.", "b": "Trong Hệ CSDL tập trung, nếu máy chủ trung tâm gặp sự cố hỏng hóc nghiêm trọng thì toàn bộ hệ thống sẽ tạm thời ngừng hoạt động.", "c": "Hệ CSDL phân tán có cấu trúc đơn giản và chi phí xây dựng, vận hành thấp hơn nhiều so với Hệ CSDL tập trung.", "d": "Phần mềm ứng dụng CSDL là thành phần trung gian giao tiếp giữa người dùng cuối và Hệ QTCSDL."}, "ans": {"a": true, "b": true, "c": false, "d": true}, "id": "tf6"}, {"lesson": "Bài 13", "q": "Xét mô hình Cơ sở dữ liệu quan hệ quản lý thư viện gồm bảng 'SACH' (MaSach, TenSach, TacGia) và bảng 'MUON_TRA' (MaMuon, MaSach, NgayMuon):", "items": {"a": "Trong bảng 'SACH', trường 'MaSach' đóng vai trò là khóa chính để phân biệt các cuốn sách khác nhau.", "b": "Bảng 'MUON_TRA' sử dụng trường 'MaSach' làm khóa ngoài để liên kết với bảng 'SACH'.", "c": "Ta có thể thêm một bản ghi mượn sách vào bảng 'MUON_TRA' với giá trị 'MaSach' không hề tồn tại trong bảng 'SACH' mà không vi phạm ràng buộc toàn vẹn.", "d": "Một bảng trong CSDL quan hệ có thể có nhiều trường cùng làm khóa chính riêng biệt độc lập nhau."}, "ans": {"a": true, "b": true, "c": false, "d": false}, "id": "tf7"}, {"lesson": "Bài 5", "q": "Xét các nhận định về chức năng của thiết bị vào và thiết bị ra trong máy tính:", "items": {"a": "Thiết bị vào được dùng để đưa dữ liệu hoặc lệnh vào máy tính.", "b": "Máy in là thiết bị dùng để đưa dữ liệu từ máy tính ra giấy.", "c": "USB chỉ có chức năng xuất dữ liệu, không thể nhận dữ liệu từ máy tính.", "d": "Màn hình là thiết bị xuất thông tin cho người sử dụng."}, "ans": {"a": true, "b": true, "c": false, "d": true}, "id": "tf8"}, {"lesson": "Bài 6", "q": "Xét các nhận định về lưu trữ và chia sẻ tệp tin trên Internet:", "items": {"a": "Đĩa trực tuyến cung cấp không gian lưu trữ dữ liệu thông qua Internet.", "b": "Người dùng có thể chia sẻ tệp hoặc thư mục trực tuyến cho người khác.", "c": "Tệp đã lưu trực tuyến luôn cho phép mọi người truy cập mà không cần phân quyền.", "d": "Lưu trữ trực tuyến giúp người dùng truy cập dữ liệu từ các thiết bị có kết nối Internet."}, "ans": {"a": true, "b": true, "c": false, "d": true}, "id": "tf9"}, {"lesson": "Bài 11", "q": "Xét các nhận định về những đặc trưng của cơ sở dữ liệu:", "items": {"a": "Tính phi dư thừa giúp hạn chế việc lưu trữ lặp lại cùng một dữ liệu.", "b": "Tính toàn vẹn cho phép người dùng nhập mọi giá trị, kể cả giá trị trái với quy tắc dữ liệu.", "c": "Tính chia sẻ hỗ trợ nhiều người dùng khai thác dữ liệu theo quyền được cấp.", "d": "Cơ sở dữ liệu không cần tổ chức dữ liệu vì mọi thông tin đều được lưu ngẫu nhiên."}, "ans": {"a": true, "b": false, "c": true, "d": false}, "id": "tf10"}, {"lesson": "Bài 13", "q": "Xét các nhận định về khóa chính và khóa ngoài trong cơ sở dữ liệu quan hệ:", "items": {"a": "Khóa chính dùng để xác định duy nhất mỗi bản ghi trong bảng.", "b": "Giá trị của khóa chính có thể để trống nếu bảng chỉ có ít bản ghi.", "c": "Khóa ngoài được dùng để tạo liên kết giữa các bảng có liên quan.", "d": "Một bảng có thể có nhiều khóa ngoài để tham chiếu đến các bảng khác."}, "ans": {"a": true, "b": false, "c": true, "d": true}, "id": "tf11"}]};
+const MC_COUNT=12, TF_COUNT=4, DURATION=25*60;
+let current=null, secondsLeft=DURATION, clock=null, submitted=false, lastResult=null;
+const $=id=>document.getElementById(id);
+const shuffle=a=>{const b=[...a];for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]];}return b;};
+function getUsed(key){try{return JSON.parse(localStorage.getItem(key)||"[]")}catch(e){return []}}
+function setUsed(key,arr){localStorage.setItem(key,JSON.stringify(arr))}
+function pickFresh(bank,count,key){
+  const previous=getUsed(key);
+  const available=bank.filter(q=>!previous.includes(q.id));
+  const chosen=shuffle(available).slice(0,count);
+  setUsed(key,chosen.map(q=>q.id));
+  return {chosen,reset:false};
+}
+function startExam(){
+  const m=pickFresh(BANK.mc,MC_COUNT,"tin11_used_mc");
+  const t=pickFresh(BANK.tf,TF_COUNT,"tin11_used_tf");
+  current={mc:m.chosen.map(q=>({...q,options:shuffle(Object.entries(q.opts).map(([letter,text])=>({letter,text,correct:letter===q.ans})))})),
+           tf:t.chosen.map(q=>({...q}))};
+  secondsLeft=DURATION;submitted=false;lastResult=null;
+  $("startPanel").classList.add("hidden");$("resultPanel").classList.add("hidden");$("reviewPanel").classList.add("hidden");$("quizPanel").classList.remove("hidden");
+  renderQuiz();
+  updateProgress();startClock();
+}
+function renderQuiz(){
+  const mcArea=$("mcArea"),tfArea=$("tfArea");
+  mcArea.innerHTML='<h2 class="section">PHẦN I. TRẮC NGHIỆM MỘT ĐÁP ÁN ĐÚNG</h2>';
+  current.mc.forEach((q,i)=>{
+    const box=document.createElement("article");box.className="question";
+    box.innerHTML=`<div class="lesson">${q.lesson}</div><div class="qhead">Câu ${i+1}. ${escapeHTML(q.q)}</div>`;
+    q.options.forEach((o,j)=>{
+      const lab=document.createElement("label");lab.className="option";
+      lab.innerHTML=`<input type="radio" name="${q.id}" value="${j}"><span><b>${String.fromCharCode(65+j)}.</b> ${escapeHTML(o.text)}</span>`;
+      box.appendChild(lab);
+    });mcArea.appendChild(box);
+  });
+  tfArea.innerHTML='<h2 class="section">PHẦN II. TRẮC NGHIỆM ĐÚNG / SAI</h2><p class="note">Ở mỗi câu, chọn Đúng hoặc Sai cho từng nhận định a), b), c), d).</p>';
+  current.tf.forEach((q,i)=>{
+    const box=document.createElement("article");box.className="question";
+    box.innerHTML=`<div class="lesson">${q.lesson}</div><div class="qhead">Câu ${i+1}. ${escapeHTML(q.q)}</div>`;
+    ["a","b","c","d"].forEach(k=>{
+      const row=document.createElement("div");row.className="tfrow";
+      row.innerHTML=`<div class="tfstatement"><b>${k})</b> ${escapeHTML(q.items[k])}</div><div class="tfchoices">
+        <label><input type="radio" name="${q.id}_${k}" value="true"> Đúng</label>
+        <label><input type="radio" name="${q.id}_${k}" value="false"> Sai</label></div>`;
+      box.appendChild(row);
+    });tfArea.appendChild(box);
+  });
+  document.querySelectorAll("#quizPanel input").forEach(el=>el.addEventListener("change",updateProgress));
+}
+function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function updateProgress(){
+  if(!current)return;
+  let n=0;
+  current.mc.forEach(q=>{if(document.querySelector(`input[name="${q.id}"]:checked`))n++;});
+  current.tf.forEach(q=>["a","b","c","d"].forEach(k=>{if(document.querySelector(`input[name="${q.id}_${k}"]:checked`))n++;}));
+  $("progressText").textContent=`Đã chọn ${n} trên 28 mục trả lời`;
+}
+function startClock(){
+  clearInterval(clock);updateTimer();
+  clock=setInterval(()=>{secondsLeft--;updateTimer();if(secondsLeft<=0){clearInterval(clock);submitExam(true);}},1000);
+}
+function updateTimer(){
+  const mm=String(Math.floor(secondsLeft/60)).padStart(2,"0"),ss=String(secondsLeft%60).padStart(2,"0");
+  $("timer").textContent=`${mm}:${ss}`;
+  $("timer").classList.toggle("warning",secondsLeft<=300);
+}
+function submitExam(auto=false){
+  if(submitted)return;
+  submitted=true;clearInterval(clock);
+  let mcCorrect=0,tfCorrect=0,tfStatements=0;
+  const mcAnswers={},tfAnswers={};
+  current.mc.forEach(q=>{
+    const chosen=document.querySelector(`input[name="${q.id}"]:checked`);
+    const index=chosen?Number(chosen.value):-1;
+    mcAnswers[q.id]=index;
+    if(index>=0&&q.options[index].correct)mcCorrect++;
+  });
+  current.tf.forEach(q=>{
+    let all=true;tfAnswers[q.id]={};
+    ["a","b","c","d"].forEach(k=>{
+      const chosen=document.querySelector(`input[name="${q.id}_${k}"]:checked`);
+      const val=chosen?chosen.value==="true":null;
+      tfAnswers[q.id][k]=val;
+      if(val!==null&&val===q.ans[k])tfStatements++;else all=false;
+    });
+    if(all)tfCorrect++;
+  });
+  lastResult={mcAnswers,tfAnswers,mcCorrect,tfCorrect,tfStatements,total:mcCorrect+tfCorrect};
+  $("quizPanel").classList.add("hidden");$("resultPanel").classList.remove("hidden");
+  $("totalScore").textContent=`${lastResult.total}/16`;
+  $("mcScore").textContent=`${mcCorrect}/12`;$("tfScore").textContent=`${tfCorrect}/4`;$("tfStatements").textContent=`${tfStatements}/16`;
+  $("resultMessage").textContent=auto?"Đã hết 25 phút. Hệ thống tự động nộp bài và chấm điểm.":"Bài làm đã được nộp và chấm điểm.";
+  $("resultTitle").textContent="KẾT QUẢ ÔN TẬP";
+}
+function showReview(){
+  if(!lastResult)return;
+  $("resultPanel").classList.add("hidden");$("reviewPanel").classList.remove("hidden");
+  const root=$("reviewContent");root.innerHTML="";
+  const h=document.createElement("h3");h.textContent="Phần I. Trắc nghiệm một đáp án";root.appendChild(h);
+  current.mc.forEach((q,i)=>{
+    const chosen=lastResult.mcAnswers[q.id], correct=q.options.findIndex(o=>o.correct);
+    const box=document.createElement("article");box.className="question "+(chosen===correct?"review-good":"review-bad");
+    box.innerHTML=`<div class="lesson">${q.lesson}</div><b>Câu ${i+1}. ${escapeHTML(q.q)}</b>`;
+    q.options.forEach((o,j)=>{
+      const line=document.createElement("div");
+      line.className=j===correct?"correct-text":(j===chosen?"wrong-text":"");
+      line.textContent=`${String.fromCharCode(65+j)}. ${o.text}${j===correct?"  ✓ Đáp án đúng":(j===chosen?"  ✗ Bạn đã chọn":"")}`;
+      box.appendChild(line);
+    });
+    if(chosen<0){const p=document.createElement("p");p.className="wrong-text";p.textContent="Bạn chưa chọn đáp án.";box.appendChild(p);}
+    root.appendChild(box);
+  });
+  const h2=document.createElement("h3");h2.textContent="Phần II. Trắc nghiệm đúng / sai";root.appendChild(h2);
+  current.tf.forEach((q,i)=>{
+    const box=document.createElement("article");box.className="question";
+    box.innerHTML=`<div class="lesson">${q.lesson}</div><b>Câu ${i+1}. ${escapeHTML(q.q)}</b>`;
+    ["a","b","c","d"].forEach(k=>{
+      const chosen=lastResult.tfAnswers[q.id][k],correct=q.ans[k];
+      const p=document.createElement("p");p.className=chosen===correct?"correct-text":"wrong-text";
+      p.textContent=`${k}) ${q.items[k]} — Bạn chọn: ${chosen===null?"Chưa chọn":(chosen?"Đúng":"Sai")}. Đáp án: ${correct?"Đúng":"Sai"}.`;
+      box.appendChild(p);
+    });root.appendChild(box);
+  });
+}
+function newExam(){ $("reviewPanel").classList.add("hidden");$("resultPanel").classList.add("hidden");startExam();window.scrollTo({top:0,behavior:"smooth"});}
+$("startBtn").addEventListener("click",startExam);
+$("submitBtn").addEventListener("click",()=>submitExam(false));
+$("reviewBtn").addEventListener("click",showReview);
+$("newBtn").addEventListener("click",newExam);
+$("newFromReviewBtn").addEventListener("click",newExam);
+$("backResultBtn").addEventListener("click",()=>{$("reviewPanel").classList.add("hidden");$("resultPanel").classList.remove("hidden");});
+</script>
+</body>
+</html>
