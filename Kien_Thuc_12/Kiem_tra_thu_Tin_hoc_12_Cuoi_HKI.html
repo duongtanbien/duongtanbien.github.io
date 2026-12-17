@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kiểm tra thử Tin học 12 – Cuối học kì I</title>
+<style>
+:root{--purple:#a78bfa;--deep:#7c3aed;--bg:#100b1c;--panel:#1d1530;--panel2:#261b3d;--line:#44315f;--text:#f4edff;--muted:#b9acd0;--green:#4ade80;--red:#fb7185}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#281744 0%,#100b1c 58%,#0b0813 100%);color:var(--text);font:16px/1.6 Arial,sans-serif}
+header{background:linear-gradient(125deg,#24103f,#51258a 55%,#6d35b5);padding:30px 18px;text-align:center;border-bottom:1px solid #7950b5;box-shadow:0 8px 30px #0006}
+header h1{margin:0 0 6px;font-size:clamp(22px,4vw,32px)}header p{margin:0;color:#e9ddff}
+main{max-width:980px;margin:26px auto;padding:0 15px 48px}.panel{background:linear-gradient(145deg,#211735,#191228);border:1px solid var(--line);border-radius:16px;padding:22px;margin-bottom:18px;box-shadow:0 10px 28px #0004}
+.intro{text-align:center;padding:32px 24px}.intro h2,.section{color:#d8c4ff}
+.field-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:650px;margin:22px auto;text-align:left}
+.field label{display:block;font-weight:700;margin-bottom:6px;color:#e9ddff}.field input{width:100%;padding:13px 14px;border:1px solid #654b8a;border-radius:9px;background:#120d20;color:#fff;font-size:16px;outline:none}.field input:focus{border-color:#b69aff;box-shadow:0 0 0 3px #8b5cf633}
+button{border:0;border-radius:10px;padding:12px 20px;font-weight:700;font-size:15px;cursor:pointer;transition:.2s}
+button:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 7px 18px #0005}
+.primary{background:linear-gradient(135deg,#8b5cf6,#6d28d9);color:#fff;border:1px solid #a78bfa}.secondary{background:#34254e;color:#e9ddff;border:1px solid #594078}.save{background:linear-gradient(135deg,#059669,#047857);color:white;border:1px solid #34d399}
+button:disabled{opacity:.55;cursor:not-allowed}.rules{display:flex;justify-content:center;gap:16px;flex-wrap:wrap;color:var(--muted);margin:18px 0}.note{font-size:13px;color:var(--muted);margin-top:14px}.hidden{display:none!important}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;position:sticky;top:0;z-index:5;background:#130d20ee;backdrop-filter:blur(12px);padding:12px 14px;margin-bottom:16px;border:1px solid var(--line);border-radius:13px}
+.timer{font-size:20px;font-weight:800;color:#e9ddff;background:#2a1b43;border:1px solid #65449a;padding:8px 14px;border-radius:10px}.timer.warning{color:var(--red);border-color:#a94461;background:#351526}
+.progress{color:var(--muted);font-size:14px}.section{font-size:21px;margin:8px 0 12px}
+.question{border:1px solid #3b2b5c;border-radius:13px;padding:18px;margin:13px 0;background:linear-gradient(145deg,#211832,#1b142b)}
+.qhead{font-weight:700;margin-bottom:12px}.lesson{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:#c4a7ff;font-weight:700;margin-bottom:5px}
+.option{display:flex;gap:10px;align-items:flex-start;padding:10px 11px;border-radius:9px;margin:5px 0;cursor:pointer;color:#e9e1f7}.option:hover{background:#34244e}.option input{margin-top:5px;accent-color:#a78bfa;flex:none}
+.tfrow{padding:12px 0;border-top:1px solid #38294f}.tfstatement{margin-bottom:8px}.tfchoices{display:flex;gap:18px}.tfchoices label{display:flex;align-items:center;gap:6px;cursor:pointer;color:#d9cdeb}.tfchoices input{accent-color:#a78bfa}
+.result{text-align:center}.score{font-size:42px;color:#c4a7ff;font-weight:800;margin:5px 0}.stats{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin:18px 0}.stat{background:#2b1d43;border:1px solid #4b356d;border-radius:11px;padding:12px 18px;min-width:150px;color:#d9cdeb}.stat strong{display:block;font-size:23px;color:#e9ddff}
+.actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:20px}.status{margin:15px auto 0;max-width:680px;padding:12px;border-radius:9px;background:#251b38;color:#e9ddff;display:none}.status.show{display:block}
+body.exam-mode{user-select:none;-webkit-user-select:none}body.exam-mode #quizPanel{min-height:100vh;padding:10px 18px 30px}body.exam-mode *{-webkit-user-drag:none}
+@media(max-width:600px){.panel{padding:16px}.question{padding:14px}.topbar{position:static}.field-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><h1>KIỂM TRA THỬ TIN HỌC 12 – CUỐI HỌC KÌ I</h1><p>Bài kiểm tra thử học kì I – Tin học 12</p></header>
+<main>
+<section id="startPanel" class="panel intro">
+<h2>Thông tin thí sinh</h2>
+<p>Vui lòng nhập đầy đủ họ tên và lớp trước khi bắt đầu làm bài.</p>
+<div class="field-grid">
+ <div class="field"><label for="studentName">Họ và tên</label><input id="studentName" type="text" maxlength="100" placeholder="Nhập họ và tên" autocomplete="name" required></div>
+ <div class="field"><label for="studentClass">Lớp</label><input id="studentClass" type="text" maxlength="30" placeholder="Ví dụ: 12A1" required></div>
+</div>
+<p>Đề gồm <b>20 câu trắc nghiệm một đáp án đúng</b> và <b>4 câu trắc nghiệm đúng/sai</b>.</p>
+<div class="rules"><span>⏱ Thời gian: <b>35 phút</b></span><span>🔀 Câu hỏi được trộn ngẫu nhiên</span><span>📊 Thang điểm: 10</span></div>
+<button class="primary" id="startBtn">BẮT ĐẦU KIỂM TRA</button>
+<p class="note">Khi bắt đầu, hệ thống sẽ yêu cầu chế độ toàn màn hình. Chuyển tab hoặc thoát toàn màn hình có thể khiến bài được tự động nộp. Trình duyệt không cho phép website khóa hoàn toàn nút đóng hoặc thu nhỏ cửa sổ.</p>
+</section>
+<section id="quizPanel" class="hidden">
+ <div class="topbar"><div><b id="candidateLabel">Bài kiểm tra Tin học 12</b><div class="progress" id="progressText">0/36 mục trả lời</div></div><div class="timer" id="timer">35:00</div></div>
+ <div class="panel" id="mcArea"><h2 class="section">PHẦN I. TRẮC NGHIỆM MỘT ĐÁP ÁN ĐÚNG</h2></div>
+ <div class="panel" id="tfArea"><h2 class="section">PHẦN II. TRẮC NGHIỆM ĐÚNG / SAI</h2><p class="note">Ở mỗi câu, chọn Đúng hoặc Sai cho từng nhận định a), b), c), d).</p></div>
+ <div class="actions"><button class="primary" id="submitBtn">NỘP BÀI</button></div>
+</section>
+<section id="resultPanel" class="panel result hidden">
+ <h2>KẾT QUẢ KIỂM TRA</h2><div class="score" id="totalScore">0,0/10 điểm</div><p id="resultMessage"></p>
+ <div class="stats"><div class="stat"><strong id="mcScore">0/20</strong>Câu trắc nghiệm đúng<br>(0,3 điểm/câu)</div><div class="stat"><strong id="tfScore">0/4</strong>Câu đúng/sai đúng<br>(1 điểm/câu)</div><div class="stat"><strong id="elapsed">00:00</strong>Thời gian làm bài</div></div>
+ <p class="note">Điểm = số câu trắc nghiệm đúng × 0,3 + số câu đúng/sai đúng × 1,0.</p>
+ <div class="actions"><button class="primary" id="newBtn">LÀM ĐỀ MỚI</button><button class="secondary" id="exitBtn">THOÁT</button><button class="save" id="saveBtn">GHI LẠI ĐIỂM – NỘP GIÁO VIÊN</button></div>
+ <div id="saveStatus" class="status" role="status"></div>
+</section>
+</main>
+<script>
+const BANK = {"mc": [{"lesson": "Bài 6", "q": "Một trong những hạn chế của giao tiếp trong không gian mạng so với giao tiếp trực tiếp là gì?", "opts": ["Tiết kiệm thời gian trao đổi", "Thiếu tín hiệu phi ngôn ngữ như nét mặt và cử chỉ", "Có nhiều công cụ giao tiếp", "Có thể trao đổi từ xa"], "ans": "B", "id": "mc1"}, {"lesson": "Bài 6", "q": "Khi không đồng tình với ý kiến của người khác trên mạng, cách ứng xử nào phù hợp nhất?", "opts": ["Dùng lời lẽ gay gắt để bảo vệ ý kiến", "Chia sẻ thông tin cá nhân của người đó", "Bình tĩnh trao đổi bằng ngôn từ tôn trọng", "Kêu gọi người khác vào tranh luận"], "ans": "C", "id": "mc2"}, {"lesson": "Bài 8", "q": "Trong HTML, thuộc tính nào thường được dùng để khai báo định dạng trực tiếp cho một phần tử?", "opts": ["href", "src", "style", "alt"], "ans": "C", "id": "mc3"}, {"lesson": "Bài 8", "q": "Cặp thẻ nào thường dùng để thể hiện nội dung được nhấn mạnh về mặt ngữ nghĩa?", "opts": ["<b> và <i>", "<strong> và <em>", "<small> và <del>", "<sub> và <sup>"], "ans": "B", "id": "mc4"}, {"lesson": "Bài 8", "q": "Muốn hiển thị công thức H₂SO₄ với các chữ số 2 và 4 ở vị trí chỉ số dưới, cần dùng thẻ nào?", "opts": ["<sup>", "<sub>", "<small>", "<strong>"], "ans": "B", "id": "mc5"}, {"lesson": "Bài 9", "q": "Trong HTML, thẻ nào dùng để tạo từng mục của danh sách?", "opts": ["<ol>", "<ul>", "<li>", "<dl>"], "ans": "C", "id": "mc6"}, {"lesson": "Bài 9", "q": "Một danh sách khai báo bằng <ol type=\"A\" start=\"3\"> sẽ hiển thị kí hiệu của mục đầu tiên là gì?", "opts": ["A.", "B.", "C.", "D."], "ans": "C", "id": "mc7"}, {"lesson": "Bài 9", "q": "Muốn tạo tiêu đề cho một bảng HTML, người thiết kế sử dụng thẻ nào?", "opts": ["<caption>", "<tr>", "<td>", "<th>"], "ans": "A", "id": "mc8"}, {"lesson": "Bài 9", "q": "Trong bảng HTML, thuộc tính nào dùng để gộp một ô trải rộng qua nhiều cột?", "opts": ["rowspan", "colspan", "cellspacing", "cellpadding"], "ans": "B", "id": "mc9"}, {"lesson": "Bài 10", "q": "Thẻ HTML nào được dùng để tạo siêu liên kết?", "opts": ["<link>", "<a>", "<href>", "<url>"], "ans": "B", "id": "mc10"}, {"lesson": "Bài 10", "q": "Thuộc tính nào của thẻ <a> xác định địa chỉ đích của liên kết?", "opts": ["src", "target", "href", "id"], "ans": "C", "id": "mc11"}, {"lesson": "Bài 10", "q": "Muốn liên kết đến phần tử có id=\"gioithieu\" trong cùng trang, giá trị href nào phù hợp?", "opts": ["href=\"gioithieu\"", "href=\"/gioithieu\"", "href=\"#gioithieu\"", "href=\"id=gioithieu\""], "ans": "C", "id": "mc12"}, {"lesson": "Bài 11", "q": "Thẻ HTML nào được sử dụng để chèn hình ảnh vào trang web?", "opts": ["<picture>", "<img>", "<image>", "<photo>"], "ans": "B", "id": "mc13"}, {"lesson": "Bài 11", "q": "Thuộc tính nào của thẻ <img> chỉ đường dẫn đến tệp hình ảnh?", "opts": ["alt", "title", "src", "href"], "ans": "C", "id": "mc14"}, {"lesson": "Bài 11", "q": "Thuộc tính nào không thuộc nhóm thuộc tính thông dụng của thẻ <audio>?", "opts": ["controls", "autoplay", "preload", "poster"], "ans": "D", "id": "mc15"}, {"lesson": "Bài 11", "q": "Thẻ nào tạo khung nội tuyến để nhúng một trang hoặc nội dung bên ngoài vào trang web?", "opts": ["<iframe>", "<frame>", "<embed>", "<object>"], "ans": "A", "id": "mc16"}, {"lesson": "Bài 12", "q": "Thẻ HTML nào dùng để tạo biểu mẫu thu nhận thông tin từ người dùng?", "opts": ["<input>", "<label>", "<form>", "<select>"], "ans": "C", "id": "mc17"}, {"lesson": "Bài 12", "q": "Khi các nút radio có cùng giá trị thuộc tính name, người dùng thường có thể thực hiện thao tác nào?", "opts": ["Chọn đồng thời tất cả các nút", "Chọn một phương án trong nhóm", "Nhập văn bản nhiều dòng", "Chọn nhiều phương án độc lập"], "ans": "B", "id": "mc18"}, {"lesson": "Bài 13", "q": "CSS là viết tắt của cụm từ nào?", "opts": ["Computer Style Sheets", "Cascading Style Sheets", "Creative Sheet System", "Colorful Style Syntax"], "ans": "B", "id": "mc19"}, {"lesson": "Bài 14", "q": "Thuộc tính CSS nào dùng để căn chỉnh văn bản theo chiều ngang?", "opts": ["font-style", "text-align", "text-indent", "line-height"], "ans": "B", "id": "mc20"}], "tf": [{"lesson": "Bài 6", "q": "Một nhóm học sinh trao đổi trên diễn đàn lớp và thống nhất các nguyên tắc giao tiếp văn minh.", "items": {"a": "Cẩn trọng với ngôn từ góp phần thể hiện sự lịch sự khi giao tiếp trực tuyến.", "b": "Khi bất đồng ý kiến, sử dụng lời lẽ xúc phạm là cách phù hợp để thể hiện chính kiến.", "c": "Đọc kĩ nội dung trước khi phản hồi giúp hạn chế hiểu lầm.", "d": "Chia sẻ lại bình luận xúc phạm ở nhiều nhóm khác luôn là cách xử lí phù hợp."}, "ans": {"a": true, "b": false, "c": true, "d": false}, "id": "tf1"}, {"lesson": "Bài 9", "q": "Một học sinh tạo danh sách và bảng trong trang HTML để trình bày lịch trực phòng máy.", "items": {"a": "Thẻ <ul> dùng để tạo danh sách không có thứ tự.", "b": "Thẻ <li> dùng để khai báo từng mục trong danh sách.", "c": "Thuộc tính colspan dùng để gộp ô theo chiều dọc qua nhiều hàng.", "d": "Thẻ <tr> dùng để tạo một hàng trong bảng."}, "ans": {"a": true, "b": true, "c": false, "d": true}, "id": "tf2"}, {"lesson": "Bài 11", "q": "Một trang web của lớp cần hiển thị hình ảnh, video và nội dung của một trang khác trong khung nội tuyến.", "items": {"a": "Thuộc tính src của thẻ <img> chỉ đường dẫn đến tệp hình ảnh.", "b": "Thẻ <audio> có thuộc tính poster để thiết lập ảnh đại diện như thẻ <video>.", "c": "Thuộc tính controls có thể hiển thị các nút điều khiển phát media.", "d": "Thẻ <iframe> có thể dùng để nhúng nội dung từ một trang web khác."}, "ans": {"a": true, "b": false, "c": true, "d": true}, "id": "tf3"}, {"lesson": "Bài 13–14", "q": "Nhóm học sinh dùng CSS để định dạng thống nhất nhiều trang trong cùng một website.", "items": {"a": "CSS có thể tách phần trình bày khỏi nội dung HTML.", "b": "Bộ chọn class trong CSS thường được viết với kí hiệu dấu chấm (.).", "c": "Thuộc tính font-family dùng để thiết lập màu chữ.", "d": "Có thể liên kết một tệp CSS bên ngoài với trang HTML bằng thẻ <link>."}, "ans": {"a": true, "b": true, "c": false, "d": true}, "id": "tf4"}]};
+const MC_COUNT=20, TF_COUNT=4, DURATION=35*60;
+const SCRIPT_URL="DAN_DUONG_LINK_WEB_APP_APPS_SCRIPT_VAO_DAY";
+let current=null, secondsLeft=DURATION, clock=null, submitted=false, examStarted=false, startAt=null, finishAt=null, lastResult=null, saved=false;
+const $=id=>document.getElementById(id);
+const shuffle=a=>{const b=[...a];for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]];}return b;};
+function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function enterFullscreen(){const r=document.documentElement;if(r.requestFullscreen)r.requestFullscreen().catch(()=>{});}
+function startExam(){
+ const name=$("studentName").value.trim(), cls=$("studentClass").value.trim();
+ if(!name||!cls){alert("Vui lòng nhập đầy đủ họ tên và lớp.");return;}
+ current={mc:shuffle(BANK.mc).slice(0,MC_COUNT).map(q=>({...q,options:shuffle(q.opts.map((t,i)=>({text:t,correct:"ABCD"[i]===q.ans})))})),tf:shuffle(BANK.tf).slice(0,TF_COUNT)};
+ secondsLeft=DURATION;submitted=false;saved=false;lastResult=null;startAt=new Date();finishAt=null;examStarted=true;
+ $("startPanel").classList.add("hidden");$("resultPanel").classList.add("hidden");$("quizPanel").classList.remove("hidden");
+ $("candidateLabel").textContent=name+" – "+cls; $("saveStatus").classList.remove("show");
+ document.body.classList.add("exam-mode");renderQuiz();updateProgress();startClock();enterFullscreen();window.scrollTo(0,0);
+}
+function renderQuiz(){
+ const m=$("mcArea"),t=$("tfArea");m.innerHTML='<h2 class="section">PHẦN I. TRẮC NGHIỆM MỘT ĐÁP ÁN ĐÚNG</h2>';
+ current.mc.forEach((q,i)=>{const box=document.createElement("article");box.className="question";box.innerHTML=`<div class="lesson">${escapeHTML(q.lesson)}</div><div class="qhead">Câu ${i+1}. ${escapeHTML(q.q)}</div>`;
+ q.options.forEach((o,j)=>{const lab=document.createElement("label");lab.className="option";lab.innerHTML=`<input type="radio" name="${q.id}" value="${j}"><span><b>${"ABCD"[j]}.</b> ${escapeHTML(o.text)}</span>`;box.appendChild(lab);});m.appendChild(box);});
+ t.innerHTML='<h2 class="section">PHẦN II. TRẮC NGHIỆM ĐÚNG / SAI</h2><p class="note">Ở mỗi câu, chọn Đúng hoặc Sai cho từng nhận định a), b), c), d).</p>';
+ current.tf.forEach((q,i)=>{const box=document.createElement("article");box.className="question";box.innerHTML=`<div class="lesson">${escapeHTML(q.lesson)}</div><div class="qhead">Câu ${i+1}. ${escapeHTML(q.q)}</div>`;
+ ["a","b","c","d"].forEach(k=>{const row=document.createElement("div");row.className="tfrow";row.innerHTML=`<div class="tfstatement"><b>${k})</b> ${escapeHTML(q.items[k])}</div><div class="tfchoices"><label><input type="radio" name="${q.id}_${k}" value="true"> Đúng</label><label><input type="radio" name="${q.id}_${k}" value="false"> Sai</label></div>`;box.appendChild(row);});t.appendChild(box);});
+ document.querySelectorAll("#quizPanel input").forEach(el=>el.addEventListener("change",updateProgress));
+}
+function updateProgress(){if(!current)return;let n=0;current.mc.forEach(q=>{if(document.querySelector(`input[name="${q.id}"]:checked`))n++;});current.tf.forEach(q=>["a","b","c","d"].forEach(k=>{if(document.querySelector(`input[name="${q.id}_${k}"]:checked`))n++;}));$("progressText").textContent=`Đã chọn ${n} trên 36 mục trả lời`;}
+function startClock(){clearInterval(clock);updateTimer();clock=setInterval(()=>{secondsLeft--;updateTimer();if(secondsLeft<=0){clearInterval(clock);submitExam("Đã hết thời gian làm bài.");}},1000);}
+function updateTimer(){const mm=String(Math.floor(secondsLeft/60)).padStart(2,"0"),ss=String(secondsLeft%60).padStart(2,"0");$("timer").textContent=mm+":"+ss;$("timer").classList.toggle("warning",secondsLeft<=300);}
+function submitExam(reason="Bài làm đã được nộp."){if(submitted||!current)return;submitted=true;examStarted=false;finishAt=new Date();clearInterval(clock);let mcCorrect=0,tfCorrect=0;
+ current.mc.forEach(q=>{const x=document.querySelector(`input[name="${q.id}"]:checked`);if(x&&q.options[Number(x.value)].correct)mcCorrect++;});
+ current.tf.forEach(q=>{let all=true;["a","b","c","d"].forEach(k=>{const x=document.querySelector(`input[name="${q.id}_${k}"]:checked`);if(!x||(x.value==="true")!==q.ans[k])all=false;});if(all)tfCorrect++;});
+ const score=Math.round((mcCorrect*0.3+tfCorrect)*10)/10, elapsed=Math.max(0,Math.floor((finishAt-startAt)/1000));lastResult={mcCorrect,tfCorrect,score,elapsed,reason};
+ $("quizPanel").classList.add("hidden");$("resultPanel").classList.remove("hidden");$("totalScore").textContent=score.toFixed(1).replace(".",",")+"/10 điểm";$("mcScore").textContent=mcCorrect+"/20";$("tfScore").textContent=tfCorrect+"/4";$("elapsed").textContent=formatDuration(elapsed);$("resultMessage").textContent=reason+" Hệ thống đã tự động chấm điểm.";document.body.classList.remove("exam-mode");if(document.fullscreenElement&&document.exitFullscreen)document.exitFullscreen().catch(()=>{});
+}
+function formatDuration(s){return String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0");}
+function newExam(){$("resultPanel").classList.add("hidden");startExam();}
+function exitExam(){clearInterval(clock);examStarted=false;$("resultPanel").classList.add("hidden");$("quizPanel").classList.add("hidden");$("startPanel").classList.remove("hidden");document.body.classList.remove("exam-mode");current=null;}
+async function saveScore(){
+ if(!lastResult||saved)return;
+ if(!SCRIPT_URL.startsWith("https://script.google.com/macros/s/")){showSave("Chưa cấu hình địa chỉ Web App Apps Script. Giáo viên cần dán URL Web App vào biến SCRIPT_URL trong file HTML.");return;}
+ const payload={name:$("studentName").value.trim(),className:$("studentClass").value.trim(),score:lastResult.score,time:formatDuration(lastResult.elapsed),date:finishAt.toISOString()};
+ $("saveBtn").disabled=true;$("saveBtn").textContent="ĐANG GỬI...";
+ try{
+   await fetch(SCRIPT_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(payload)});
+   saved=true;showSave("Đã gửi yêu cầu ghi điểm đến Google Sheets. Do Google Apps Script không trả phản hồi đọc được ở chế độ gửi này, giáo viên nên kiểm tra hàng dữ liệu mới trong bảng tính để xác nhận.");$("saveBtn").textContent="ĐÃ GỬI YÊU CẦU"; 
+ }catch(e){showSave("Không gửi được dữ liệu. Hãy kiểm tra kết nối mạng hoặc cấu hình Web App Apps Script.");$("saveBtn").disabled=false;$("saveBtn").textContent="THỬ GỬI LẠI";}
+}
+function showSave(msg){const s=$("saveStatus");s.textContent=msg;s.classList.add("show");}
+$("startBtn").addEventListener("click",startExam);$("submitBtn").addEventListener("click",()=>submitExam("Thí sinh đã chủ động nộp bài."));$("newBtn").addEventListener("click",newExam);$("exitBtn").addEventListener("click",exitExam);$("saveBtn").addEventListener("click",saveScore);
+document.addEventListener("visibilitychange",()=>{if(examStarted&&document.visibilityState==="hidden")submitExam("Phát hiện chuyển tab hoặc đưa cửa sổ kiểm tra xuống nền.");});
+document.addEventListener("fullscreenchange",()=>{if(examStarted&&!document.fullscreenElement)submitExam("Phát hiện thoát chế độ toàn màn hình.");});
+window.addEventListener("blur",()=>{if(examStarted&&!submitted)submitExam("Phát hiện cửa sổ kiểm tra mất tiêu điểm.");});
+window.addEventListener("pagehide",()=>{if(examStarted&&!submitted)submitExam("Trang kiểm tra bị rời khỏi hoặc tải lại.");});
+document.addEventListener("contextmenu",e=>{if(examStarted)e.preventDefault();});
+document.addEventListener("keydown",e=>{if(!examStarted)return;const k=e.key.toLowerCase();if(e.key==="Escape"||(e.altKey&&["tab","f4"].includes(k))||(e.ctrlKey&&["w","r","t"].includes(k))||e.key==="F5"){e.preventDefault();submitExam("Phát hiện thao tác làm gián đoạn bài kiểm tra.");}});
+</script>
+</body></html>
