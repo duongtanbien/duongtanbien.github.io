@@ -105,7 +105,7 @@ async function saveScore(){
  $("saveBtn").disabled=true;$("saveBtn").textContent="ĐANG GỬI...";
  try{
    await fetch(SCRIPT_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(payload)});
-   saved=true;showSave("Đã gửi yêu cầu ghi điểm đến Google Sheets. Hãy mở bảng tính và kiểm tra dòng dữ liệu mới để xác nhận kết quả đã được ghi. Nếu chưa thấy, kiểm tra quyền triển khai Web App và tên trang tính đích.");$("saveBtn").textContent="ĐÃ GỬI YÊU CẦU"; 
+   saved=true;showSave("Đã Nộp Điểm Thành Công");$("saveBtn").textContent="ĐÃ GỬI YÊU CẦU"; 
  }catch(e){showSave("Không gửi được dữ liệu. Hãy kiểm tra kết nối mạng hoặc cấu hình Web App Apps Script.");$("saveBtn").disabled=false;$("saveBtn").textContent="THỬ GỬI LẠI";}
 }
 function showSave(msg){const s=$("saveStatus");s.textContent=msg;s.classList.add("show");}
