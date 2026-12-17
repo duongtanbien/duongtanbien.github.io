@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kiểm tra thử Tin học 10 – Cuối học kì I</title>
+<style>
+:root{--purple:#a78bfa;--deep:#7c3aed;--bg:#100b1c;--panel:#1d1530;--panel2:#261b3d;--line:#44315f;--text:#f4edff;--muted:#b9acd0;--green:#4ade80;--red:#fb7185}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#281744 0%,#100b1c 58%,#0b0813 100%);color:var(--text);font:16px/1.6 Arial,sans-serif}
+header{background:linear-gradient(125deg,#24103f,#51258a 55%,#6d35b5);padding:30px 18px;text-align:center;border-bottom:1px solid #7950b5;box-shadow:0 8px 30px #0006}
+header h1{margin:0 0 6px;font-size:clamp(22px,4vw,32px)}header p{margin:0;color:#e9ddff}
+main{max-width:980px;margin:26px auto;padding:0 15px 48px}.panel{background:linear-gradient(145deg,#211735,#191228);border:1px solid var(--line);border-radius:16px;padding:22px;margin-bottom:18px;box-shadow:0 10px 28px #0004}
+.intro{text-align:center;padding:32px 24px}.intro h2,.section{color:#d8c4ff}
+.field-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:650px;margin:22px auto;text-align:left}
+.field label{display:block;font-weight:700;margin-bottom:6px;color:#e9ddff}.field input{width:100%;padding:13px 14px;border:1px solid #654b8a;border-radius:9px;background:#120d20;color:#fff;font-size:16px;outline:none}.field input:focus{border-color:#b69aff;box-shadow:0 0 0 3px #8b5cf633}
+button{border:0;border-radius:10px;padding:12px 20px;font-weight:700;font-size:15px;cursor:pointer;transition:.2s}
+button:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 7px 18px #0005}
+.primary{background:linear-gradient(135deg,#8b5cf6,#6d28d9);color:#fff;border:1px solid #a78bfa}.secondary{background:#34254e;color:#e9ddff;border:1px solid #594078}.save{background:linear-gradient(135deg,#059669,#047857);color:white;border:1px solid #34d399}
+button:disabled{opacity:.55;cursor:not-allowed}.rules{display:flex;justify-content:center;gap:16px;flex-wrap:wrap;color:var(--muted);margin:18px 0}.note{font-size:13px;color:var(--muted);margin-top:14px}.hidden{display:none!important}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;position:sticky;top:0;z-index:5;background:#130d20ee;backdrop-filter:blur(12px);padding:12px 14px;margin-bottom:16px;border:1px solid var(--line);border-radius:13px}
+.timer{font-size:20px;font-weight:800;color:#e9ddff;background:#2a1b43;border:1px solid #65449a;padding:8px 14px;border-radius:10px}.timer.warning{color:var(--red);border-color:#a94461;background:#351526}
+.progress{color:var(--muted);font-size:14px}.section{font-size:21px;margin:8px 0 12px}
+.question{border:1px solid #3b2b5c;border-radius:13px;padding:18px;margin:13px 0;background:linear-gradient(145deg,#211832,#1b142b)}
+.qhead{font-weight:700;margin-bottom:12px}.lesson{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:#c4a7ff;font-weight:700;margin-bottom:5px}
+.option{display:flex;gap:10px;align-items:flex-start;padding:10px 11px;border-radius:9px;margin:5px 0;cursor:pointer;color:#e9e1f7}.option:hover{background:#34244e}.option input{margin-top:5px;accent-color:#a78bfa;flex:none}
+.tfrow{padding:12px 0;border-top:1px solid #38294f}.tfstatement{margin-bottom:8px}.tfchoices{display:flex;gap:18px}.tfchoices label{display:flex;align-items:center;gap:6px;cursor:pointer;color:#d9cdeb}.tfchoices input{accent-color:#a78bfa}
+.result{text-align:center}.score{font-size:42px;color:#c4a7ff;font-weight:800;margin:5px 0}.stats{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin:18px 0}.stat{background:#2b1d43;border:1px solid #4b356d;border-radius:11px;padding:12px 18px;min-width:150px;color:#d9cdeb}.stat strong{display:block;font-size:23px;color:#e9ddff}
+.actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:20px}.status{margin:15px auto 0;max-width:680px;padding:12px;border-radius:9px;background:#251b38;color:#e9ddff;display:none}.status.show{display:block}
+body.exam-mode{user-select:none;-webkit-user-select:none}body.exam-mode #quizPanel{min-height:100vh;padding:10px 18px 30px}body.exam-mode *{-webkit-user-drag:none}
+@media(max-width:600px){.panel{padding:16px}.question{padding:14px}.topbar{position:static}.field-grid{grid-template-columns:1fr}}
+</style></head><body>
+<header><h1>KIỂM TRA THỬ TIN HỌC 10 – CUỐI HỌC KÌ I</h1><p>Bài kiểm tra thử học kì I – Tin học 10</p></header>
+<main>
+<section id="startPanel" class="panel intro">
+<h2>Thông tin thí sinh</h2><p>Vui lòng nhập đầy đủ họ tên và lớp trước khi bắt đầu làm bài.</p>
+<div class="field-grid"><div class="field"><label for="studentName">Họ và tên</label><input id="studentName" type="text" maxlength="100" placeholder="Nhập họ và tên" autocomplete="name" required></div>
+<div class="field"><label for="studentClass">Lớp</label><input id="studentClass" type="text" maxlength="30" placeholder="Ví dụ: 10A1" required></div></div>
+<p>Đề gồm <b>12 câu trắc nghiệm một đáp án đúng</b> và <b>4 câu trắc nghiệm đúng/sai</b>.</p>
+<div class="rules"><span>⏱ Thời gian: <b>35 phút</b></span><span>🔀 Câu hỏi được trộn ngẫu nhiên</span><span>📊 Thang điểm: 10</span></div>
+<button class="primary" id="startBtn">BẮT ĐẦU KIỂM TRA</button>
+<p class="note">Khi bắt đầu, hệ thống sẽ yêu cầu chế độ toàn màn hình. Chuyển tab hoặc thoát toàn màn hình có thể khiến bài được tự động nộp. Trình duyệt không cho phép website khóa hoàn toàn nút đóng hoặc thu nhỏ cửa sổ.</p>
+</section>
+<section id="quizPanel" class="hidden"><div class="topbar"><div><b id="candidateLabel">Bài kiểm tra Tin học 10</b><div class="progress" id="progressText">0/28 mục trả lời</div></div><div class="timer" id="timer">35:00</div></div>
+<div class="panel" id="mcArea"><h2 class="section">PHẦN I. TRẮC NGHIỆM MỘT ĐÁP ÁN ĐÚNG</h2></div>
+<div class="panel" id="tfArea"><h2 class="section">PHẦN II. TRẮC NGHIỆM ĐÚNG / SAI</h2><p class="note">Ở mỗi câu, chọn Đúng hoặc Sai cho từng nhận định a), b), c), d).</p></div>
+<div class="actions"><button class="primary" id="submitBtn">NỘP BÀI</button></div></section>
+<section id="resultPanel" class="panel result hidden"><h2>KẾT QUẢ KIỂM TRA</h2><div class="score" id="totalScore">0,0/10 điểm</div><p id="resultMessage"></p>
+<div class="stats"><div class="stat"><strong id="mcScore">0/12</strong>Câu trắc nghiệm đúng<br>(0,5 điểm/câu)</div><div class="stat"><strong id="tfScore">0/4</strong>Câu đúng/sai quy đổi<br>(tối đa 4 điểm)</div><div class="stat"><strong id="elapsed">00:00</strong>Thời gian làm bài</div></div>
+<p class="note">Điểm phần đúng/sai mỗi câu: đúng 1 ý = 0,1; đúng 2 ý = 0,25; đúng 3 ý = 0,5; đúng cả 4 ý = 1 điểm.</p>
+<div class="actions"><button class="primary" id="newBtn">LÀM ĐỀ MỚI</button><button class="secondary" id="exitBtn">THOÁT</button><button class="save" id="saveBtn">GHI LẠI ĐIỂM – NỘP GIÁO VIÊN</button></div><div id="saveStatus" class="status" role="status"></div></section>
+</main>
+<script>
+const BANK = {"mc": [{"lesson": "Bài 16", "q": "Ngôn ngữ lập trình bậc cao Python do ai tạo ra và ra mắt lần đầu vào năm nào?", "opts": ["Bill Gates, năm 1995.", "Guido van Rossum, năm 1991.", "Dennis Ritchie, năm 1972.", "James Gosling, năm 1991."], "ans": "B"}, {"lesson": "Bài 16", "q": "Để máy tính có thể hiểu và thực hiện được chương trình viết bằng ngôn ngữ lập trình bậc cao, chương trình đó cần được chuyển đổi sang ngôn ngữ máy nhờ công cụ nào?", "opts": ["Trình duyệt web.", "Hệ điều hành.", "Chương trình dịch.", "Phần mềm diệt virus."], "ans": "C"}, {"lesson": "Bài 16", "q": "Khi thực hiện lệnh print(\"10 + 7/2 =\", 10 + 7/2) trong Python, kết quả in ra màn hình là gì?", "opts": ["10 + 7/2 = 13", "10 + 7/2 = 13.5", "10 + 7/2 = 10 + 3.5", "Báo lỗi cú pháp vì vừa có chữ vừa có phép tính."], "ans": "B"}, {"lesson": "Bài 17", "q": "Tên biến nào sau đây là hợp lệ trong ngôn ngữ lập trình Python?", "opts": ["_name", "12abc", "My country", "m123&b"], "ans": "A"}, {"lesson": "Bài 17", "q": "Trong các phép toán với dữ liệu kiểu số dưới đây, phép toán nào dùng để lấy thương nguyên của phép chia nguyên?", "opts": ["/", "%", "//", "**"], "ans": "C"}, {"lesson": "Bài 17", "q": "Sau khi thực hiện đoạn lệnh a, b = 2, 3; a, b = a + b, a - b, giá trị của hai biến a và b lần lượt là bao nhiêu?", "opts": ["a = 5, b = 2", "a = 5, b = 3", "a = 5, b = -1", "a = 2, b = -1"], "ans": "C"}, {"lesson": "Bài 18", "q": "Trong Python, khi người dùng nhập một giá trị số từ bàn phím bằng câu lệnh x = input(\"Nhập số: \"), biến x sẽ có kiểu dữ liệu nào?", "opts": ["Kiểu số nguyên (int).", "Kiểu số thực (float).", "Kiểu xâu kí tự (str).", "Kiểu lôgic (bool)."], "ans": "C"}, {"lesson": "Bài 18", "q": "Câu lệnh nào sau đây được dùng để nhận biết kiểu dữ liệu của một biến a trong Python?", "opts": ["int(a)", "type(a)", "str(a)", "input(a)"], "ans": "B"}, {"lesson": "Bài 18", "q": "Trong các câu lệnh chuyển đổi kiểu dữ liệu sau đây, câu lệnh nào không bị báo lỗi khi thực hiện?", "opts": ["int(\"12.0\")", "int(\"12+45\")", "float(\"15.0\")", "float(\"123,5.5\")"], "ans": "C"}, {"lesson": "Bài 19", "q": "Trong Python, biểu thức lôgic chỉ nhận giá trị thuộc kiểu dữ liệu nào sau đây?", "opts": ["int.", "float.", "str.", "bool."], "ans": "D"}, {"lesson": "Bài 19", "q": "Trong Python, kí hiệu phép so sánh \"khác nhau\" giữa hai giá trị số là gì?", "opts": ["<>", "!=", "==", "=/="], "ans": "B"}, {"lesson": "Bài 19", "q": "Biểu thức lôgic nào sau đây diễn đạt đúng điều kiện: \"Số y nằm ngoài đoạn [1; 2]\"?", "opts": ["1 <= y <= 2", "y < 1 and y > 2", "y < 1 or y > 2", "1 < y < 2"], "ans": "C"}], "tf": [{"lesson": "Bài 16", "q": "Trong tiết Tin học 10 đầu tiên làm quen với lập trình, giáo viên giới thiệu ngôn ngữ lập trình bậc cao và Python. Hãy xác định tính đúng/sai của các nhận định sau.", "items": ["Ngôn ngữ lập trình bậc cao có các câu lệnh được viết gần với ngôn ngữ tự nhiên, giúp việc đọc và hiểu chương trình dễ dàng hơn so với ngôn ngữ máy và hợp ngữ.", "Python là ngôn ngữ lập trình có mã nguồn mở, thư viện phong phú và chạy được trên nhiều hệ điều hành khác nhau.", "Máy tính có thể trực tiếp hiểu và thực hiện ngay các câu lệnh Python mà không cần thông qua chương trình dịch sang ngôn ngữ máy.", "Python chỉ chạy được trên máy tính cài hệ điều hành Windows, không thể hoạt động trên điện thoại thông minh hay robot giáo dục."], "ans": [true, true, false, false]}, {"lesson": "Bài 17", "q": "Trong giờ thực hành Tin học 10, bạn An viết chương trình lưu tên môn học, điểm kiểm tra và tính toán giá trị biểu thức bằng Python. Hãy xác định tính đúng/sai của các nhận định sau.", "items": ["Ở hai dòng đầu, biến x được gán giá trị 5 mang kiểu số nguyên và biến y mang kiểu xâu kí tự mà không cần khai báo trước kiểu dữ liệu.", "Tên biến 123a không hợp lệ vì vi phạm quy tắc tên biến không được bắt đầu bằng chữ số.", "Lệnh global = 10 thực hiện thành công vì global là một danh từ tiếng Anh thông thường, không phải từ khóa của Python.", "Nếu thực hiện z = x + y với x = 5 và y = \"Tin học 10\", Python sẽ tự động chuyển 5 thành xâu và cho kết quả '5Tin học 10'."], "ans": [true, true, false, false]}, {"lesson": "Bài 18", "q": "Trong giờ thực hành Tin học 10, bạn An dùng Python để kiểm tra kiểu dữ liệu của các biến sau khi gán và nhập dữ liệu từ bàn phím. Hãy xác định tính đúng/sai của các nhận định sau.", "items": ["Lệnh type(n) trả về <class 'int'> và lệnh type(x) trả về <class 'float'> khi n = 10 và x = 1.8.", "Biến b lưu kết quả của phép so sánh 10 > 3 nên có kiểu dữ liệu lôgic (bool) và mang giá trị True.", "Vì người dùng nhập số 16 từ bàn phím nên lệnh type(tuoi) sẽ trả về kết quả là <class 'int'>.", "Nếu viết tiếp lệnh print(tuoi + 5) sau khi tuoi = input(...), chương trình sẽ tính tổng và in ra màn hình số 21."], "ans": [true, true, false, false]}, {"lesson": "Bài 19", "q": "Trong giờ thực hành Tin học 10, bạn An viết các biểu thức lôgic trong Python với a = 10, b = 2, s = \"Number\". Hãy xác định tính đúng/sai của các nhận định sau.", "items": ["Phép toán or chỉ trả về False khi cả hai biểu thức thành phần đều có giá trị False, nên biểu thức (a > 10) or (b < 3) nhận giá trị True.", "Vì xâu \"Number\" và \"number\" khác nhau ở chữ cái viết hoa/thường nên s == \"number\" cho kết quả False, kéo theo (s == \"number\") and (b >= 2) nhận giá trị False.", "Biểu thức not kq1 sẽ mang giá trị True khi kq1 nhận giá trị True.", "Biểu thức 100 % 4 == 0 có giá trị False vì phép toán == dùng để gán giá trị 0 cho phần dư."], "ans": [true, true, false, false]}]};
+const MC_COUNT=12, TF_COUNT=4, DURATION=35*60;
+// Dán URL Web App Apps Script đã triển khai cho đúng Google Sheet vào dòng dưới.
+const SCRIPT_URL="https://script.google.com/macros/s/AKfycbyyQhJxL9_Iqa3oZK4P_L07PgDTznQK9jnXXmEr83yL9ZdAOnqzBeW9fJH5q7xL6JRH/exec";
+const SHEET_ID="1NveoAuW_LPAPc_1ceAHaCbs9u3Uo0Y7T6woEOjgF8Ug";
+let current=null,secondsLeft=DURATION,clock=null,submitted=false,examStarted=false,startAt=null,finishAt=null,lastResult=null,saved=false;
+const $=id=>document.getElementById(id);
+const shuffle=a=>{const b=[...a];for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]];}return b;};
+function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function enterFullscreen(){const r=document.documentElement;if(r.requestFullscreen)r.requestFullscreen().catch(()=>{});}
+function startExam(){
+ const name=$("studentName").value.trim(),cls=$("studentClass").value.trim();if(!name||!cls){alert("Vui lòng nhập đầy đủ họ tên và lớp.");return;}
+ current={mc:shuffle(BANK.mc).slice(0,MC_COUNT).map(q=>({...q,options:shuffle(q.opts.map((t,i)=>({text:t,correct:"ABCD"[i]===q.ans})))})),tf:shuffle(BANK.tf).slice(0,TF_COUNT)};
+ secondsLeft=DURATION;submitted=false;saved=false;lastResult=null;startAt=new Date();finishAt=null;examStarted=true;
+ $("startPanel").classList.add("hidden");$("resultPanel").classList.add("hidden");$("quizPanel").classList.remove("hidden");$("candidateLabel").textContent=name+" – "+cls;$("saveStatus").classList.remove("show");$("saveBtn").disabled=false;$("saveBtn").textContent="GHI LẠI ĐIỂM – NỘP GIÁO VIÊN";
+ document.body.classList.add("exam-mode");renderQuiz();updateProgress();startClock();enterFullscreen();window.scrollTo(0,0);
+}
+function renderQuiz(){
+ const m=$("mcArea"),t=$("tfArea");m.innerHTML='<h2 class="section">PHẦN I. TRẮC NGHIỆM MỘT ĐÁP ÁN ĐÚNG</h2>';
+ current.mc.forEach((q,i)=>{const box=document.createElement("article");box.className="question";box.innerHTML=`<div class="lesson">${escapeHTML(q.lesson)}</div><div class="qhead">Câu ${i+1}. ${escapeHTML(q.q)}</div>`;
+ q.options.forEach((o,j)=>{const lab=document.createElement("label");lab.className="option";lab.innerHTML=`<input type="radio" name="${q.id||"mc"+i}" value="${j}"><span><b>${"ABCD"[j]}.</b> ${escapeHTML(o.text)}</span>`;box.appendChild(lab);});m.appendChild(box);});
+ t.innerHTML='<h2 class="section">PHẦN II. TRẮC NGHIỆM ĐÚNG / SAI</h2><p class="note">Ở mỗi câu, chọn Đúng hoặc Sai cho từng nhận định a), b), c), d).</p>';
+ current.tf.forEach((q,i)=>{const box=document.createElement("article");box.className="question";box.innerHTML=`<div class="lesson">${escapeHTML(q.lesson)}</div><div class="qhead">Câu ${i+1}. ${escapeHTML(q.q)}</div>`;
+ ["a","b","c","d"].forEach((k,j)=>{const row=document.createElement("div");row.className="tfrow";row.innerHTML=`<div class="tfstatement"><b>${k})</b> ${escapeHTML(q.items[j])}</div><div class="tfchoices"><label><input type="radio" name="tf${i}_${k}" value="true"> Đúng</label><label><input type="radio" name="tf${i}_${k}" value="false"> Sai</label></div>`;box.appendChild(row);});t.appendChild(box);});
+ document.querySelectorAll("#quizPanel input").forEach(el=>el.addEventListener("change",updateProgress));
+}
+function updateProgress(){if(!current)return;let n=0;current.mc.forEach((q,i)=>{if(document.querySelector(`input[name="mc${i}"]:checked`))n++;});current.tf.forEach((q,i)=>["a","b","c","d"].forEach(k=>{if(document.querySelector(`input[name="tf${i}_${k}"]:checked`))n++;}));$("progressText").textContent=`Đã chọn ${n} trên 28 mục trả lời`;}
+function startClock(){clearInterval(clock);updateTimer();clock=setInterval(()=>{secondsLeft--;updateTimer();if(secondsLeft<=0){clearInterval(clock);submitExam("Đã hết thời gian làm bài.");}},1000);}
+function updateTimer(){const mm=String(Math.floor(secondsLeft/60)).padStart(2,"0"),ss=String(secondsLeft%60).padStart(2,"0");$("timer").textContent=mm+":"+ss;$("timer").classList.toggle("warning",secondsLeft<=300);}
+function tfPoints(n){return [0,0.1,0.25,0.5,1][n];}
+function submitExam(reason="Bài làm đã được nộp."){
+ if(submitted||!current)return;submitted=true;examStarted=false;finishAt=new Date();clearInterval(clock);let mcCorrect=0,tfCorrect=0,tfPointsTotal=0;
+ current.mc.forEach((q,i)=>{const x=document.querySelector(`input[name="mc${i}"]:checked`);if(x&&q.options[Number(x.value)].correct)mcCorrect++;});
+ current.tf.forEach((q,i)=>{let n=0;["a","b","c","d"].forEach((k,j)=>{const x=document.querySelector(`input[name="tf${i}_${k}"]:checked`);if(x&&(x.value==="true")===q.ans[j])n++;});tfCorrect+=n===4?1:0;tfPointsTotal+=tfPoints(n);});
+ const mcPoints=mcCorrect*0.5,score=Math.round((mcPoints+tfPointsTotal)*100)/100,elapsed=Math.max(0,Math.floor((finishAt-startAt)/1000));
+ lastResult={mcCorrect,mcPoints,tfCorrect,tfPointsTotal,score,elapsed,reason};
+ $("quizPanel").classList.add("hidden");$("resultPanel").classList.remove("hidden");$("totalScore").textContent=score.toFixed(2).replace(".",",")+"/10 điểm";$("mcScore").textContent=mcCorrect+"/12";$("tfScore").textContent=tfPointsTotal.toFixed(2).replace(".",",")+"/4 điểm";$("elapsed").textContent=formatDuration(elapsed);$("resultMessage").textContent=reason+" Hệ thống đã tự động chấm điểm.";
+ document.body.classList.remove("exam-mode");if(document.fullscreenElement&&document.exitFullscreen)document.exitFullscreen().catch(()=>{});
+}
+function formatDuration(s){return String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0");}
+function newExam(){$("resultPanel").classList.add("hidden");startExam();}
+function exitExam(){clearInterval(clock);examStarted=false;$("resultPanel").classList.add("hidden");$("quizPanel").classList.add("hidden");$("startPanel").classList.remove("hidden");document.body.classList.remove("exam-mode");current=null;}
+async function saveScore(){
+ if(!lastResult||saved)return;
+ if(!SCRIPT_URL.startsWith("https://script.google.com/macros/s/")){showSave("Chưa cấu hình URL Web App Apps Script. Đường link Google Sheets là nơi lưu dữ liệu, không phải địa chỉ nhận dữ liệu trực tiếp. Hãy triển khai Apps Script gắn với bảng tính này rồi dán URL Web App vào biến SCRIPT_URL trong mã HTML.");return;}
+ const payload={name:$("studentName").value.trim(),className:$("studentClass").value.trim(),score:lastResult.score,mcCorrect:lastResult.mcCorrect,mcPoints:lastResult.mcPoints,tfPoints:lastResult.tfPointsTotal,time:formatDuration(lastResult.elapsed),date:finishAt.toISOString(),spreadsheetId:SHEET_ID};
+ $("saveBtn").disabled=true;$("saveBtn").textContent="ĐANG GỬI...";
+ try{await fetch(SCRIPT_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(payload)});
+ saved=true;showSave("Đã gửi yêu cầu ghi điểm đến Google Sheets. Hãy mở bảng tính và kiểm tra dòng dữ liệu mới để xác nhận kết quả đã được ghi.");$("saveBtn").textContent="ĐÃ GỬI YÊU CẦU";
+ }catch(e){showSave("Không gửi được dữ liệu. Hãy kiểm tra kết nối mạng hoặc cấu hình Web App Apps Script.");$("saveBtn").disabled=false;$("saveBtn").textContent="THỬ GỬI LẠI";}
+}
+function showSave(msg){const s=$("saveStatus");s.textContent=msg;s.classList.add("show");}
+$("startBtn").addEventListener("click",startExam);$("submitBtn").addEventListener("click",()=>submitExam("Thí sinh đã chủ động nộp bài."));$("newBtn").addEventListener("click",newExam);$("exitBtn").addEventListener("click",exitExam);$("saveBtn").addEventListener("click",saveScore);
+document.addEventListener("visibilitychange",()=>{if(examStarted&&document.visibilityState==="hidden")submitExam("Phát hiện chuyển tab hoặc đưa cửa sổ kiểm tra xuống nền.");});
+document.addEventListener("fullscreenchange",()=>{if(examStarted&&!document.fullscreenElement)submitExam("Phát hiện thoát chế độ toàn màn hình.");});
+window.addEventListener("blur",()=>{if(examStarted&&!submitted)submitExam("Phát hiện cửa sổ kiểm tra mất tiêu điểm.");});
+window.addEventListener("pagehide",()=>{if(examStarted&&!submitted)submitExam("Trang kiểm tra bị rời khỏi hoặc tải lại.");});
+document.addEventListener("contextmenu",e=>{if(examStarted)e.preventDefault();});
+document.addEventListener("keydown",e=>{if(!examStarted)return;const k=e.key.toLowerCase();if(e.key==="Escape"||(e.altKey&&["tab","f4"].includes(k))||(e.ctrlKey&&["w","r","t"].includes(k))||e.key==="F5"){e.preventDefault();submitExam("Phát hiện thao tác làm gián đoạn bài kiểm tra.");}});
+</script></body></html>

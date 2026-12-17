@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bài tập ôn tập Tin học 10 - Cuối HKI</title>
+<style>
+:root{--blue:#7189ad;--navy:#c4cfdf;--pale:#343b46;--line:#454d59;--text:#e1e5eb;--muted:#aab3c0;--green:#69bd91;--red:#e17b7b}
+*{box-sizing:border-box}body{margin:0;background:#252a31;color:var(--text);font:16px/1.55 Arial,Helvetica,sans-serif}
+header{background:linear-gradient(120deg,#303945,#46566b);color:#fff;padding:30px 18px;text-align:center}
+header h1{margin:0 0 7px;font-size:clamp(23px,4vw,32px)}header p{margin:0;color:#e5efff}
+main{max-width:980px;margin:24px auto;padding:0 15px 45px}
+.panel{background:#30363f;border:1px solid var(--line);border-radius:14px;padding:22px;margin-bottom:18px;box-shadow:0 5px 18px #1737650b}
+.intro{text-align:center;padding:32px 22px}.intro h2{color:#d4dce8;margin-top:0}
+button{border:0;border-radius:9px;padding:12px 20px;font-weight:700;font-size:15px;cursor:pointer}
+.primary{background:var(--blue);color:#fff}.secondary{background:#414a57;color:#e0e6ef}button:disabled{opacity:.55;cursor:not-allowed}
+.rules{display:flex;justify-content:center;gap:18px;flex-wrap:wrap;color:var(--muted);margin:18px 0}
+.hidden{display:none!important}.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;position:sticky;top:0;z-index:5;background:#252a31;padding:10px 0}
+.timer{font-size:20px;font-weight:800;color:#d8e0ec;background:#343b45;border:1px solid var(--line);padding:8px 14px;border-radius:9px}
+.timer.warning{color:var(--red);border-color:#e9b7b1}.progress{color:var(--muted);font-size:14px}
+h2.section{color:#c6d2e2;font-size:21px;margin:25px 0 12px}
+.question{border:1px solid var(--line);border-radius:12px;padding:18px;margin:13px 0;background:#343a44}
+.qhead{font-weight:700;margin-bottom:12px}.lesson{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:#a9bdd9;font-weight:700;margin-bottom:5px}
+.option{display:flex;gap:10px;align-items:flex-start;padding:9px 10px;border-radius:8px;margin:5px 0;cursor:pointer}
+.option:hover{background:#414956}.option input{margin-top:5px;accent-color:#91a9ce;flex:none}
+.tfrow{padding:12px 0;border-top:1px solid #4a525e}.tfrow:first-of-type{border-top:0}.tfstatement{margin-bottom:8px}
+.tfchoices{display:flex;gap:18px}.tfchoices label{display:flex;align-items:center;gap:6px;cursor:pointer}
+.result{text-align:center}.score{font-size:42px;color:var(--blue);font-weight:800;margin:5px 0}
+.stats{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin:18px 0}.stat{background:var(--pale);border:1px solid #48515e;border-radius:10px;padding:12px 18px;min-width:150px}
+.stat strong{display:block;font-size:23px;color:#d5deeb}.actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:20px}
+.review-good{border-left:4px solid var(--green)}.review-bad{border-left:4px solid var(--red)}
+.correct-text{color:var(--green);font-weight:700}.wrong-text{color:var(--red);font-weight:700}
+.note{font-size:13px;color:var(--muted);margin-top:14px}
+@media(max-width:600px){.panel{padding:16px}.question{padding:14px}.topbar{position:static}.tfchoices{gap:14px}}
+</style>
+</head>
+<body>
+<header>
+  <h1>BÀI TẬP ÔN TẬP TIN HỌC 10 – CUỐI HỌC KÌ I</h1>
+  <p>Hệ thống luyện tập trắc nghiệm theo ngân hàng câu hỏi ôn tập</p>
+</header>
+<main>
+  <section id="startPanel" class="panel intro">
+    <h2>Sẵn sàng ôn tập?</h2>
+    <p>Đề gồm <b>12 câu trắc nghiệm một đáp án đúng</b> và <b>4 câu trắc nghiệm đúng/sai</b>.</p>
+    <div class="rules"><span>⏱ Thời gian: <b>25 phút</b></span><span>🔀 Câu hỏi và thứ tự đáp án được trộn ngẫu nhiên</span><span>📊 Tổng cộng: 16 câu</span></div>
+    <button class="primary" id="startBtn">BẮT ĐẦU ÔN TẬP</button>
+    <p class="note">Mỗi lần làm bài, thứ tự câu hỏi và thứ tự đáp án sẽ được trộn ngẫu nhiên.</p>
+  </section>
+  <section id="quizPanel" class="hidden">
+    <div class="topbar">
+      <div><b>Đề ôn tập Tin học 10</b><div class="progress" id="progressText">Đã chọn 0 trên 28 mục trả lời</div></div>
+      <div class="timer" id="timer">25:00</div>
+    </div>
+    <div class="panel" id="mcArea"><h2 class="section">PHẦN I. TRẮC NGHIỆM MỘT ĐÁP ÁN ĐÚNG</h2></div>
+    <div class="panel" id="tfArea"><h2 class="section">PHẦN II. TRẮC NGHIỆM ĐÚNG / SAI</h2><p class="note">Ở mỗi câu, chọn Đúng hoặc Sai cho từng nhận định a), b), c), d).</p></div>
+    <div class="actions"><button class="primary" id="submitBtn">NỘP BÀI</button></div>
+  </section>
+  <section id="resultPanel" class="panel result hidden">
+    <h2 id="resultTitle">KẾT QUẢ ÔN TẬP</h2>
+    <div class="score" id="totalScore">0/16</div>
+    <p id="resultMessage"></p>
+    <div class="stats">
+      <div class="stat"><strong id="mcScore">0/12</strong>Trắc nghiệm một đáp án</div>
+      <div class="stat"><strong id="tfScore">0/4</strong>Câu đúng / sai</div>
+      <div class="stat"><strong id="tfStatements">0/16</strong>Nhận định đúng / sai</div>
+    </div>
+    <p class="note">Một câu đúng/sai được tính đúng khi cả bốn nhận định a), b), c), d) đều được chọn chính xác.</p>
+    <div class="actions">
+      <button class="secondary" id="reviewBtn">XEM LẠI BÀI ĐÃ LÀM</button>
+      <button class="primary" id="newBtn">LÀM ĐỀ MỚI</button>
+    </div>
+  </section>
+  <section id="reviewPanel" class="hidden">
+    <div class="panel"><h2 class="section">XEM LẠI BÀI ĐÃ LÀM</h2><p class="note">Đáp án đúng được đánh dấu màu xanh; lựa chọn chưa chính xác được đánh dấu màu đỏ.</p></div>
+    <div class="panel" id="reviewContent"></div>
+    <div class="actions"><button class="primary" id="newFromReviewBtn">LÀM ĐỀ MỚI</button><button class="secondary" id="backResultBtn">QUAY LẠI KẾT QUẢ</button></div>
+  </section>
+</main>
+<script>
+const BANK = {"mc": [{"lesson": "Bài 12", "q": "Quá trình thiết kế các thông điệp truyền thông bằng hình ảnh, kết hợp hình ảnh, kiểu chữ và ý tưởng để truyền tải thông tin đến người xem gọi là gì?", "opts": ["Thiết kế ảnh.", "Thiết kế quảng cáo.", "Thiết kế ý tưởng.", "Thiết kế đồ họa."], "ans": 3}, {"lesson": "Bài 12", "q": "Trong đồ họa vectơ, hình ảnh được xác định dựa trên yếu tố nào sau đây?", "opts": ["Các đường nét được tính bằng phương trình toán học.", "Tập hợp các điểm ảnh (pixel) có màu riêng.", "Các ô lưới màu cố định theo kích thước màn hình.", "Tỉ lệ nén ảnh mất mát dữ liệu."], "ans": 0}, {"lesson": "Bài 13", "q": "Nếu trên hình vẽ trong Inkscape có sẵn một hình sao 5 cánh nhọn, để các đỉnh ngôi sao trở nên cong (tù) thì em cần thay đổi giá trị tham số nào trên thanh điều khiển thuộc tính?", "opts": ["Corners.", "Rounded.", "Spoke ratio.", "Randomized."], "ans": 1}, {"lesson": "Bài 13", "q": "Để xác định đường viền của một đối tượng đồ họa có dạng nét đứt và điều chỉnh độ dày nét vẽ, em cần chọn trang nào trong hộp thoại Fill and Stroke?", "opts": ["Fill.", "Stroke paint.", "Stroke style.", "Cả A và B."], "ans": 2}, {"lesson": "Bài 15", "q": "Để xuất sản phẩm thiết kế hoàn thiện trong Inkscape ra tệp đồ họa điểm ảnh .png, em sử dụng lệnh nào sau đây?", "opts": ["File / Save.", "File / Export PNG Image.", "Path / Object to Path.", "Objects / Fill and Stroke."], "ans": 1}, {"lesson": "Bài 15", "q": "Trong hộp thoại xuất ảnh PNG của Inkscape, tùy chọn Page trong mục Export area có ý nghĩa gì?", "opts": ["Xuất vùng trang giấy in được đóng khung.", "Chỉ xuất các đối tượng đang được chọn.", "Tự nhập tọa độ bất kỳ để cắt ảnh.", "Xuất toàn bộ các tệp đang mở cùng lúc."], "ans": 0}, {"lesson": "Bài 16", "q": "Ngôn ngữ lập trình bậc cao Python do ai tạo ra và ra mắt lần đầu vào năm nào?", "opts": ["Bill Gates, năm 1995.", "Guido van Rossum, năm 1991.", "Dennis Ritchie, năm 1972.", "James Gosling, năm 1991."], "ans": 1}, {"lesson": "Bài 16", "q": "Khi thực hiện lệnh print(\"10 + 7/2 =\", 10 + 7/2) trong Python, kết quả in ra màn hình là gì?", "opts": ["10 + 7/2 = 13", "10 + 7/2 = 13.5", "10 + 7/2 = 10 + 3.5", "Báo lỗi cú pháp vì vừa có chữ vừa có phép tính."], "ans": 1}, {"lesson": "Bài 17", "q": "Tên biến nào sau đây là hợp lệ trong ngôn ngữ lập trình Python?", "opts": ["_name", "12abc", "My country", "m123&b"], "ans": 0}, {"lesson": "Bài 17", "q": "Trong các phép toán với dữ liệu kiểu số dưới đây, phép toán nào dùng để lấy thương nguyên của phép chia nguyên?", "opts": ["/", "%", "//", "**"], "ans": 2}, {"lesson": "Bài 18", "q": "Trong Python, khi người dùng nhập một giá trị số từ bàn phím bằng câu lệnh x = input(\"Nhập số: \"), biến x sẽ có kiểu dữ liệu nào?", "opts": ["Kiểu số nguyên (int).", "Kiểu số thực (float).", "Kiểu xâu kí tự (str).", "Kiểu lôgic (bool)."], "ans": 2}, {"lesson": "Bài 19", "q": "Trong Python, biểu thức lôgic chỉ nhận giá trị thuộc kiểu dữ liệu nào sau đây?", "opts": ["int.", "float.", "str.", "bool."], "ans": 3}], "tf": [{"lesson": "Bài 16", "q": "Trong tiết Tin học 10 đầu tiên làm quen với lập trình, giáo viên giới thiệu ngôn ngữ máy, hợp ngữ và Python. Xét các nhận định sau:", "items": {"a": "Ngôn ngữ lập trình bậc cao có các câu lệnh gần với ngôn ngữ tự nhiên, giúp việc đọc và hiểu chương trình dễ dàng hơn so với ngôn ngữ máy và hợp ngữ.", "b": "Python là ngôn ngữ lập trình mã nguồn mở, có thư viện phong phú và chạy được trên nhiều hệ điều hành khác nhau.", "c": "Máy tính có thể trực tiếp hiểu và thực hiện ngay các câu lệnh Python mà không cần thông qua chương trình dịch.", "d": "Python chỉ chạy được trên máy tính cài hệ điều hành Windows, không thể hoạt động trên điện thoại thông minh hay robot giáo dục."}, "ans": {"a": true, "b": true, "c": false, "d": false}}, {"lesson": "Bài 17", "q": "Trong giờ thực hành Tin học 10, bạn An thử các lệnh gán trong Python: x = 5; y = \"Tin học 10\"; 123a = x + 1; global = 10. Xét các nhận định sau:", "items": {"a": "Biến x được gán giá trị 5 mang kiểu số nguyên và biến y mang kiểu xâu kí tự mà không cần khai báo trước kiểu dữ liệu.", "b": "Tên biến 123a không hợp lệ vì tên biến không được bắt đầu bằng chữ số.", "c": "Lệnh global = 10 thực hiện thành công vì global không phải từ khóa của Python.", "d": "Lệnh z = x + y sẽ tự động chuyển 5 thành xâu và cho kết quả '5Tin học 10'."}, "ans": {"a": true, "b": true, "c": false, "d": false}}, {"lesson": "Bài 18", "q": "Trong giờ thực hành Tin học 10, bạn An kiểm tra kiểu dữ liệu của các biến với đoạn lệnh: n, x, s = 10, 1.8, \"One\"; b = 10 > 3; tuoi = input(\"Nhập tuổi của bạn: \"). Xét các nhận định sau:", "items": {"a": "Lệnh type(n) trả về kiểu int và lệnh type(x) trả về kiểu float.", "b": "Biến b lưu kết quả phép so sánh 10 > 3 nên có kiểu bool và mang giá trị True.", "c": "Vì người dùng nhập số 16 từ bàn phím nên type(tuoi) sẽ trả về kiểu int.", "d": "Nếu viết tiếp print(tuoi + 5), chương trình sẽ tính tổng và in ra màn hình số 21."}, "ans": {"a": true, "b": true, "c": false, "d": false}}, {"lesson": "Bài 19", "q": "Trong Python, bạn An thực hiện các biểu thức: a, b, s = 10, 2, \"Number\"; kq1 = (a > 10) or (b < 3); kq2 = (s == \"number\") and (b >= 2); kq3 = not kq1. Xét các nhận định sau:", "items": {"a": "Phép toán or chỉ trả về False khi cả hai biểu thức thành phần đều False, nên kq1 nhận giá trị True.", "b": "Xâu \"Number\" và \"number\" khác nhau ở chữ hoa/thường nên s == \"number\" cho kết quả False, kéo theo kq2 nhận giá trị False.", "c": "Biến kq3 là phủ định của kq1 nên sau khi thực hiện lệnh cuối cùng, kq3 mang giá trị True.", "d": "Biểu thức 100 % 4 == 0 có giá trị False vì phép toán == dùng để gán giá trị 0 cho phần dư."}, "ans": {"a": true, "b": true, "c": false, "d": false}}]};
+const MC_COUNT=12, TF_COUNT=4, DURATION=25*60;
+let current=null, secondsLeft=DURATION, clock=null, submitted=false, lastResult=null;
+const $=id=>document.getElementById(id);
+const shuffle=a=>{const b=[...a];for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]];}return b;};
+function getUsed(key){try{return JSON.parse(sessionStorage.getItem(key)||"[]")}catch(e){return []}}
+function setUsed(key,arr){sessionStorage.setItem(key,JSON.stringify(arr))}
+function pickFresh(bank,count,key){
+  const previous=getUsed(key);
+  let available=bank.filter(q=>!previous.includes(q.id));
+  if(available.length<count){setUsed(key,[]);available=bank;}
+  const chosen=shuffle(available).slice(0,count);
+  setUsed(key,chosen.map(q=>q.id));
+  return chosen;
+}
+function startExam(){
+  const m=pickFresh(BANK.mc,MC_COUNT,"tin10_used_mc");
+  const t=pickFresh(BANK.tf,TF_COUNT,"tin10_used_tf");
+  current={
+    mc:m.map((q,i)=>({...q,id:"mc"+i,options:shuffle(q.opts.map((text,j)=>({text,correct:j===q.ans})))})),
+    tf:t.map((q,i)=>({...q,id:"tf"+i}))
+  };
+  secondsLeft=DURATION;submitted=false;lastResult=null;
+  $("startPanel").classList.add("hidden");$("resultPanel").classList.add("hidden");$("reviewPanel").classList.add("hidden");$("quizPanel").classList.remove("hidden");
+  renderQuiz();updateProgress();startClock();window.scrollTo({top:0,behavior:"smooth"});
+}
+function renderQuiz(){
+  const mcArea=$("mcArea"),tfArea=$("tfArea");
+  mcArea.innerHTML='<h2 class="section">PHẦN I. TRẮC NGHIỆM MỘT ĐÁP ÁN ĐÚNG</h2>';
+  current.mc.forEach((q,i)=>{
+    const box=document.createElement("article");box.className="question";
+    box.innerHTML=`<div class="lesson">${escapeHTML(q.lesson)}</div><div class="qhead">Câu ${i+1}. ${escapeHTML(q.q)}</div>`;
+    q.options.forEach((o,j)=>{
+      const lab=document.createElement("label");lab.className="option";
+      lab.innerHTML=`<input type="radio" name="${q.id}" value="${j}"><span><b>${String.fromCharCode(65+j)}.</b> ${escapeHTML(o.text)}</span>`;
+      box.appendChild(lab);
+    });mcArea.appendChild(box);
+  });
+  tfArea.innerHTML='<h2 class="section">PHẦN II. TRẮC NGHIỆM ĐÚNG / SAI</h2><p class="note">Ở mỗi câu, chọn Đúng hoặc Sai cho từng nhận định a), b), c), d).</p>';
+  current.tf.forEach((q,i)=>{
+    const box=document.createElement("article");box.className="question";
+    box.innerHTML=`<div class="lesson">${escapeHTML(q.lesson)}</div><div class="qhead">Câu ${i+1}. ${escapeHTML(q.q)}</div>`;
+    ["a","b","c","d"].forEach(k=>{
+      const row=document.createElement("div");row.className="tfrow";
+      row.innerHTML=`<div class="tfstatement"><b>${k})</b> ${escapeHTML(q.items[k])}</div><div class="tfchoices">
+        <label><input type="radio" name="${q.id}_${k}" value="true"> Đúng</label>
+        <label><input type="radio" name="${q.id}_${k}" value="false"> Sai</label></div>`;
+      box.appendChild(row);
+    });tfArea.appendChild(box);
+  });
+  document.querySelectorAll("#quizPanel input").forEach(el=>el.addEventListener("change",updateProgress));
+}
+function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function updateProgress(){
+  if(!current)return;
+  let n=0;
+  current.mc.forEach(q=>{if(document.querySelector(`input[name="${q.id}"]:checked`))n++;});
+  current.tf.forEach(q=>["a","b","c","d"].forEach(k=>{if(document.querySelector(`input[name="${q.id}_${k}"]:checked`))n++;}));
+  $("progressText").textContent=`Đã chọn ${n} trên 28 mục trả lời`;
+}
+function startClock(){
+  clearInterval(clock);updateTimer();
+  clock=setInterval(()=>{secondsLeft--;updateTimer();if(secondsLeft<=0){clearInterval(clock);submitExam(true);}},1000);
+}
+function updateTimer(){
+  const mm=String(Math.floor(secondsLeft/60)).padStart(2,"0"),ss=String(secondsLeft%60).padStart(2,"0");
+  $("timer").textContent=`${mm}:${ss}`;$("timer").classList.toggle("warning",secondsLeft<=300);
+}
+function submitExam(auto=false){
+  if(submitted)return;
+  submitted=true;clearInterval(clock);
+  let mcCorrect=0,tfCorrect=0,tfStatements=0;
+  const mcAnswers={},tfAnswers={};
+  current.mc.forEach(q=>{
+    const chosen=document.querySelector(`input[name="${q.id}"]:checked`);
+    const index=chosen?Number(chosen.value):-1;mcAnswers[q.id]=index;
+    if(index>=0&&q.options[index].correct)mcCorrect++;
+  });
+  current.tf.forEach(q=>{
+    let all=true;tfAnswers[q.id]={};
+    ["a","b","c","d"].forEach(k=>{
+      const chosen=document.querySelector(`input[name="${q.id}_${k}"]:checked`);
+      const val=chosen?chosen.value==="true":null;tfAnswers[q.id][k]=val;
+      if(val!==null&&val===q.ans[k])tfStatements++;else all=false;
+    });
+    if(all)tfCorrect++;
+  });
+  lastResult={mcAnswers,tfAnswers,mcCorrect,tfCorrect,tfStatements,total:mcCorrect+tfCorrect};
+  $("quizPanel").classList.add("hidden");$("resultPanel").classList.remove("hidden");
+  $("totalScore").textContent=`${lastResult.total}/16`;
+  $("mcScore").textContent=`${mcCorrect}/12`;$("tfScore").textContent=`${tfCorrect}/4`;$("tfStatements").textContent=`${tfStatements}/16`;
+  $("resultMessage").textContent=auto?"Đã hết 25 phút. Hệ thống tự động nộp bài và chấm điểm.":"Bài làm đã được nộp và chấm điểm.";
+  $("resultTitle").textContent="KẾT QUẢ ÔN TẬP";window.scrollTo({top:0,behavior:"smooth"});
+}
+function showReview(){
+  if(!lastResult)return;
+  $("resultPanel").classList.add("hidden");$("reviewPanel").classList.remove("hidden");
+  const root=$("reviewContent");root.innerHTML="";
+  const h=document.createElement("h3");h.textContent="Phần I. Trắc nghiệm một đáp án";root.appendChild(h);
+  current.mc.forEach((q,i)=>{
+    const chosen=lastResult.mcAnswers[q.id],correct=q.options.findIndex(o=>o.correct);
+    const box=document.createElement("article");box.className="question "+(chosen===correct?"review-good":"review-bad");
+    box.innerHTML=`<div class="lesson">${escapeHTML(q.lesson)}</div><b>Câu ${i+1}. ${escapeHTML(q.q)}</b>`;
+    q.options.forEach((o,j)=>{
+      const line=document.createElement("div");
+      line.className=j===correct?"correct-text":(j===chosen?"wrong-text":"");
+      line.textContent=`${String.fromCharCode(65+j)}. ${o.text}${j===correct?"  ✓ Đáp án đúng":(j===chosen?"  ✗ Bạn đã chọn":"")}`;
+      box.appendChild(line);
+    });
+    if(chosen<0){const p=document.createElement("p");p.className="wrong-text";p.textContent="Bạn chưa chọn đáp án.";box.appendChild(p);}
+    root.appendChild(box);
+  });
+  const h2=document.createElement("h3");h2.textContent="Phần II. Trắc nghiệm đúng / sai";root.appendChild(h2);
+  current.tf.forEach((q,i)=>{
+    const box=document.createElement("article");box.className="question";
+    box.innerHTML=`<div class="lesson">${escapeHTML(q.lesson)}</div><b>Câu ${i+1}. ${escapeHTML(q.q)}</b>`;
+    ["a","b","c","d"].forEach(k=>{
+      const chosen=lastResult.tfAnswers[q.id][k],correct=q.ans[k];
+      const p=document.createElement("p");p.className=chosen===correct?"correct-text":"wrong-text";
+      p.textContent=`${k}) ${q.items[k]} — Bạn chọn: ${chosen===null?"Chưa chọn":(chosen?"Đúng":"Sai")}. Đáp án: ${correct?"Đúng":"Sai"}.`;
+      box.appendChild(p);
+    });root.appendChild(box);
+  });
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+function newExam(){$("reviewPanel").classList.add("hidden");$("resultPanel").classList.add("hidden");startExam();}
+$("startBtn").addEventListener("click",startExam);
+$("submitBtn").addEventListener("click",()=>submitExam(false));
+$("reviewBtn").addEventListener("click",showReview);
+$("newBtn").addEventListener("click",newExam);
+$("newFromReviewBtn").addEventListener("click",newExam);
+$("backResultBtn").addEventListener("click",()=>{$("reviewPanel").classList.add("hidden");$("resultPanel").classList.remove("hidden");});
+</script>
+</body>
+</html>
