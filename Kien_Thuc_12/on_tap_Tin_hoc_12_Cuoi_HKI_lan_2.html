@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kiểm tra thử Tin học 12 - Cuối HKI</title>
+<style>
+:root{--blue:#2457a7;--navy:#173765;--pale:#edf4ff;--line:#d9e2f0;--text:#243247;--muted:#65748b;--green:#16834b;--red:#c0392b}
+*{box-sizing:border-box}body{margin:0;background:#f3f6fb;color:var(--text);font:16px/1.55 Arial,Helvetica,sans-serif}
+header{background:linear-gradient(120deg,#173765,#2874c7);color:#fff;padding:30px 18px;text-align:center}
+header h1{margin:0 0 7px;font-size:clamp(23px,4vw,32px)}header p{margin:0;color:#e5efff}
+main{max-width:980px;margin:24px auto;padding:0 15px 45px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px;margin-bottom:18px;box-shadow:0 5px 18px #1737650b}
+.intro{text-align:center;padding:32px 22px}.intro h2{color:var(--navy);margin-top:0}
+button{border:0;border-radius:9px;padding:12px 20px;font-weight:700;font-size:15px;cursor:pointer}
+.primary{background:var(--blue);color:#fff}.secondary{background:#e8eef8;color:var(--navy)}button:disabled{opacity:.55;cursor:not-allowed}
+.rules{display:flex;justify-content:center;gap:18px;flex-wrap:wrap;color:var(--muted);margin:18px 0}
+.hidden{display:none!important}.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;position:sticky;top:0;z-index:5;background:#f3f6fb;padding:10px 0}
+.timer{font-size:20px;font-weight:800;color:var(--navy);background:#fff;border:1px solid var(--line);padding:8px 14px;border-radius:9px}
+.timer.warning{color:var(--red);border-color:#e9b7b1}.progress{color:var(--muted);font-size:14px}
+h2.section{color:var(--navy);font-size:21px;margin:25px 0 12px}
+.question{border:1px solid var(--line);border-radius:12px;padding:18px;margin:13px 0;background:#fff}
+.qhead{font-weight:700;margin-bottom:12px}.lesson{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:#56749d;font-weight:700;margin-bottom:5px}
+.option{display:flex;gap:10px;align-items:flex-start;padding:9px 10px;border-radius:8px;margin:5px 0;cursor:pointer}
+.option:hover{background:#f4f7fc}.option input{margin-top:5px;accent-color:var(--blue);flex:none}
+.tfrow{padding:12px 0;border-top:1px solid #edf0f5}.tfrow:first-of-type{border-top:0}.tfstatement{margin-bottom:8px}
+.tfchoices{display:flex;gap:18px}.tfchoices label{display:flex;align-items:center;gap:6px;cursor:pointer}
+.result{text-align:center}.score{font-size:42px;color:var(--blue);font-weight:800;margin:5px 0}
+.stats{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin:18px 0}.stat{background:var(--pale);border-radius:10px;padding:12px 18px;min-width:150px}
+.stat strong{display:block;font-size:23px;color:var(--navy)}.actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:20px}
+.review-good{border-left:4px solid var(--green)}.review-bad{border-left:4px solid var(--red)}
+.correct-text{color:var(--green);font-weight:700}.wrong-text{color:var(--red);font-weight:700}
+.note{font-size:13px;color:var(--muted);margin-top:14px}
+.context{white-space:pre-wrap;overflow-wrap:anywhere;background:#f7f9fc;border:1px solid #e5ebf4;border-radius:8px;padding:12px;margin:10px 0;font:14px/1.5 Consolas,monospace}
+@media(max-width:600px){.panel{padding:16px}.question{padding:14px}.topbar{position:static}.tfchoices{gap:14px}}
+</style>
+</head>
+<body>
+<header>
+  <h1>KIỂM TRA THỬ TIN HỌC 12 – CUỐI HỌC KÌ I</h1>
+  <p>Hệ thống kiểm tra trắc nghiệm theo ngân hàng câu hỏi ôn tập</p>
+</header>
+<main>
+  <section id="startPanel" class="panel intro">
+    <h2>Sẵn sàng kiểm tra?</h2>
+    <p>Đề gồm <b>20 câu trắc nghiệm một đáp án đúng</b> và <b>4 câu trắc nghiệm đúng/sai</b>.</p>
+    <div class="rules"><span>⏱ Thời gian: <b>35 phút</b></span><span>🔀 Câu hỏi và thứ tự đáp án được trộn ngẫu nhiên</span><span>📊 Tổng số: 24 câu</span></div>
+    <button class="primary" id="startBtn">BẮT ĐẦU KIỂM TRA</button>
+    <p class="note">Mỗi đề mới sẽ ưu tiên chọn những câu chưa xuất hiện ở đề ngay trước đó.</p>
+  </section>
+
+  <section id="quizPanel" class="hidden">
+    <div class="topbar">
+      <div><b>Đề kiểm tra Tin học 12</b><div class="progress" id="progressText">Đã chọn 0 trên 36 mục trả lời</div></div>
+      <div class="timer" id="timer">35:00</div>
+    </div>
+    <div class="panel" id="mcArea"><h2 class="section">PHẦN I. TRẮC NGHIỆM MỘT ĐÁP ÁN ĐÚNG</h2></div>
+    <div class="panel" id="tfArea"><h2 class="section">PHẦN II. TRẮC NGHIỆM ĐÚNG / SAI</h2><p class="note">Ở mỗi câu, chọn Đúng hoặc Sai cho từng nhận định a), b), c), d).</p></div>
+    <div class="actions"><button class="primary" id="submitBtn">NỘP BÀI</button></div>
+  </section>
+
+  <section id="resultPanel" class="panel result hidden">
+    <h2 id="resultTitle">KẾT QUẢ KIỂM TRA</h2>
+    <div class="score" id="totalScore">0/24</div>
+    <p id="resultMessage"></p>
+    <div class="stats">
+      <div class="stat"><strong id="mcScore">0/20</strong>Trắc nghiệm một đáp án</div>
+      <div class="stat"><strong id="tfScore">0/4</strong>Câu đúng / sai</div>
+      <div class="stat"><strong id="tfStatements">0/16</strong>Nhận định đúng / sai</div>
+    </div>
+    <p class="note">Một câu đúng/sai được tính đúng khi cả bốn nhận định a), b), c), d) đều được chọn chính xác.</p>
+    <div class="actions">
+      <button class="secondary" id="reviewBtn">XEM LẠI BÀI ĐÃ LÀM</button>
+      <button class="primary" id="newBtn">LÀM ĐỀ MỚI</button>
+    </div>
+  </section>
+  <section id="reviewPanel" class="hidden">
+    <div class="panel"><h2 class="section">XEM LẠI BÀI ĐÃ LÀM</h2><p class="note">Đáp án đúng được đánh dấu màu xanh; lựa chọn chưa chính xác được đánh dấu màu đỏ.</p></div>
+    <div class="panel" id="reviewContent"></div>
+    <div class="actions"><button class="primary" id="newFromReviewBtn">LÀM ĐỀ MỚI</button><button class="secondary" id="backResultBtn">QUAY LẠI KẾT QUẢ</button></div>
+  </section>
+</main>
+<script>
+const BANK = {"mc": [{"lesson": "BÀI 6", "q": "(NB) Một trong những nhược điểm của giao tiếp trong không gian mạng là gì?", "opts": {"A": "Tính tiện lợi.", "B": "Thiếu tín hiệu phi ngôn ngữ.", "C": "Sử dụng công cụ giao tiếp đa dạng.", "D": "Tiết kiệm thời gian."}, "id": "mc1_bài6", "ans": "B"}, {"lesson": "BÀI 6", "q": "(NB) Khái niệm không gian mạng là gì?", "opts": {"A": "Môi trường truyền thông không dây.", "B": "Môi trường được tạo ra nhờ các mạng máy tính.", "C": "Môi trường giao tiếp thông qua điện thoại.", "D": "Môi trường chỉ dành cho việc chơi game."}, "id": "mc2_bài6", "ans": "B"}, {"lesson": "BÀI 6", "q": "(NB) Khi giao tiếp trong không gian mạng, tại sao nên đọc kĩ bài viết của người khác trước khi đưa ra ý kiến của mình?", "opts": {"A": "Để tránh lỗi chính tả.", "B": "Để hiểu rõ nội dung và tránh hiểu lầm.", "C": "Để làm bài viết của mình dài hơn.", "D": "Để có thể phản đối mạnh mẽ hơn."}, "id": "mc3_bài6", "ans": "B"}, {"lesson": "BÀI 6", "q": "(TH) Tại sao giao tiếp trong không gian mạng có thể khó xây dựng mối quan hệ chặt chẽ?", "opts": {"A": "Vì các công cụ giao tiếp hạn chế.", "B": "Vì thiếu tín hiệu phi ngôn ngữ và cảm xúc.", "C": "Vì chi phí cao.", "D": "Vì dễ bị lộ thông tin cá nhân."}, "id": "mc4_bài6", "ans": "B"}, {"lesson": "BÀI 6", "q": "(VD) Khi gặp tình huống khó xử trong giao tiếp mạng, nên làm gì?", "opts": {"A": "Phớt lờ tình huống.", "B": "Phản ứng ngay lập tức.", "C": "Bình tĩnh và tôn trọng ý kiến người khác.", "D": "Gây tranh cãi để thu hút sự chú ý."}, "id": "mc5_bài6", "ans": "C"}, {"lesson": "BÀI 8", "q": "(Nhận biết) Trong HTML, thuộc tính nào dùng để định dạng màu sắc, phông chữ và cỡ chữ?", "opts": {"A": "class", "B": "style", "C": "href", "D": "src"}, "id": "mc1_bài8", "ans": "B"}, {"lesson": "BÀI 8", "q": "(Nhận biết) Các thẻ nào dùng để tạo tiêu đề trong HTML?", "opts": {"A": "<p> đến <p6>", "B": "<h1> đến <h6>", "C": "<b> đến <b6>", "D": "<div> đến <div6>"}, "id": "mc2_bài8", "ans": "B"}, {"lesson": "BÀI 8", "q": "(Thông hiểu) Cặp thẻ nào nhấn mạnh ý nghĩa của nội dung?", "opts": {"A": "<b> và <i>", "B": "<small> và <del>", "C": "<strong> và <em>", "D": "<sub> và <sup>"}, "id": "mc3_bài8", "ans": "C"}, {"lesson": "BÀI 8", "q": "(Vận dụng) Muốn hiển thị công thức H₂SO₄ đúng chỉ số dưới, dùng mã HTML nào?", "opts": {"A": "H<sup>2</sup>SO<sup>4</sup>", "B": "H<sub>2</sub>SO<sub>4</sub>", "C": "H<b>2</b>SO<b>4</b>", "D": "H<i>2</i>SO<i>4</i>"}, "id": "mc4_bài8", "ans": "B"}, {"lesson": "BÀI 8", "q": "(Vận dụng) Cần định dạng đoạn văn chữ đỏ, phông Arial, cỡ 20px và căn giữa. Mã nào phù hợp?", "opts": {"A": "style=\"color:red; font-family:Arial; font-size:20px; text-align:center\"", "B": "style=\"color:blue; font-family:Arial; font-size:20px; text-align:left\"", "C": "style=\"color:red; font-family:Times; font-size:16px; text-align:right\"", "D": "style=\"color:black; font-family:Arial; font-size:18px; text-align:center\""}, "id": "mc5_bài8", "ans": "A"}, {"lesson": "BÀI 9", "q": "(NB) Khi viết mã HTML để tạo danh sách các công việc cần làm, mỗi công việc được xem là một mục riêng và cần được đặt bên trong cặp thẻ nào?", "opts": {"A": "<li>...</li>", "B": "<ol>...</ol>", "C": "<ul>...</ul>", "D": "<dl>...</dl>"}, "id": "mc1_bài9", "ans": "A"}, {"lesson": "BÀI 9", "q": "(NB) Khi tạo một bảng trên trang web, người thiết kế muốn đặt tên cho bảng để người xem biết nội dung bảng trình bày. Thẻ HTML nào được dùng cho mục đích này?", "opts": {"A": "<tr>", "B": "<caption>", "C": "<th>", "D": "<td>"}, "id": "mc2_bài9", "ans": "B"}, {"lesson": "BÀI 9", "q": "(TH) Một danh sách có thứ tự được khai báo bằng <ol type=\"A\" start=\"3\">. Khi hiển thị, mục đầu tiên của danh sách sẽ được đánh dấu như thế nào?", "opts": {"A": "1.", "B": "C.", "C": "a.", "D": "III."}, "id": "mc3_bài9", "ans": "B"}, {"lesson": "BÀI 9", "q": "(VD) Một trang web cần liệt kê tên bốn thiết bị trong phòng máy, không yêu cầu đánh số thứ tự và muốn kí hiệu đầu dòng là hình vuông. Cách khai báo nào phù hợp?", "opts": {"A": "<ol style=\"list-style-type:square\">...</ol>", "B": "<ul style=\"list-style-type:square\">...</ul>", "C": "<dl style=\"list-style-type:square\">...</dl>", "D": "<table style=\"list-style-type:square\">...</table>"}, "id": "mc4_bài9", "ans": "B"}, {"lesson": "BÀI 9", "q": "(VD) Khi xây dựng trang giới thiệu lịch trực phòng máy, cần trình bày tên ngày và người trực thành hai cột, có hàng tiêu đề và hai hàng dữ liệu. Đoạn mã nào tạo đúng cấu trúc bảng theo yêu cầu?", "opts": {"A": "<table><tr><th>Ngày</th><th>Người trực</th></tr><tr><td>Thứ Hai</td><td>An</td></tr><tr><td>Thứ Ba</td><td>Bình</td></tr></table>", "B": "<ul><li>Ngày – Người trực</li><li>Thứ Hai – An</li><li>Thứ Ba – Bình</li></ul>", "C": "<table><td>Ngày</td><td>Người trực</td><td>Thứ Hai</td><td>An</td><td>Thứ Ba</td><td>Bình</td></table>", "D": "<table><tr><td>Ngày</td></tr><tr><th>Người trực</th></tr><tr><td>Thứ Hai</td></tr><tr><td>An</td></tr></table>"}, "id": "mc5_bài9", "ans": "A"}, {"lesson": "BÀI 10", "q": "(NB) Khi đọc một trang giới thiệu trường học có văn bản, hình ảnh, video và các dòng chữ cho phép chuyển sang trang khác, em đang xem loại tài liệu nào?", "opts": {"A": "Văn bản thuần túy.", "B": "Siêu văn bản.", "C": "Tệp bảng tính.", "D": "Tệp trình chiếu."}, "id": "mc1_bài10", "ans": "B"}, {"lesson": "BÀI 10", "q": "(NB)  Khi tạo một dòng chữ để người xem nháy vào và chuyển tới địa chỉ được chỉ định, thẻ HTML nào được sử dụng để bao quanh nội dung liên kết?", "opts": {"A": "<p>", "B": "<img>", "C": "<a>", "D": "<h1>"}, "id": "mc2_bài10", "ans": "C"}, {"lesson": "BÀI 10", "q": "(TH) Một website có trang chủ và trang giới thiệu được lưu trong cùng thư mục. Khi tạo liên kết từ trang chủ sang trang giới thiệu, vì sao có thể chỉ ghi tên tệp trong thuộc tính href?", "opts": {"A": "Vì hai tệp nằm cùng thư mục.", "B": "Vì liên kết luôn dùng URL tuyệt đối.", "C": "Vì trình duyệt tự tìm mọi tệp.", "D": "Vì thuộc tính id thay thế đường dẫn."}, "id": "mc3_bài10", "ans": "A"}, {"lesson": "BÀI 10", "q": "(VD) Trong cấu trúc website, tệp trang hiện tại nằm trong thư mục BaiHoc, còn tệp can_xem.html nằm ở thư mục cha. Đường dẫn tương đối nào cần ghi vào href?", "opts": {"A": "href=\"BaiHoc/can_xem.html\"", "B": "href=\"../can_xem.html\"", "C": "href=\"./BaiHoc/can_xem.html\"", "D": "href=\"https://can_xem.html\""}, "id": "mc4_bài10", "ans": "B"}, {"lesson": "BÀI 10", "q": "(VD) Một nhóm học sinh kiểm tra website và phát hiện liên kết từ trangchu.html không mở được trang gioithieu.html, dù hai tệp được lưu cùng thư mục. Đoạn mã nào sửa đúng lỗi đường dẫn và giữ nguyên nội dung hiển thị?", "opts": {"A": "<a href=\"gioithieu.html\">Giới thiệu</a>", "B": "<a src=\"gioithieu.html\">Giới thiệu</a>", "C": "<img href=\"gioithieu.html\">Giới thiệu</img>", "D": "<a id=\"gioithieu.html\">Giới thiệu</a>"}, "id": "mc5_bài10", "ans": "A"}, {"lesson": "BÀI 11", "q": "(NB) Khi xây dựng trang web giới thiệu lớp học, em cần chèn một tệp ảnh có sẵn trong thư mục images. Thẻ HTML nào được dùng để đưa hình ảnh vào nội dung trang web?", "opts": {"A": "<video>", "B": "<img>", "C": "<audio>", "D": "<iframe>"}, "id": "mc1_bài11", "ans": "B"}, {"lesson": "BÀI 11", "q": "(NB) Khi chuẩn bị một đoạn phim giới thiệu hoạt động ngoại khóa để chèn vào trang web, em cần chọn định dạng tệp video phổ biến được trình duyệt hỗ trợ. Định dạng nào sau đây phù hợp?", "opts": {"A": "MP3.", "B": "WAV.", "C": "WebM .", "D": "OGG."}, "id": "mc2_bài11", "ans": "C"}, {"lesson": "BÀI 11", "q": "(TH) Một bạn muốn chèn tệp nhạc MP3 vào trang web và dự định đặt thêm width, height, poster cho thẻ dùng để phát nhạc. Nhận xét nào mô tả đúng đặc điểm của thẻ <audio>?", "opts": {"A": "Có width và height như video.", "B": "Có poster để hiện ảnh đại diện.", "C": "Không có width, height và poster.", "D": "Chỉ dùng được với tệp WAV."}, "id": "mc3_bài11", "ans": "C"}, {"lesson": "BÀI 11", "q": "(VD)Ảnh gốc có kích thước 720 × 450 pixel. Khi chèn ảnh, em chỉ đặt width=\"600\" trong thẻ <img> và không khai báo height. Trình duyệt sẽ hiển thị ảnh với kích thước nào nếu giữ nguyên tỉ lệ ảnh?", "opts": {"A": "600 × 450 pixel.", "B": "600 × 375 pixel.", "C": "720 × 600 pixel.", "D": "375 × 600 pixel."}, "id": "mc4_bài11", "ans": "B"}, {"lesson": "BÀI 11", "q": "(VD) Khi tạo trang web có video, để video có thể phát trên nhiều trình duyệt hỗ trợ các định dạng khác nhau, người thiết kế cần viết mã HTML như thế nào để trình duyệt có thể lựa chọn tệp video phù hợp?", "opts": {"A": "Đặt nhiều thuộc tính poster trong một thẻ <video>", "B": "Đặt các thẻ <source> bên trong cặp thẻ <video>", "C": "Đặt thẻ <img> bên trong thẻ <audio>", "D": "Dùng thuộc tính alt thay cho src"}, "id": "mc5_bài11", "ans": "B"}, {"lesson": "BÀI 12", "q": "(NB) Khi tạo biểu mẫu đăng kí trên website, người thiết kế cần khai báo nơi tiếp nhận và xử lí dữ liệu sau khi người dùng nhấn nút gửi. Thuộc tính nào của thẻ <form> dùng để chỉ định địa chỉ xử lí đó?", "opts": {"A": "method", "B": "action", "C": "name", "D": "type"}, "id": "mc1_bài12", "ans": "B"}, {"lesson": "BÀI 12", "q": "Trong biểu mẫu đăng nhập, trường mật khẩu cần hiển thị các kí tự đã nhập dưới dạng kí hiệu che thay vì hiện nguyên văn. Kiểu giá trị nào của thuộc tính type đáp ứng yêu cầu này?", "opts": {"A": "text", "B": "date", "C": "password", "D": "email"}, "id": "mc2_bài12", "ans": "C"}, {"lesson": "BÀI 12", "q": "Một biểu mẫu khảo sát hỏi người dùng về sở thích và cho phép đánh dấu nhiều mục như đọc sách, nghe nhạc, chơi thể thao. Vì sao nên dùng các ô checkbox cho nhóm câu hỏi này?", "opts": {"A": "Cho phép chọn nhiều mục", "B": "Chỉ cho phép chọn một mục", "C": "Tạo vùng nhập nhiều dòng", "D": "Tạo danh sách thả xuống"}, "id": "mc3_bài12", "ans": "A"}, {"lesson": "BÀI 12", "q": "Khi tạo biểu mẫu đăng kí, em muốn người dùng chọn ngày sinh bằng bộ chọn ngày có sẵn của trình duyệt thay vì tự gõ ngày tháng. Đoạn mã nào tạo trường nhập phù hợp?", "opts": {"A": "<input type=\"text\">", "B": "<input type=\"date\">", "C": "<input type=\"radio\">", "D": "<textarea></textarea>"}, "id": "mc4_bài12", "ans": "B"}, {"lesson": "BÀI 12", "q": "Một biểu mẫu yêu cầu người dùng chọn đúng một hình thức liên hệ trong ba phương án: email, điện thoại hoặc thư giấy. Để trình duyệt hiểu ba lựa chọn thuộc cùng một nhóm và chỉ chọn một phương án, cách viết nào phù hợp?", "opts": {"A": "Ba input radio có cùng name", "B": "Ba input checkbox có cùng id", "C": "Ba textarea có cùng name", "D": "Ba input text có cùng value"}, "id": "mc5_bài12", "ans": "A"}, {"lesson": "BÀI 13", "q": "(NB) Khi thiết kế trang web, người làm web sử dụng một ngôn ngữ riêng để định dạng màu sắc, phông chữ và bố cục cho các phần tử HTML. Tên đầy đủ của CSS là gì?", "opts": {"A": "Computer Style System.", "B": "Cascading Style Sheets.", "C": "Creative Sheet Style.", "D": "Color System Sheets."}, "id": "mc1_bài13", "ans": "B"}, {"lesson": "BÀI 13", "q": "(NB) Trong quá trình xây dựng trang web, HTML và CSS đảm nhiệm hai nhiệm vụ khác nhau để tạo nên trang hoàn chỉnh. CSS chủ yếu đảm nhiệm công việc nào?", "opts": {"A": "Tạo cấu trúc nội dung.", "B": "Lưu trữ dữ liệu.", "C": "Trình bày hình thức.", "D": "Xử lí biểu mẫu."}, "id": "mc2_bài13", "ans": "C"}, {"lesson": "BÀI 13", "q": "(TH) Một trang web có nhiều đoạn văn cần cùng kiểu chữ và màu sắc. Người thiết kế tạo một mẫu CSS áp dụng cho tất cả các thẻ p thay vì định dạng từng đoạn riêng lẻ. Cách làm này có lợi ích gì?", "opts": {"A": "Giảm lặp lại định dạng.", "B": "Thay thế mã HTML.", "C": "Tự động tạo nội dung.", "D": "Loại bỏ cấu trúc trang."}, "id": "mc3_bài13", "ans": "A"}, {"lesson": "BÀI 13", "q": "(VD) Em cần tạo định dạng chữ màu xanh cho tất cả tiêu đề cấp một trên trang web. Mẫu CSS nào dưới đây viết đúng cú pháp?", "opts": {"A": "h1 {color: blue;}", "B": "h1 (color: blue;)", "C": "h1 {color = blue;}", "D": "h1 <color: blue;>"}, "id": "mc4_bài13", "ans": "A"}, {"lesson": "BÀI 13", "q": "(VD) Một website có nhiều trang HTML cần dùng chung kiểu trình bày. Khi muốn đổi màu tiêu đề trên toàn bộ website mà không sửa từng trang, em nên tổ chức CSS như thế nào?", "opts": {"A": "Ghi style riêng từng tiêu đề.", "B": "Dùng một tệp CSS ngoài liên kết tới các trang.", "C": "Chèn màu vào nội dung văn bản.", "D": "Tạo một tệp HTML cho mỗi màu."}, "id": "mc5_bài13", "ans": "B"}], "tf": [{"lesson": "BÀI 6", "q": "Câu 6. Trong quá trình tham gia các hoạt động giao tiếp trên không gian mạng như trao đổi thông tin qua mạng xã hội, diễn đàn trực tuyến, thư điện tử và các ứng dụng nhắn tin, mỗi người cần chú ý đến ngôn từ và cách diễn đạt của mình. Do giao tiếp trực tuyến thường thiếu các biểu hiện cảm xúc trực tiếp như nét mặt, cử chỉ và giọng nói nên lời nói, câu chữ đôi khi có thể gây hiểu lầm hoặc làm tổn thương người khác. Một học sinh nhận định rằng việc sử dụng ngôn từ phù hợp không chỉ thể hiện văn hóa giao tiếp mà còn góp phần xây dựng môi trường mạng an toàn, lành mạnh và nhân văn sau là Đúng hay Sai:", "items": {"a": "(NB) Cẩn trọng với ngôn từ khi giao tiếp trong không gian mạng là một biểu hiện của ứng xử lịch sự và văn minh.", "b": "(TH) Sử dụng những từ ngữ khiếm nhã, xúc phạm người khác khi không đồng tình với ý kiến của họ là cách thể hiện chính kiến cá nhân trong giao tiếp trực tuyến.", "c": "(VD) Khi tham gia thảo luận trên mạng xã hội, nếu không đồng ý với ý kiến của một người, em nên bình tĩnh trao đổi, sử dụng ngôn từ phù hợp và tôn trọng quan điểm của họ.", "d": "(VD) Khi phát hiện một bình luận có nội dung xúc phạm bạn học, em nên chia sẻ bình luận đó lên các nhóm khác để nhiều người biết và cùng đưa ra ý kiến phê phán người viết."}, "id": "tf1", "ans": {"a": true, "b": false, "c": true, "d": false}}, {"lesson": "BÀI 8", "q": "Câu 6. Một học sinh đang xây dựng trang web giới thiệu hoạt động của Câu lạc bộ Tin học. Để nội dung dễ đọc và làm nổi bật những thông tin quan trọng, học sinh sử dụng các thẻ HTML để định dạng tiêu đề, đoạn văn, ngắt dòng, tạo đường kẻ ngang và thay đổi cách hiển thị một số cụm từ. Sau khi viết mã, học sinh thu được đoạn mã sau: <h2 style=\"color:navy\">THÔNG BÁO</h2>\n<p>\n  Buổi sinh hoạt <strong>Câu lạc bộ Tin học</strong>\n  tổ chức vào <em>thứ Sáu</em>.<br>\n  Địa điểm:\n  <span style=\"font-size:18px; color:blue\"> Phòng máy số 2  </span>\n</p>\n<hr>\n<div>\n  Thông tin cũ: <del>Phòng máy số 1</del>\n</div> Dựa vào đoạn mã HTML trên, hãy xác định các nhận định sau là Đúng hay Sai:", "items": {"a": "(Nhận biết) Trong thẻ <h2>, thuộc tính style được sử dụng để thiết lập màu chữ cho tiêu đề.", "b": "(Thông hiểu) Thẻ <br> trong đoạn mã có tác dụng kết thúc đoạn văn và tạo một đoạn văn mới.", "c": "(Vận dụng) Nếu muốn cụm từ “Phòng máy số 2” hiển thị màu đỏ nhưng vẫn giữ cỡ chữ 18px, có thể bổ sung color:red; vào thuộc tính style của thẻ <span>.", "d": "(Vận dụng) Nếu thay thẻ <span> bằng thẻ <div> mà không thay đổi cấu trúc còn lại, cụm từ “Phòng máy số 2” vẫn được hiển thị cùng dòng với nội dung “Địa điểm:”."}, "id": "tf2", "ans": {"a": true, "b": false, "c": true, "d": false}}, {"lesson": "BÀI 9", "q": "Một lớp thiết kế bảng phân công trực nhật. Đoạn mã HTML dưới đây sử dụng thuộc tính gộp ô để trình bày thông tin: <table border=\"1\">\n  <tr>\n    <th rowspan=\"2\">Ngày</th>\n    <th colspan=\"2\">Nhiệm vụ</th>\n  </tr>\n  <tr>\n    <th>Quét lớp</th>\n    <th>Tưới cây</th>\n  </tr>\n  <tr>\n    <td>Thứ Hai</td>\n    <td>An</td>\n    <td>Bình</td>\n  </tr>\n</table>", "items": {"a": "(NB) Thẻ <tr> trong đoạn mã được dùng để tạo một hàng của bảng.", "b": "(TH) Thuộc tính rowspan=\"2\" ở ô “Ngày” cho biết ô này được gộp theo chiều dọc qua hai hàng.", "c": "(VD) Nếu muốn tiêu đề “Nhiệm vụ” trải rộng trên hai cột, có thể dùng colspan=\"2\" cho ô tiêu đề đó.", "d": "(VD) Khi giữ rowspan=\"2\" ở ô “Ngày”, hàng thứ hai vẫn phải thêm một ô <th> trống ở vị trí cột “Ngày” để đủ số cột."}, "id": "tf3", "ans": {"a": true, "b": true, "c": true, "d": false}}, {"lesson": "BÀI 10", "q": "Quan sát đoạn mã HTML tạo liên kết bằng hình ảnh và liên kết tới một vị trí trong trang: <a href=\"clb.html\">\n  <img src=\"images/logo.png\" alt=\"Logo câu lạc bộ\">\n</a>\n\n<h2 id=\"lich\">Lịch hoạt động</h2>\n<a href=\"#lich\">Xem lịch hoạt động</a>", "items": {"a": "(NB) Thuộc tính src trong thẻ <img> chỉ đường dẫn đến tệp hình ảnh cần hiển thị.", "b": "(TH) Khi đặt thẻ <img> bên trong thẻ <a>, địa chỉ trong thuộc tính src của thẻ <img> sẽ là trang web được mở khi nháy vào hình ảnh.", "c": "(VD) Với phần tử có id=\"lich\", liên kết href=\"#lich\" sẽ dẫn người dùng tới vị trí phần tử đó trong cùng trang.", "d": "(VD) Nếu đổi id=\"lich\" thành id=\"lich_moi\" nhưng giữ nguyên href=\"#lich\", liên kết vẫn tự động chuyển đến tiêu đề “Lịch hoạt động”."}, "id": "tf4", "ans": {"a": true, "b": false, "c": true, "d": false}}, {"lesson": "BÀI 11", "q": "Câu 6. Cho đoạn mã HTML sau: <video src=\"gioithieu.mp4\" controls poster=\"anhbia.jpg\"></video>\n<a href=\"thethao.html\" target=\"khung\">Câu lạc bộ thể thao</a>\n<iframe name=\"noidung\" width=\"600\" height=\"400\"></iframe> Dựa vào đoạn mã trên, hãy xác định mỗi nhận định sau là Đúng hay Sai:", "items": {"a": "(NB) Thuộc tính src của thẻ <video> dùng để khai báo chiều rộng khung video.", "b": "(TH) Thuộc tính poster chỉ đường dẫn đến ảnh hiển thị trước khi video chạy.", "c": "(VD) Khi nháy liên kết “Câu lạc bộ thể thao”, trang thethao.html sẽ mở bên trong iframe có name=\"noidung\".", "d": "(VD) Nếu đổi target=\"khung\" thành target=\"noidung\", trang thethao.html sẽ được mở trong iframe đã khai báo."}, "id": "tf5", "ans": {"a": false, "b": true, "c": false, "d": true}}, {"lesson": "BÀI 12", "q": "Câu 6. Cho đoạn mã HTML sau: <form action=\"gui.php\" method=\"post\">\n  <fieldset>\n    <legend>Thông tin cá nhân</legend>\n    <label for=\"lop\">Lớp:</label>\n    <input type=\"text\" id=\"lop\" name=\"lop\">\n\n    <input type=\"radio\" name=\"gioitinh\" value=\"nam\"> Nam\n    <input type=\"radio\" name=\"gioitinh\" value=\"nu\"> Nữ\n\n    <input type=\"checkbox\" name=\"sothich\" value=\"docsach\"> Đọc sách\n    <textarea name=\"ghichu\" rows=\"3\" cols=\"30\"></textarea>\n  </fieldset>\n</form> Dựa vào đoạn mã, hãy xác định mỗi nhận định sau là Đúng hay Sai:", "items": {"a": "(NB) Thẻ <textarea> trong đoạn mã tạo một trường nhập văn bản chỉ có một dòng.", "b": "(TH) Hai nút radio có cùng name=\"gioitinh\" được đặt trong một nhóm lựa chọn.", "c": "(VD) Người dùng có thể chọn đồng thời cả hai phương án Nam và Nữ trong nhóm radio trên.", "d": "(VD) Nhãn “Lớp:” được liên kết với ô nhập có id=\"lop\" thông qua thuộc tính for."}, "id": "tf6", "ans": {"a": false, "b": true, "c": false, "d": true}}, {"lesson": "BÀI 13", "q": "Câu 6. Một trường học xây dựng website gồm nhiều trang như trang chủ, giới thiệu, tin tức và hoạt động. Để các trang có cách trình bày thống nhất, nhóm thiết kế sử dụng CSS để định dạng màu nền, phông chữ, màu chữ và khoảng cách giữa các thành phần. Khi nhà trường muốn thay đổi giao diện, nhóm có thể điều chỉnh các mẫu định dạng CSS mà không cần sửa lại nội dung của từng trang HTML. Dựa vào tình huống trên và kiến thức đã học về vai trò của CSS, hãy xác định mỗi nhận định sau là Đúng hay Sai:", "items": {"a": "(NB) CSS giúp tách phần trình bày khỏi nội dung HTML.", "b": "(NB) CSS đảm nhiệm việc xác định nội dung và cấu trúc của trang web.", "c": "(VD) Khi đổi màu nền bằng CSS, người thiết kế bắt buộc phải viết lại nội dung HTML.", "d": "(VD) Dùng chung một tệp CSS cho nhiều trang giúp website trình bày thống nhất và dễ bảo trì."}, "id": "tf7", "ans": {"a": true, "b": false, "c": false, "d": true}}]};
+const MC_COUNT=20, TF_COUNT=4, DURATION=35*60;
+let current=null, secondsLeft=DURATION, clock=null, submitted=false, lastResult=null;
+const $=id=>document.getElementById(id);
+const shuffle=a=>{const b=[...a];for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]];}return b;};
+function getUsed(key){try{return JSON.parse(localStorage.getItem(key)||"[]")}catch(e){return []}}
+function setUsed(key,arr){try{localStorage.setItem(key,JSON.stringify(arr))}catch(e){}}
+function pickFresh(bank,count,key){
+  const previous=getUsed(key);
+  let available=bank.filter(q=>!previous.includes(q.id));
+  if(available.length<count) available=bank;
+  const chosen=shuffle(available).slice(0,count);
+  setUsed(key,chosen.map(q=>q.id));
+  return chosen;
+}
+function startExam(){
+  const m=pickFresh(BANK.mc,MC_COUNT,"tin12_used_mc");
+  const t=pickFresh(BANK.tf,TF_COUNT,"tin12_used_tf");
+  current={
+    mc:m.map(q=>({...q,options:shuffle(Object.entries(q.opts).map(([letter,text])=>({letter,text,correct:letter===q.ans})))})),
+    tf:t.map(q=>({...q}))
+  };
+  secondsLeft=DURATION;submitted=false;lastResult=null;
+  $("startPanel").classList.add("hidden");$("resultPanel").classList.add("hidden");$("reviewPanel").classList.add("hidden");$("quizPanel").classList.remove("hidden");
+  renderQuiz();updateProgress();startClock();
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+function renderQuiz(){
+  const mcArea=$("mcArea"),tfArea=$("tfArea");
+  mcArea.innerHTML='<h2 class="section">PHẦN I. TRẮC NGHIỆM MỘT ĐÁP ÁN ĐÚNG</h2>';
+  current.mc.forEach((q,i)=>{
+    const box=document.createElement("article");box.className="question";
+    box.innerHTML=`<div class="lesson">${escapeHTML(q.lesson)}</div><div class="qhead">Câu ${i+1}. ${escapeHTML(q.q)}</div>`;
+    q.options.forEach((o,j)=>{
+      const lab=document.createElement("label");lab.className="option";
+      lab.innerHTML=`<input type="radio" name="${q.id}" value="${j}"><span><b>${String.fromCharCode(65+j)}.</b> ${escapeHTML(o.text)}</span>`;
+      box.appendChild(lab);
+    });mcArea.appendChild(box);
+  });
+  tfArea.innerHTML='<h2 class="section">PHẦN II. TRẮC NGHIỆM ĐÚNG / SAI</h2><p class="note">Ở mỗi câu, chọn Đúng hoặc Sai cho từng nhận định a), b), c), d).</p>';
+  current.tf.forEach((q,i)=>{
+    const box=document.createElement("article");box.className="question";
+    box.innerHTML=`<div class="lesson">${escapeHTML(q.lesson)}</div><div class="qhead">Câu ${i+1}. ${escapeHTML(q.q)}</div>`;
+    if(q.context) { const ctx=document.createElement("div");ctx.className="context";ctx.textContent=q.context;box.appendChild(ctx); }
+    ["a","b","c","d"].forEach(k=>{
+      const row=document.createElement("div");row.className="tfrow";
+      row.innerHTML=`<div class="tfstatement"><b>${k})</b> ${escapeHTML(q.items[k])}</div><div class="tfchoices">
+        <label><input type="radio" name="${q.id}_${k}" value="true"> Đúng</label>
+        <label><input type="radio" name="${q.id}_${k}" value="false"> Sai</label></div>`;
+      box.appendChild(row);
+    });tfArea.appendChild(box);
+  });
+  document.querySelectorAll("#quizPanel input").forEach(el=>el.addEventListener("change",updateProgress));
+}
+function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function updateProgress(){
+  if(!current)return;
+  let n=0;
+  current.mc.forEach(q=>{if(document.querySelector(`input[name="${q.id}"]:checked`))n++;});
+  current.tf.forEach(q=>["a","b","c","d"].forEach(k=>{if(document.querySelector(`input[name="${q.id}_${k}"]:checked`))n++;}));
+  $("progressText").textContent=`Đã chọn ${n} trên 36 mục trả lời`;
+}
+function startClock(){
+  clearInterval(clock);updateTimer();
+  clock=setInterval(()=>{secondsLeft--;updateTimer();if(secondsLeft<=0){clearInterval(clock);submitExam(true);}},1000);
+}
+function updateTimer(){
+  const mm=String(Math.floor(secondsLeft/60)).padStart(2,"0"),ss=String(secondsLeft%60).padStart(2,"0");
+  $("timer").textContent=`${mm}:${ss}`;$("timer").classList.toggle("warning",secondsLeft<=300);
+}
+function submitExam(auto=false){
+  if(submitted)return;
+  submitted=true;clearInterval(clock);
+  let mcCorrect=0,tfCorrect=0,tfStatements=0;
+  const mcAnswers={},tfAnswers={};
+  current.mc.forEach(q=>{
+    const chosen=document.querySelector(`input[name="${q.id}"]:checked`);
+    const index=chosen?Number(chosen.value):-1;mcAnswers[q.id]=index;
+    if(index>=0&&q.options[index].correct)mcCorrect++;
+  });
+  current.tf.forEach(q=>{
+    let all=true;tfAnswers[q.id]={};
+    ["a","b","c","d"].forEach(k=>{
+      const chosen=document.querySelector(`input[name="${q.id}_${k}"]:checked`);
+      const val=chosen?chosen.value==="true":null;tfAnswers[q.id][k]=val;
+      if(val!==null&&val===q.ans[k])tfStatements++;else all=false;
+    });
+    if(all)tfCorrect++;
+  });
+  lastResult={mcAnswers,tfAnswers,mcCorrect,tfCorrect,tfStatements,total:mcCorrect+tfCorrect};
+  $("quizPanel").classList.add("hidden");$("resultPanel").classList.remove("hidden");
+  $("totalScore").textContent=`${lastResult.total}/24`;
+  $("mcScore").textContent=`${mcCorrect}/20`;$("tfScore").textContent=`${tfCorrect}/4`;$("tfStatements").textContent=`${tfStatements}/16`;
+  $("resultMessage").textContent=auto?"Đã hết 35 phút. Hệ thống tự động nộp bài và chấm điểm.":"Bài làm đã được nộp và chấm điểm.";
+  $("resultTitle").textContent="KẾT QUẢ KIỂM TRA";
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+function showReview(){
+  if(!lastResult)return;
+  $("resultPanel").classList.add("hidden");$("reviewPanel").classList.remove("hidden");
+  const root=$("reviewContent");root.innerHTML="";
+  const h=document.createElement("h3");h.textContent="Phần I. Trắc nghiệm một đáp án";root.appendChild(h);
+  current.mc.forEach((q,i)=>{
+    const chosen=lastResult.mcAnswers[q.id], correct=q.options.findIndex(o=>o.correct);
+    const box=document.createElement("article");box.className="question "+(chosen===correct?"review-good":"review-bad");
+    box.innerHTML=`<div class="lesson">${escapeHTML(q.lesson)}</div><b>Câu ${i+1}. ${escapeHTML(q.q)}</b>`;
+    q.options.forEach((o,j)=>{
+      const line=document.createElement("div");
+      line.className=j===correct?"correct-text":(j===chosen?"wrong-text":"");
+      line.textContent=`${String.fromCharCode(65+j)}. ${o.text}${j===correct?"  ✓ Đáp án đúng":(j===chosen?"  ✗ Bạn đã chọn":"")}`;
+      box.appendChild(line);
+    });
+    if(chosen<0){const p=document.createElement("p");p.className="wrong-text";p.textContent="Bạn chưa chọn đáp án.";box.appendChild(p);}
+    root.appendChild(box);
+  });
+  const h2=document.createElement("h3");h2.textContent="Phần II. Trắc nghiệm đúng / sai";root.appendChild(h2);
+  current.tf.forEach((q,i)=>{
+    const box=document.createElement("article");box.className="question";
+    box.innerHTML=`<div class="lesson">${escapeHTML(q.lesson)}</div><b>Câu ${i+1}. ${escapeHTML(q.q)}</b>`;
+    ["a","b","c","d"].forEach(k=>{
+      const chosen=lastResult.tfAnswers[q.id][k],correct=q.ans[k];
+      const p=document.createElement("p");p.className=chosen===correct?"correct-text":"wrong-text";
+      p.textContent=`${k}) ${q.items[k]} — Bạn chọn: ${chosen===null?"Chưa chọn":(chosen?"Đúng":"Sai")}. Đáp án: ${correct?"Đúng":"Sai"}.`;
+      box.appendChild(p);
+    });root.appendChild(box);
+  });
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+function newExam(){$("reviewPanel").classList.add("hidden");$("resultPanel").classList.add("hidden");startExam();}
+$("startBtn").addEventListener("click",startExam);
+$("submitBtn").addEventListener("click",()=>submitExam(false));
+$("reviewBtn").addEventListener("click",showReview);
+$("newBtn").addEventListener("click",newExam);
+$("newFromReviewBtn").addEventListener("click",newExam);
+$("backResultBtn").addEventListener("click",()=>{$("reviewPanel").classList.add("hidden");$("resultPanel").classList.remove("hidden");});
+</script>
+</body>
+</html>

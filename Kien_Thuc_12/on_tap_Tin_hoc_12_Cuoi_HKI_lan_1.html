@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Bài tập ôn tập Tin học 12 - đề ngẫu nhiên 20 câu trắc nghiệm và 4 câu đúng sai.">
+<title>Bài tập ôn tập - Tin học 12</title>
+<style>
+:root{
+  --green:#397b5b;--green-dark:#286044;--green-light:#eaf4ed;
+  --green-pale:#f5faf6;--text:#26382e;--muted:#66766c;--border:#d9e7dd;
+  --white:#fff;--warning:#a65d16;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#f3f8f4;color:var(--text);font:16px/1.6 Arial,Helvetica,sans-serif}
+header{padding:38px 18px;text-align:center;color:#fff;background:linear-gradient(125deg,#347653,#79ad8d)}
+header h1{margin:0;font-size:clamp(27px,4vw,38px);letter-spacing:.3px}
+header p{margin:8px 0 0;font-size:16px}
+.container{width:min(960px,94%);margin:26px auto 36px}
+.panel{background:var(--white);border:1px solid var(--border);border-radius:16px;padding:clamp(18px,3vw,28px);box-shadow:0 5px 18px rgba(38,85,55,.06)}
+#quiz,#result{display:none}
+.intro{text-align:center;padding:38px 22px}
+.intro h2,.result-title{margin:0 0 8px;color:var(--green-dark)}
+.intro p{margin:8px 0}
+.summary{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:22px 0}
+.pill{padding:7px 13px;border-radius:30px;background:var(--green-light);color:var(--green-dark);font-weight:700;font-size:14px}
+button{border:0;border-radius:10px;padding:13px 22px;background:var(--green);color:white;font-size:16px;font-weight:700;cursor:pointer;transition:background .15s,transform .15s}
+button:hover{background:var(--green-dark);transform:translateY(-1px)}
+button:focus-visible,input:focus-visible{outline:3px solid #a8d4b7;outline-offset:2px}
+button:disabled{opacity:.55;cursor:not-allowed;transform:none}
+.subnote{color:var(--muted);font-size:14px}
+.toolbar{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:-2px 0 20px;padding:13px 15px;background:#edf6ef;border:1px solid var(--border);border-radius:12px}
+.timer{font-size:22px;font-weight:800;color:var(--green-dark);font-variant-numeric:tabular-nums}
+.timer.warning{color:var(--warning)}
+.exam-info{font-weight:700;color:var(--green-dark)}
+.section-title{margin:28px 0 14px;padding-bottom:8px;border-bottom:2px solid var(--border);font-size:20px;color:var(--green-dark)}
+.question{margin:13px 0;padding:17px;border:1px solid var(--border);border-radius:12px;background:#fff}
+.question-title{margin:0 0 12px;font-size:16px;font-weight:700}
+.options{display:grid;gap:8px}
+.option{display:flex;align-items:flex-start;gap:10px;padding:10px 12px;background:var(--green-pale);border:1px solid #e5eee7;border-radius:9px;cursor:pointer}
+.option:hover{background:var(--green-light)}
+.option input,.tf-choice input{margin:4px 0 0;accent-color:var(--green);flex:0 0 auto}
+.option span{display:block}
+.statement{margin:10px 0;padding:12px;background:var(--green-pale);border:1px solid #e5eee7;border-radius:9px}
+.statement-text{margin:0 0 9px}
+.tf-choices{display:flex;gap:22px;flex-wrap:wrap}
+.tf-choice{display:inline-flex;align-items:center;gap:7px;cursor:pointer}
+.actions{display:flex;justify-content:center;margin:25px 0 5px}
+.result{text-align:center}
+.result-title{font-size:25px}
+.score-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;width:min(600px,100%);margin:24px auto}
+.score-card{padding:22px 15px;background:var(--green-light);border:1px solid var(--border);border-radius:12px}
+.score-number{display:block;color:var(--green-dark);font-size:36px;font-weight:800;line-height:1.25}
+.score-label{display:block;margin-top:7px}
+footer{text-align:center;padding:0 15px 24px;color:var(--muted);font-size:13px}
+@media(max-width:620px){
+  header{padding:30px 14px}.container{margin:16px auto 28px}
+  .toolbar{position:static}.score-grid{grid-template-columns:1fr}
+  .question{padding:14px}.tf-choices{gap:16px}
+}
+</style>
+</head>
+<body>
+<header>
+  <h1>BÀI TẬP ÔN TẬP</h1>
+  <p>Môn Tin học 12 · Ôn tập học kỳ I</p>
+</header>
+
+<main class="container">
+  <section id="intro" class="panel intro">
+    <h2>Ôn tập kiến thức Tin học 12</h2>
+    <p>Nhấn nút bên dưới để hệ thống tạo một đề ôn tập ngẫu nhiên từ ngân hàng câu hỏi.</p>
+    <div class="summary">
+      <span class="pill">20 câu trắc nghiệm</span>
+      <span class="pill">4 câu đúng / sai</span>
+      <span class="pill">30 phút</span>
+    </div>
+    <p class="subnote">Mỗi câu trắc nghiệm chọn một phương án. Với mỗi câu đúng/sai, hãy chọn Đúng hoặc Sai cho cả bốn nhận định.</p>
+    <button type="button" id="startButton">BẮT ĐẦU ÔN TẬP</button>
+  </section>
+
+  <section id="quiz" class="panel" aria-label="Đề ôn tập">
+    <div class="toolbar">
+      <div>
+        <div class="exam-info">ĐỀ ÔN TẬP TIN HỌC 12</div>
+        <div class="subnote" id="progressText">Đang tải câu hỏi...</div>
+      </div>
+      <div>
+        <div class="subnote">Thời gian còn lại</div>
+        <div class="timer" id="timer" role="timer" aria-live="off">30:00</div>
+      </div>
+    </div>
+    <div id="multipleChoiceArea"></div>
+    <div id="trueFalseArea"></div>
+    <div class="actions">
+      <button type="button" id="finishButton">KẾT THÚC LÀM BÀI</button>
+    </div>
+    <p class="subnote" style="text-align:center">Khi kết thúc, hệ thống chỉ hiển thị kết quả tổng hợp, không công bố đáp án từng câu.</p>
+  </section>
+
+  <section id="result" class="panel result" aria-live="polite">
+    <h2 class="result-title">KẾT QUẢ ÔN TẬP</h2>
+    <p id="resultMessage">Bài làm đã kết thúc.</p>
+    <div class="score-grid">
+      <div class="score-card">
+        <span class="score-number" id="multipleChoiceScore">0/20</span>
+        <span class="score-label">Số câu trắc nghiệm đúng</span>
+      </div>
+      <div class="score-card">
+        <span class="score-number" id="trueFalseScore">0/4</span>
+        <span class="score-label">Số câu đúng/sai đúng hoàn toàn</span>
+      </div>
+    </div>
+    <p class="subnote">Một câu đúng/sai được tính đúng khi cả bốn nhận định trong câu đều được chọn chính xác.</p>
+    <button type="button" id="retryButton">LÀM LẠI ĐỀ KHÁC</button>
+  </section>
+</main>
+<footer>Ngân hàng câu hỏi được xây dựng theo tài liệu nội bộ của trường.</footer>
+
+<script>
+const MC = [
+{q:"Ưu điểm nào sau đây của giao tiếp trong không gian mạng được nêu trong đề cương?",o:["Giúp tiết kiệm thời gian và chi phí","Luôn tạo mối quan hệ chặt chẽ hơn giao tiếp trực tiếp","Không cần kiểm chứng thông tin","Không có công cụ giao tiếp đa dạng"],a:0},
+{q:"Vì sao cần cẩn trọng với ngôn từ khi giao tiếp trong không gian mạng?",o:["Để tránh làm tổn thương người khác","Để tăng lượt chia sẻ","Để được nhiều người theo dõi","Để thay đổi tốc độ kết nối"],a:0},
+{q:"Đâu là biểu hiện ứng xử nhân văn khi giao tiếp trong không gian mạng?",o:["Chia sẻ thông tin chưa kiểm chứng","Dùng ngôn từ khiêu khích","Tôn trọng người khác","Phân biệt đối xử với người dùng"],a:2},
+{q:"Thuộc tính HTML nào thường được dùng để khai báo định dạng trực tiếp cho một phần tử?",o:["format","style","design","set"],a:1},
+{q:"Hệ màu thường được dùng để biểu diễn màu sắc trong CSS là hệ màu nào?",o:["CMYK","RYB","RGB","RBG"],a:2},
+{q:"Trong khai báo CSS, các cặp thuộc tính và giá trị được ngăn cách với nhau bằng dấu nào?",o:["Dấu phẩy","Dấu chấm","Dấu chấm phẩy","Dấu gạch ngang"],a:2},
+{q:"Thuộc tính CSS nào dùng để chỉ định phông chữ?",o:["font-style","font-size","font-family","font-type"],a:2},
+{q:"Thẻ HTML nào dùng để hiển thị chữ có kích thước nhỏ hơn văn bản thông thường?",o:["<downsize>","<sup>","<small>","<figure>"],a:2},
+{q:"Trong HTML5, thẻ nào dùng để đánh dấu nội dung bị xóa bằng nét gạch ngang?",o:["<u>","<del>","<cut>","<remove>"],a:1},
+{q:"Thuộc tính CSS nào dùng để gạch chân văn bản?",o:["font-decoration: underline","text-decoration: underline","text-underline: true","text-line: underline"],a:1},
+{q:"Thẻ nào dùng để tạo danh sách không có thứ tự trong HTML?",o:["<ol>","<ul>","<dl>","<list>"],a:1},
+{q:"Thẻ nào dùng để tạo từng mục trong danh sách HTML?",o:["<li>","<ul>","<ol>","<item>"],a:0},
+{q:"Thẻ nào dùng để tạo danh sách có thứ tự?",o:["<ul>","<list>","<ol>","<dl>"],a:2},
+{q:"Thẻ HTML nào dùng để tạo bảng?",o:["<tab>","<grid>","<table>","<data>"],a:2},
+{q:"Thẻ nào dùng để tạo một hàng trong bảng HTML?",o:["<td>","<tr>","<th>","<row>"],a:1},
+{q:"Thẻ nào dùng để tạo ô dữ liệu thông thường trong bảng?",o:["<td>","<tr>","<thead>","<caption>"],a:0},
+{q:"Thẻ nào dùng để tạo ô tiêu đề trong bảng HTML?",o:["<td>","<tr>","<th>","<caption>"],a:2},
+{q:"Thuộc tính nào dùng để gộp một ô theo chiều ngang qua nhiều cột?",o:["rowspan","colspan","merge","span"],a:1},
+{q:"Thuộc tính nào dùng để gộp một ô theo chiều dọc qua nhiều hàng?",o:["rowspan","colspan","merge","span"],a:0},
+{q:"Thẻ nào dùng để đặt tiêu đề cho bảng HTML?",o:["<header>","<title>","<caption>","<info>"],a:2},
+{q:"Thuộc tính nào của thẻ <a> xác định địa chỉ đích của liên kết?",o:["src","href","link","target"],a:1},
+{q:"Muốn mở liên kết trong tab mới, có thể sử dụng khai báo nào?",o:["href=\"_blank\"","rel=\"_blank\"","target=\"_blank\"","window=\"_blank\""],a:2},
+{q:"Muốn liên kết đến phần tử có id là footer trong cùng trang, giá trị href phù hợp là gì?",o:["href=\"footer\"","href=\"#footer\"","id=\"#footer\"","href=\".footer\""],a:1},
+{q:"Ký hiệu nào thường được dùng để đi lên thư mục cha trong đường dẫn tương đối?",o:["./","../","//","./.."],a:1},
+{q:"Đường dẫn nào sau đây là đường dẫn tuyệt đối đến một trang web trên Internet?",o:["pages/about.html","../index.html","https://www.google.com/","images/logo.png"],a:2},
+{q:"Thẻ HTML nào được sử dụng để tạo siêu liên kết?",o:["<link>","<a>","<href>","<anchor>"],a:1},
+{q:"Thẻ HTML nào dùng để hiển thị ảnh trên trang web?",o:["<image>","<picture>","<img>","<photo>"],a:2},
+{q:"Thuộc tính nào của thẻ <img> chỉ đường dẫn đến tệp ảnh?",o:["alt","href","src","target"],a:2},
+{q:"Thuộc tính nào của thẻ <img> cung cấp văn bản thay thế cho hình ảnh?",o:["src","alt","width","height"],a:1},
+{q:"Thẻ HTML nào dùng để chèn video vào trang web?",o:["<audio>","<media>","<video>","<movie>"],a:2},
+{q:"Thẻ HTML nào dùng để chèn âm thanh vào trang web?",o:["<music>","<audio>","<sound>","<track>"],a:1},
+{q:"Thuộc tính nào không phải thuộc tính thông dụng của thẻ <audio>?",o:["controls","autoplay","poster","src"],a:2},
+{q:"Thẻ nào có thể dùng để nhúng một trang hoặc tài nguyên vào khung nội tuyến?",o:["<iframe>","<frame>","<img>","<audio>"],a:0},
+{q:"Trong thẻ <iframe>, thuộc tính nào xác định địa chỉ nội dung được nhúng?",o:["link","ref","src","url"],a:2},
+{q:"Thẻ nào dùng để chỉ định một nguồn đa phương tiện thay thế bên trong audio hoặc video?",o:["<source>","<control>","<form>","<type>"],a:0},
+{q:"Thẻ HTML nào dùng để tạo biểu mẫu?",o:["<input>","<label>","<form>","<select>"],a:2},
+{q:"Thẻ <label> thường được dùng để làm gì trong biểu mẫu?",o:["Nhập dữ liệu","Định nghĩa nhãn cho điều khiển nhập liệu","Gửi dữ liệu lên máy chủ","Tạo danh sách thả xuống"],a:1},
+{q:"Thẻ nào tạo danh sách thả xuống để người dùng lựa chọn?",o:["<input>","<label>","<select>","<textarea>"],a:2},
+{q:"Khi các nút radio thuộc cùng một nhóm, chúng thường cho phép người dùng thực hiện thao tác nào?",o:["Chọn nhiều mục cùng lúc","Chọn một mục duy nhất","Nhập đoạn văn bản dài","Nhập dữ liệu số"],a:1},
+{q:"Muốn tạo ô nhập dữ liệu dạng số bằng thẻ input, nên dùng type nào?",o:["type=\"text\"","type=\"number\"","type=\"date\"","type=\"checkbox\""],a:1},
+{q:"Muốn tạo nút gửi biểu mẫu bằng input, nên dùng khai báo nào?",o:["type=\"text\"","type=\"submit\"","type=\"reset\"","type=\"password\""],a:1},
+{q:"Khi người dùng nhấn nút submit, dữ liệu biểu mẫu thường được gửi đến đâu?",o:["Máy chủ theo cấu hình biểu mẫu","Tệp ảnh trên máy tính","Thanh công cụ trình duyệt","Một ô văn bản khác"],a:0},
+{q:"Thuộc tính nào của form xác định địa chỉ nhận dữ liệu khi gửi biểu mẫu?",o:["method","action","enctype","target"],a:1},
+{q:"Khi dùng method=\"GET\", dữ liệu biểu mẫu thường được gửi theo cách nào?",o:["Được đặt trong URL","Được đặt trong phần thân yêu cầu","Chỉ lưu trong bộ nhớ trình duyệt","Được gửi dưới dạng hình ảnh"],a:0},
+{q:"Đặc điểm nào mô tả đúng sự khác nhau cơ bản giữa GET và POST?",o:["GET gửi dữ liệu qua URL, POST gửi dữ liệu trong phần thân yêu cầu","POST luôn nhanh hơn GET","GET luôn an toàn hơn POST","POST không gửi dữ liệu đến máy chủ"],a:0},
+{q:"CSS là chữ viết tắt của cụm từ nào?",o:["Computer Style Sheets","Creative Style Sheets","Cascading Style Sheets","Colorful Style Sheets"],a:2},
+{q:"Vai trò chính của CSS trong thiết kế web là gì?",o:["Tạo cấu trúc nội dung HTML","Định dạng và trình bày trang web","Quản lý cơ sở dữ liệu","Thay thế hoàn toàn HTML"],a:1},
+{q:"Thẻ nào liên kết tệp CSS bên ngoài với tài liệu HTML?",o:["<style>","<link>","<script>","<meta>"],a:1},
+{q:"Khai báo nào chọn phần tử có class là header?",o:["header { }",".header { }","#header { }","*header { }"],a:1},
+{q:"Ký hiệu nào được dùng trong CSS để chọn phần tử theo id?",o:["Dấu chấm (.)","Dấu thăng (#)","Dấu sao (*)","Dấu ngoặc vuông ([])"],a:1},
+{q:"Thuộc tính CSS nào dùng để thay đổi màu văn bản?",o:["text-color","fgcolor","color","font-color"],a:2},
+{q:"Thuộc tính CSS nào dùng để thay đổi kích thước chữ?",o:["text-size","font-size","font-style","text-style"],a:1},
+{q:"Thuộc tính CSS nào dùng để căn chỉnh văn bản theo chiều ngang?",o:["text-align","align","text-decoration","text-indent"],a:0},
+{q:"Muốn đặt chữ in nghiêng bằng CSS, khai báo nào phù hợp?",o:["font-weight: italic","font-style: italic","text-decoration: italic","style: italic"],a:1},
+{q:"Thuộc tính CSS nào thường dùng để thiết lập độ đậm của chữ?",o:["font-size","font-style","font-weight","text-weight"],a:2},
+{q:"Thuộc tính nào dùng để đặt khoảng cách giữa các dòng văn bản?",o:["letter-spacing","word-spacing","line-height","text-indent"],a:2},
+{q:"Thuộc tính nào dùng để thụt lề đầu dòng của đoạn văn?",o:["text-indent","line-height","word-spacing","text-transform"],a:0},
+{q:"Giá trị text-transform: uppercase có tác dụng gì?",o:["Chuyển văn bản thành chữ thường","Chuyển văn bản thành chữ hoa","Viết hoa chữ cái đầu mỗi từ","Gạch chân văn bản"],a:1},
+{q:"Khai báo nào tạo đường viền liền nét màu đỏ, độ dày 2px cho phần tử class box?",o:["box { border: 2px solid red; }",".box { border: 2px solid red; }","#box { border: 2px solid red; }","border: 2px solid red; .box"],a:1},
+{q:"Thuộc tính CSS nào thiết lập kiểu đường viền?",o:["border-style","border-color","border-width","border-type"],a:0},
+{q:"Muốn tạo phần tử hình tròn khi phần tử có chiều rộng và chiều cao bằng nhau, thuộc tính nào thường được dùng?",o:["shape: circle","round: true","border-radius: 50%","circle: 100%"],a:2},
+{q:"Trong ba cách thêm CSS cơ bản, cách nào viết trực tiếp trong thuộc tính của thẻ HTML?",o:["CSS ngoài","CSS nội tuyến","CSS trong thẻ style","CSS trong tệp riêng"],a:1}
+];
+
+const TF = [
+{q:"Nhận định về giao tiếp và ứng xử trong không gian mạng.",s:[
+["Giao tiếp trong không gian mạng có thể thiếu tín hiệu phi ngôn ngữ.",true],
+["Không gian mạng giúp tiết kiệm thời gian và chi phí giao tiếp.",true],
+["Mối quan hệ được xây dựng trên mạng luôn chặt chẽ hơn giao tiếp trực tiếp.",false],
+["Kiểm tra độ chính xác của thông tin trước khi chia sẻ là việc cần thiết.",true]]},
+{q:"Nhận định về danh sách và bảng trong HTML.",s:[
+["Thẻ <ul> dùng để tạo danh sách không có thứ tự.",true],
+["Thẻ <li> dùng để định nghĩa từng mục trong danh sách.",true],
+["Thẻ <tr> dùng để tạo một ô dữ liệu trong bảng.",false],
+["Bảng HTML bắt buộc phải có thuộc tính border mới hiển thị được.",false]]},
+{q:"Nhận định về căn chỉnh nội dung và cấu trúc bảng HTML.",s:[
+["Thuộc tính text-align dùng để căn chỉnh văn bản theo chiều ngang.",true],
+["Giá trị center có thể căn giữa nội dung trong ô bảng.",true],
+["Thẻ <td> không thể áp dụng trực tiếp thuộc tính style.",false],
+["Có thể đặt một danh sách bên trong một ô của bảng HTML.",true]]},
+{q:"Nhận định về liên kết và đường dẫn trong HTML.",s:[
+["Thẻ <a> kết hợp thuộc tính href được dùng để tạo liên kết.",true],
+["Đường dẫn tương đối luôn phải có giao thức và tên miền.",false],
+["Liên kết đến id=footer trong cùng trang có thể dùng href=\"#footer\".",true],
+["Liên kết ngoài đến một website khác thường sử dụng đường dẫn tuyệt đối.",true]]},
+{q:"Nhận định về chèn hình ảnh vào trang web.",s:[
+["Thẻ <img> là thẻ rỗng, không cần thẻ đóng riêng.",true],
+["Thuộc tính src chỉ đường dẫn đến tệp ảnh.",true],
+["Thuộc tính alt có thể cung cấp văn bản thay thế cho ảnh.",true],
+["Nếu chỉ đặt width, chiều cao ảnh luôn bị đặt bằng 0.",false]]},
+{q:"Nhận định về âm thanh, video và khung nội tuyến.",s:[
+["Thẻ <audio> dùng để chèn âm thanh vào trang web.",true],
+["Thuộc tính poster là thuộc tính thông dụng của thẻ <audio>.",false],
+["Thuộc tính controls có thể hiển thị các nút điều khiển phát media.",true],
+["Thẻ <iframe> có thể dùng để nhúng nội dung từ một trang khác.",true]]},
+{q:"Nhận định về thuộc tính của thẻ audio và video.",s:[
+["Thẻ <audio> có thể sử dụng thuộc tính controls.",true],
+["Thẻ <audio> dùng width và height để đặt kích thước khung âm thanh.",false],
+["Thẻ <video> có thể sử dụng thuộc tính width và height.",true],
+["Thẻ <source> có thể khai báo nguồn media bên trong audio hoặc video.",true]]},
+{q:"Nhận định về biểu mẫu HTML.",s:[
+["Thẻ <form> được sử dụng để tạo biểu mẫu.",true],
+["Thẻ <label> có thể dùng làm nhãn cho một điều khiển nhập liệu.",true],
+["Các nút radio cùng nhóm thường cho phép chọn nhiều mục đồng thời.",false],
+["Checkbox thường được dùng khi người dùng có thể chọn nhiều mục.",true]]},
+{q:"Nhận định về gửi dữ liệu từ biểu mẫu.",s:[
+["Thuộc tính action xác định nơi nhận dữ liệu biểu mẫu.",true],
+["Thuộc tính method có thể nhận giá trị GET hoặc POST.",true],
+["Với GET, dữ liệu thường được gửi trong phần thân yêu cầu thay vì URL.",false],
+["Nút submit được dùng để gửi dữ liệu biểu mẫu.",true]]},
+{q:"Nhận định về CSS và bộ chọn.",s:[
+["CSS giúp định dạng và trình bày trang web.",true],
+["Bộ chọn class trong CSS sử dụng dấu chấm.",true],
+["Bộ chọn id trong CSS sử dụng dấu chấm.",false],
+["Có thể liên kết tệp CSS bên ngoài bằng thẻ <link>.",true]]},
+{q:"Nhận định về các thuộc tính định dạng văn bản bằng CSS.",s:[
+["Thuộc tính color dùng để thiết lập màu văn bản.",true],
+["Thuộc tính font-family dùng để chỉ định phông chữ.",true],
+["Thuộc tính text-align: center căn chỉnh văn bản về bên trái.",false],
+["Thuộc tính text-decoration: underline tạo đường gạch chân.",true]]},
+{q:"Nhận định về các thuộc tính CSS liên quan đến văn bản.",s:[
+["font-size dùng để thiết lập kích thước chữ.",true],
+["font-weight dùng để thiết lập độ đậm của chữ.",true],
+["line-height dùng để xác định khoảng cách giữa các chữ cái trong một từ.",false],
+["text-indent dùng để thụt lề đầu dòng.",true]]}
+];
+
+/* Trạng thái làm bài */
+let selectedMultipleChoice = [];
+let selectedTrueFalse = [];
+let previousExamKey = "";
+let countdownHandle = null;
+let secondsLeft = 30 * 60;
+let examFinished = true;
+
+const byId = (id) => document.getElementById(id);
+
+function shuffleArray(items) {
+  const result = items.slice();
+  for (let i = result.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [result[i], result[j]] = [result[j], result[i]];
+  }
+  return result;
+}
+
+function chooseNewExam() {
+  if (MC.length < 20 || TF.length < 4) {
+    throw new Error("Ngân hàng câu hỏi chưa đủ số lượng để tạo đề.");
+  }
+
+  let chosenMC;
+  let chosenTF;
+  let examKey;
+  let attempts = 0;
+
+  do {
+    chosenMC = shuffleArray(MC).slice(0, 20);
+    chosenTF = shuffleArray(TF).slice(0, 4);
+    examKey = chosenMC.map(q => MC.indexOf(q)).join("-") +
+              "|" + chosenTF.map(q => TF.indexOf(q)).join("-");
+    attempts++;
+  } while (examKey === previousExamKey && attempts < 100);
+
+  previousExamKey = examKey;
+  selectedMultipleChoice = chosenMC;
+  selectedTrueFalse = chosenTF;
+}
+
+function escapeHTML(value) {
+  return String(value).replace(/[&<>\"']/g, character => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    "\"": "&quot;",
+    "'": "&#39;"
+  })[character]);
+}
+
+function renderMultipleChoice() {
+  const heading = '<h2 class="section-title">PHẦN I. TRẮC NGHIỆM MỘT ĐÁP ÁN ĐÚNG</h2>';
+  const cards = selectedMultipleChoice.map((question, index) => {
+    const options = question.o.map((option, optionIndex) => {
+      const letter = String.fromCharCode(65 + optionIndex);
+      return `<label class="option">
+        <input type="radio" name="mc-${index}" value="${optionIndex}">
+        <span>${letter}. ${escapeHTML(option)}</span>
+      </label>`;
+    }).join("");
+
+    return `<article class="question">
+      <h3 class="question-title">Câu ${index + 1}. ${escapeHTML(question.q)}</h3>
+      <div class="options">${options}</div>
+    </article>`;
+  }).join("");
+
+  byId("multipleChoiceArea").innerHTML = heading + cards;
+}
+
+function renderTrueFalse() {
+  const heading = '<h2 class="section-title">PHẦN II. TRẮC NGHIỆM ĐÚNG / SAI</h2>';
+  const cards = selectedTrueFalse.map((question, questionIndex) => {
+    const statements = question.s.map((statement, statementIndex) => {
+      const letter = String.fromCharCode(97 + statementIndex);
+      return `<div class="statement">
+        <p class="statement-text"><b>${letter})</b> ${statement[0]}</p>
+        <div class="tf-choices">
+          <label class="tf-choice">
+            <input type="radio" name="tf-${questionIndex}-${statementIndex}" value="true">
+            <span>Đúng</span>
+          </label>
+          <label class="tf-choice">
+            <input type="radio" name="tf-${questionIndex}-${statementIndex}" value="false">
+            <span>Sai</span>
+          </label>
+        </div>
+      </div>`;
+    }).join("");
+
+    return `<article class="question">
+      <h3 class="question-title">Câu ${questionIndex + 1}. ${escapeHTML(question.q)}</h3>
+      ${statements}
+    </article>`;
+  }).join("");
+
+  byId("trueFalseArea").innerHTML = heading + cards;
+}
+
+function updateProgress() {
+  let answeredMC = 0;
+  let answeredTF = 0;
+
+  selectedMultipleChoice.forEach((_, index) => {
+    if (document.querySelector(`input[name="mc-${index}"]:checked`)) answeredMC++;
+  });
+
+  selectedTrueFalse.forEach((question, qIndex) => {
+    question.s.forEach((_, sIndex) => {
+      if (document.querySelector(`input[name="tf-${qIndex}-${sIndex}"]:checked`)) answeredTF++;
+    });
+  });
+
+  byId("progressText").textContent =
+    `Đã trả lời ${answeredMC}/20 câu trắc nghiệm và ${answeredTF}/16 nhận định đúng/sai.`;
+}
+
+function updateTimer() {
+  const minutes = Math.floor(secondsLeft / 60);
+  const seconds = secondsLeft % 60;
+  const display = `${String(minutes).padStart(2, "0")}:${String(seconds).padStart(2, "0")}`;
+  byId("timer").textContent = display;
+  byId("timer").classList.toggle("warning", secondsLeft <= 5 * 60);
+}
+
+function startTimer() {
+  clearInterval(countdownHandle);
+  secondsLeft = 30 * 60;
+  updateTimer();
+
+  countdownHandle = setInterval(() => {
+    if (examFinished) {
+      clearInterval(countdownHandle);
+      return;
+    }
+    secondsLeft -= 1;
+    updateTimer();
+
+    if (secondsLeft <= 0) {
+      finishExam(true);
+    }
+  }, 1000);
+}
+
+function startExam() {
+  try {
+    chooseNewExam();
+    renderMultipleChoice();
+    renderTrueFalse();
+
+    examFinished = false;
+    byId("intro").style.display = "none";
+    byId("result").style.display = "none";
+    byId("quiz").style.display = "block";
+    byId("finishButton").disabled = false;
+
+    updateProgress();
+    startTimer();
+    window.scrollTo({top: 0, behavior: "smooth"});
+  } catch (error) {
+    console.error(error);
+    alert("Không thể tạo đề ôn tập. Vui lòng tải lại trang hoặc kiểm tra tệp HTML.");
+  }
+}
+
+function calculateResult() {
+  let correctMC = 0;
+  let correctTF = 0;
+
+  selectedMultipleChoice.forEach((question, index) => {
+    const chosen = document.querySelector(`input[name="mc-${index}"]:checked`);
+    if (chosen && Number(chosen.value) === question.a) {
+      correctMC++;
+    }
+  });
+
+  selectedTrueFalse.forEach((question, questionIndex) => {
+    const allFourCorrect = question.s.every((statement, statementIndex) => {
+      const chosen = document.querySelector(
+        `input[name="tf-${questionIndex}-${statementIndex}"]:checked`
+      );
+      if (!chosen) return false;
+      return (chosen.value === "true") === statement[1];
+    });
+
+    if (allFourCorrect) correctTF++;
+  });
+
+  return {correctMC, correctTF};
+}
+
+function finishExam(isTimeUp = false) {
+  if (examFinished) return;
+
+  examFinished = true;
+  clearInterval(countdownHandle);
+
+  const result = calculateResult();
+  byId("multipleChoiceScore").textContent = `${result.correctMC}/20`;
+  byId("trueFalseScore").textContent = `${result.correctTF}/4`;
+  byId("resultMessage").textContent = isTimeUp
+    ? "Đã hết 30 phút. Hệ thống tự động kết thúc bài làm."
+    : "Bạn đã kết thúc bài làm.";
+
+  byId("quiz").style.display = "none";
+  byId("result").style.display = "block";
+  window.scrollTo({top: 0, behavior: "smooth"});
+}
+
+document.addEventListener("change", (event) => {
+  if (!examFinished && event.target.matches('input[type="radio"]')) {
+    updateProgress();
+  }
+});
+
+byId("startButton").addEventListener("click", startExam);
+byId("finishButton").addEventListener("click", () => finishExam(false));
+byId("retryButton").addEventListener("click", startExam);
+
+/* Kiểm tra cấu trúc ngân hàng ngay khi trang được mở. */
+if (!Array.isArray(MC) || !Array.isArray(TF) ||
+    MC.some(q => !q.q || !Array.isArray(q.o) || q.o.length !== 4 ||
+                 !Number.isInteger(q.a) || q.a < 0 || q.a > 3) ||
+    TF.some(q => !q.q || !Array.isArray(q.s) || q.s.length !== 4 ||
+                 q.s.some(s => !Array.isArray(s) || s.length !== 2 || typeof s[1] !== "boolean"))) {
+  console.error("Dữ liệu ngân hàng câu hỏi không hợp lệ.");
+  byId("startButton").disabled = true;
+  byId("startButton").textContent = "LỖI DỮ LIỆU CÂU HỎI";
+}
+</script>
+</body>
+</html>
