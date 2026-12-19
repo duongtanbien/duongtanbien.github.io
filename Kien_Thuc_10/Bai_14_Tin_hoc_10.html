@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ôn tập Tin học 10 – Bài 14</title>
+<style>
+:root{--blue:#174d78;--blue2:#287eaa;--ink:#26384a;--line:#d8e4ed;--green:#16836e}
+*{box-sizing:border-box}body{margin:0;background:#f1f6fa;color:var(--ink);font:16px/1.65 "Segoe UI",Arial,sans-serif}
+header{padding:32px 16px;text-align:center;color:white;background:linear-gradient(125deg,#123d62,#287eaa)}
+header small{border:1px solid #ffffff70;border-radius:20px;padding:5px 12px}header h1{font-size:clamp(22px,4vw,33px);margin:14px 0 5px}header p{margin:0;color:#e2f0fa}
+main{max-width:1050px;margin:24px auto;padding:0 15px 45px}
+nav{display:flex;flex-wrap:wrap;justify-content:center;gap:9px;margin-bottom:22px}nav a{background:#fff;color:var(--blue);border:1px solid var(--line);border-radius:22px;padding:8px 14px;text-decoration:none;font-weight:650;font-size:14px}nav a:hover{background:var(--blue);color:#fff}
+section{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px;margin:18px 0;box-shadow:0 5px 18px #183e5a0b}
+h2{font-size:21px;color:var(--blue);margin:0 0 17px;padding-bottom:10px;border-bottom:2px solid #e7eff5}
+h3{color:#147665;margin:0 0 9px;font-size:18px}.topic{background:#f8fbfd;border-left:5px solid var(--green);border-radius:9px;padding:15px 17px;margin:14px 0}.topic:hover{background:#eff8f6}
+.topic b.key{color:#145c91;background:#e4f2ff;padding:1px 5px;border-radius:4px}
+.note{background:#fff8df;border-left:4px solid #e2b02c;padding:10px 13px;border-radius:7px;margin:12px 0}
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:14px}th{background:#1d557f;color:white}td,th{border:1px solid #ccd9e3;padding:9px;text-align:left;vertical-align:top}tr:nth-child(even) td{background:#f5f9fc}
+.question{border:1px solid var(--line);border-radius:11px;padding:16px;margin:14px 0}.qtitle{font-weight:700;margin-bottom:11px}.tag{display:inline-block;font-size:11px;background:#e5f0f8;color:#285e82;border-radius:5px;padding:2px 7px;margin-left:5px}
+.options{display:grid;gap:8px}.opt{display:flex;gap:9px;border:1px solid #dce6ed;border-radius:8px;padding:9px 11px;cursor:pointer}.opt:hover{background:#f1f7fb}.opt input{margin-top:5px;accent-color:#17618f}.opt.good{background:#fff4c9;border-color:#e4b52e;color:#805000;font-weight:650}.opt.bad{background:#fff0ef;border-color:#e2a19a;color:#9b2b25}
+.tfitem{padding:11px 0;border-top:1px dashed var(--line)}.tfitem:first-of-type{border-top:0}.choices{display:flex;gap:20px;flex-wrap:wrap}.choices label{cursor:pointer}.choices input{accent-color:#17618f}
+textarea{width:100%;min-height:95px;padding:11px;border:1px solid #cbd9e3;border-radius:8px;font:inherit;resize:vertical}
+.answer{display:none;background:#eff8f4;border-left:4px solid var(--green);border-radius:7px;padding:12px 14px;margin-top:12px}.answer.show{display:block}.feedback{font-size:13px;color:#536b7e;margin-top:8px}
+.actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:25px 0}button{border:0;border-radius:9px;padding:12px 22px;font-size:15px;font-weight:700;cursor:pointer}.primary{background:var(--blue);color:white}.secondary{background:#e3edf5;color:#244b69}button:hover{filter:brightness(1.06);transform:translateY(-1px)}
+#result{display:none;background:#eaf5fb;border:1px solid #b9d5e7;border-radius:12px;padding:18px;text-align:center}#result.show{display:block}#result strong{font-size:20px;color:var(--blue)}
+footer{text-align:center;color:#718397;font-size:13px;padding:10px}
+@media(max-width:650px){section{padding:15px}h2{font-size:18px}table{font-size:12px}td,th{padding:7px}}
+</style>
+</head>
+<body>
+<header><small>ĐỀ CƯƠNG ÔN TẬP · TIN HỌC 10</small><h1>BÀI 14. LÀM VIỆC VỚI ĐỐI TƯỢNG ĐƯỜNG VÀ VĂN BẢN</h1><p>Tóm tắt kiến thức trọng tâm – Câu hỏi và bài tập củng cố</p></header>
+<main>
+<nav><a href="#knowledge">📘 Kiến thức</a><a href="#mcq">✍️ Trắc nghiệm</a><a href="#tf">☑ Đúng – Sai</a><a href="#essay">📝 Tự luận</a></nav>
+<section id="knowledge">
+<h2>A. TÓM TẮT KIẾN THỨC TRỌNG TÂM</h2>
+<div class="topic"><h3>I. Làm quen với đối tượng dạng đường</h3>
+<p><b>1. Phân biệt hình khối và đối tượng tự do dạng đường</b></p>
+<ul><li><b>Hình khối:</b> Là đối tượng được định nghĩa sẵn trong Inkscape và xác định bởi các tính chất toán học chặt chẽ. Khi điều chỉnh, ta thu được hình khối mới với đặc trưng không đổi.</li><li><b>Đối tượng tự do dạng đường (Path):</b> Do người dùng tạo ra, là tổ hợp của một hay nhiều đoạn cong hoặc đoạn thẳng nối lại với nhau; có thể điều chỉnh các đoạn độc lập để tạo hình dạng khác.</li></ul>
+<p><b>2. Cấu tạo của đoạn cong</b></p><ul><li>Một đối tượng đường thường là chuỗi các đoạn thẳng hoặc đoạn cong nối với nhau.</li><li>Mỗi đoạn cong được biểu diễn bởi <b class="key">4 điểm</b>: hai điểm đầu mút và hai điểm điều khiển. Mỗi điểm điều khiển kết hợp với một điểm đầu mút tạo tiếp tuyến của đường cong tại điểm mút tương ứng.</li></ul>
+<p><b>3. Các bước vẽ bằng công cụ Pen</b></p><ol><li>Chọn công cụ <b>Pen</b> trên hộp công cụ.</li><li>Chọn kiểu tạo đường cong trên thanh điều khiển thuộc tính.</li><li>Nháy chuột để đặt các điểm neo; có thể kết hợp nháy chuột và kéo thả để tạo độ cong.</li><li>Nhấn <b>Enter</b> hoặc nháy đúp chuột tại điểm neo cuối cùng để kết thúc đường.</li></ol>
+<div class="note"><b>Ghi nhớ:</b> Pen → chọn kiểu đường → đặt điểm neo → Enter hoặc nháy đúp để kết thúc.</div></div>
+<div class="topic"><h3>II. Sử dụng công cụ tinh chỉnh đường</h3>
+<p><b>1. Phân loại điểm neo (Nodes)</b></p><table><tr><th>Loại điểm neo</th><th>Đặc điểm</th><th>Biểu tượng</th></tr><tr><td><b>Điểm neo trơn</b> (Smooth nodes)</td><td>Hai đường chỉ hướng luôn cùng phương với nhau.</td><td>Hình vuông hoặc hình tròn</td></tr><tr><td><b>Điểm neo góc</b> (Corner nodes)</td><td>Hai đường chỉ hướng không bắt buộc phải cùng phương.</td><td>Hình thoi</td></tr></table>
+<p><b>2. Điều chỉnh độ cong và thao tác chỉnh sửa điểm neo</b></p><ul><li>Độ cong tại mỗi điểm neo phụ thuộc vào điểm chỉ hướng và đường chỉ hướng tại điểm đó.</li><li>Dùng công cụ tinh chỉnh điểm, nháy vào điểm neo rồi kéo thả điểm chỉ hướng sang vị trí mới.</li><li>Các lệnh trên thanh điều khiển thuộc tính gồm: <b>Thêm điểm / Bỏ điểm; Gộp điểm / Tách điểm; Thêm liên kết / Bỏ liên kết; Chuyển đổi loại điểm neo.</b></li><li>Chuyển hình khối thành đối tượng đường bằng lệnh <b>Path / Object to Path</b>.</li></ul>
+<div class="note"><b>Ghi nhớ:</b> Muốn tách một điểm neo, dùng lệnh Tách điểm; muốn nhập các điểm neo, dùng lệnh Gộp điểm.</div></div>
+<div class="topic"><h3>III. Đối tượng văn bản</h3>
+<ul><li><b>Tạo và định dạng:</b> Chọn biểu tượng Văn bản (A), nháy vào vùng làm việc để nhập nội dung; có thể chỉnh phông chữ, kiểu chữ, cỡ chữ, màu chữ, căn lề và khoảng cách dòng.</li><li><b>Tùy chỉnh từng cụm kí tự:</b> Bôi đen phần cần chỉnh để thay đổi khoảng cách giữa các kí tự, khoảng cách giữa các từ, dịch chuyển theo phương ngang, phương thẳng đứng và xoay kí tự.</li><li><b>Text / Remove Manual Kerns:</b> Bỏ các tùy chỉnh khoảng cách kí tự đã đặt thủ công.</li><li><b>Text / Put on Path:</b> Đặt văn bản theo một đường đã có.</li><li><b>Text / Remove from Path:</b> Hủy bỏ việc đặt văn bản theo đường.</li></ul>
+<div class="note"><b>Ghi nhớ:</b> Chọn cả văn bản và đường cong, sau đó dùng Text / Put on Path để đặt chữ uốn theo đường.</div></div>
+</section>
+<section id="mcq"><h2>B.1. TRẮC NGHIỆM NHIỀU LỰA CHỌN</h2><div id="mcqRoot"></div></section>
+<section id="tf"><h2>B.2. TRẮC NGHIỆM ĐÚNG – SAI</h2><div id="tfRoot"></div></section>
+<section id="essay"><h2>B.3. TỰ LUẬN TRẢ LỜI NGẮN</h2><p>Nhập câu trả lời, sau đó nhấn <b>Chấm bài</b> để xem đáp án tham khảo và hướng dẫn chấm.</p><div id="essayRoot"></div></section>
+<div class="actions"><button class="primary" id="grade">✓ CHẤM BÀI</button><button class="secondary" id="reset">↻ LÀM LẠI</button></div><div id="result" aria-live="polite"></div>
+<footer>Đề cương ôn tập Tin học 10 – Bài 14</footer>
+</main>
+<script>
+const mcqs=[
+{q:"Trong Inkscape, mỗi đoạn cong của đối tượng đường được biểu diễn bởi mấy điểm?",l:"Nhận biết",o:["2 điểm (1 điểm đầu mút và 1 điểm điều khiển).","3 điểm (2 điểm đầu mút và 1 điểm điều khiển).","4 điểm (2 điểm đầu mút và 2 điểm điều khiển).","5 điểm (3 điểm đầu mút và 2 điểm điều khiển)."],a:2,e:"Mỗi đoạn cong được biểu diễn bởi bốn điểm: hai điểm đầu mút và hai điểm điều khiển."},
+{q:"Để kết thúc quá trình vẽ một đối tượng đường bằng công cụ Pen, em thực hiện thao tác nào sau đây?",l:"Nhận biết",o:["Nhấn phím Ctrl + S.","Nhấn phím Enter hoặc nháy đúp chuột tại vị trí điểm neo cuối cùng.","Nhấn phím Shift và nháy chuột phải.","Nhấn phím Esc và kéo thả chuột."],a:1,e:"Có thể nhấn Enter hoặc nháy đúp chuột tại vị trí điểm neo cuối cùng để kết thúc đường."},
+{q:"Phát biểu nào sau đây là SAI khi làm việc với đoạn văn bản trong Inkscape?",l:"Thông hiểu",o:["Trong một đoạn văn có nhiều chữ, ta có thể tô mỗi chữ bằng một màu khác nhau.","Nếu đặt đoạn văn uốn lượn theo một đường, ta không thể thay đổi định dạng đó.","Trong một đoạn văn có nhiều chữ, ta có thể tùy chỉnh để mỗi chữ có độ cao thấp khác nhau.","Ta có thể đặt đoạn văn bản theo một khuôn dạng nhất định."],a:1,e:"Phát biểu B sai. Văn bản đặt theo đường vẫn có thể được chỉnh sửa, định dạng."},
+{q:"Để đặt một dòng chữ uốn lượn theo một đường cong có sẵn trong Inkscape, sau khi chọn cả đối tượng văn bản và đối tượng đường cong, em chọn lệnh nào?",l:"Vận dụng",o:["Text / Remove from Path.","Text / Remove Manual Kerns.","Text / Put on Path.","Path / Cut Path."],a:2,e:"Text / Put on Path đặt văn bản chạy theo đường đã có."}
+];
+const tfs=[
+{title:"Câu 1. Thiết kế biểu tượng chiếc lá",ctx:"Trong giờ thực hành Tin học 10, bạn An được giao nhiệm vụ thiết kế biểu tượng chiếc lá xanh trên phần mềm Inkscape. An dùng công cụ Hình chữ nhật để tạo hình ban đầu; chọn Path / Object to Path rồi tinh chỉnh các điểm neo để tạo dáng chiếc lá; cuối cùng dùng công cụ Pen vẽ thêm cuống lá.",items:[
+["Sau bước tạo hình ban đầu, hình chữ nhật là đối tượng hình khối nên khi điều chỉnh độ cong tại một góc thì các góc còn lại giữ đặc trưng hình học của hình chữ nhật.",true],
+["Lệnh Path / Object to Path giúp chuyển hình chữ nhật từ đối tượng hình khối thành đối tượng dạng đường gồm các đoạn và điểm neo rời nhau.",true],
+["Điểm neo trơn ở cạnh dưới được thể hiện bằng biểu tượng hình thoi và hai đường chỉ hướng không bắt buộc phải cùng phương.",false],
+["Sau khi kết thúc vẽ cuống lá, vẫn có thể dùng công cụ tinh chỉnh điểm để kéo thả điểm chỉ hướng điều chỉnh độ cong.",true]
+],why:"a) Đúng. b) Đúng. c) Sai: điểm neo trơn có biểu tượng hình vuông hoặc hình tròn và hai đường chỉ hướng luôn cùng phương. d) Đúng: có thể tiếp tục chỉnh sửa điểm neo và điểm chỉ hướng sau khi kết thúc đường vẽ."},
+{title:"Câu 2. Tạo đường lượn sóng gồm hai đoạn cong",ctx:"Một học sinh dùng công cụ Pen vẽ đường lượn sóng gồm hai đoạn cong nối tiếp qua ba điểm neo: đầu, giữa và cuối. Khi dùng công cụ tinh chỉnh điểm, điểm đầu và cuối có biểu tượng hình thoi; điểm giữa có biểu tượng hình vuông kèm hai điểm chỉ hướng nằm trên hai đường thẳng cùng phương.",items:[
+["Điểm neo ở giữa là điểm neo trơn (smooth node), còn điểm đầu và điểm cuối là điểm neo góc (corner node).",true],
+["Mỗi đoạn cong tạo nên đường lượn sóng được biểu diễn bởi bốn điểm: hai điểm đầu mút và hai điểm điều khiển.",true],
+["Nếu kéo thả một điểm chỉ hướng tại điểm neo giữa để đổi hướng đường cong, đường chỉ hướng ở phía đối diện sẽ giữ nguyên phương ban đầu mà không thay đổi theo.",false],
+["Muốn tách rời đường lượn sóng thành hai đoạn riêng biệt tại điểm neo giữa, cần chọn điểm neo giữa rồi nhấn biểu tượng Gộp điểm.",false]
+],why:"a) Đúng theo biểu tượng và đặc điểm điểm neo. b) Đúng: mỗi đoạn cong có bốn điểm. c) Sai: ở điểm neo trơn, hai đường chỉ hướng cùng phương; khi điều chỉnh một bên, bên kia thay đổi tương ứng. d) Sai: muốn tách rời phải chọn lệnh Tách điểm, không phải Gộp điểm."}
+];
+const essays=[
+{q:"Nêu sự khác nhau cơ bản về hình dạng biểu diễn và đặc điểm đường chỉ hướng giữa điểm neo trơn và điểm neo góc trong Inkscape.",a:"Điểm neo trơn được thể hiện bằng hình vuông hoặc hình tròn; hai đường chỉ hướng luôn cùng phương với nhau. Điểm neo góc được thể hiện bằng hình thoi; hai đường chỉ hướng (nếu có) không bắt buộc phải cùng phương.",r:["Nêu đúng đặc điểm điểm neo trơn: 0,5 điểm.","Nêu đúng đặc điểm điểm neo góc: 0,5 điểm."]},
+{q:"Để vẽ một hình chữ nhật tròn góc, em nên dùng công cụ Hình chữ nhật hay công cụ Pen? Giải thích tại sao.",a:"Nên dùng công cụ Hình chữ nhật / Hình vuông rồi tinh chỉnh góc bo bằng công cụ tinh chỉnh điểm. Vì hình chữ nhật là đối tượng hình khối có tính chất toán học chặt chẽ; khi chỉnh góc bo, các cạnh và bốn góc biến đổi đồng dạng, đảm bảo hình thu được vẫn là hình chữ nhật tròn góc chuẩn xác.",r:["Chọn công cụ Hình chữ nhật / Hình vuông và tinh chỉnh góc bo: 0,5 điểm.","Giải thích đúng đặc điểm của hình khối: 0,5 điểm."]},
+{q:"Trình bày các bước cơ bản để tạo dòng chữ “CHÚC MỪNG NĂM MỚI!” uốn lượn theo một đường cong tự vẽ trong Inkscape và làm ẩn đường cong sau khi đặt chữ.",a:"Bước 1: Dùng công cụ Pen vẽ đường cong mong muốn. Bước 2: Dùng công cụ Text (A) nhập dòng chữ “CHÚC MỪNG NĂM MỚI!”. Bước 3: Chọn cả đối tượng đường cong và dòng chữ, chọn Text / Put on Path để đặt chữ uốn theo đường cong. Bước 4: Chọn riêng đường cong và thiết lập màu nét vẽ (Stroke) thành không màu để làm ẩn đường cong.",r:["Vẽ đường cong bằng Pen: 0,25 điểm.","Nhập văn bản bằng Text: 0,25 điểm.","Chọn cả hai đối tượng và dùng Text / Put on Path: 0,25 điểm.","Đặt màu nét của đường cong thành không màu: 0,25 điểm."]}
+];
+const letters="ABCD";
+mcqs.forEach((q,i)=>{let d=document.createElement("div");d.className="question";d.id="m"+i;d.innerHTML=`<div class="qtitle">Câu ${i+1}. ${q.q} <span class="tag">${q.l}</span></div><div class="options">${q.o.map((v,j)=>`<label class="opt"><input type="radio" name="m${i}" value="${j}"><span><b>${letters[j]}.</b> ${v}</span></label>`).join("")}</div><div class="feedback" id="mf${i}"></div>`;mcqRoot.appendChild(d)});
+tfs.forEach((q,i)=>{let d=document.createElement("div");d.className="question";d.innerHTML=`<div class="qtitle">${q.title}</div><p>${q.ctx}</p>${q.items.map((v,j)=>`<div class="tfitem"><div><b>${"abcd"[j]})</b> ${v[0]}</div><div class="choices"><label><input type="radio" name="t${i}_${j}" value="true"> Đúng</label><label><input type="radio" name="t${i}_${j}" value="false"> Sai</label></div><div class="feedback" id="tf${i}_${j}"></div></div>`).join("")}<div class="answer" id="tw${i}"><b>Giải thích:</b> ${q.why}</div>`;tfRoot.appendChild(d)});
+essays.forEach((q,i)=>{let d=document.createElement("div");d.className="question";d.innerHTML=`<div class="qtitle">Câu ${i+1}. ${q.q} <span class="tag">${["Nhận biết","Thông hiểu","Vận dụng"][i]}</span> <span class="tag">1,0 điểm</span></div><textarea id="e${i}" placeholder="Nhập câu trả lời của em..."></textarea><div class="answer" id="ea${i}"><b>Hướng dẫn trả lời:</b><p>${q.a}</p><b>Hướng dẫn chấm:</b><ul>${q.r.map(x=>`<li>${x}</li>`).join("")}</ul></div>`;essayRoot.appendChild(d)});
+let done=false;
+document.getElementById("grade").onclick=()=>{if(done)return;done=true;let score=0,answered=0,tfscore=0,tfanswered=0;
+mcqs.forEach((q,i)=>{let s=document.querySelector(`input[name="m${i}"]:checked`);if(s)answered++;if(s&&+s.value===q.a)score++;document.querySelectorAll(`#m${i} .opt`).forEach((o,j)=>{if(j===q.a)o.classList.add("good");if(s&&j===+s.value&&j!==q.a)o.classList.add("bad")});document.getElementById("mf"+i).textContent=(s?(+s.value===q.a?"✓ Chính xác. ":"✗ Chưa chính xác. "):"Chưa chọn. ")+`Đáp án: ${letters[q.a]}. ${q.e}`});
+tfs.forEach((q,i)=>{q.items.forEach((v,j)=>{let s=document.querySelector(`input[name="t${i}_${j}"]:checked`);if(s){tfanswered++;if((s.value==="true")===v[1])tfscore++}document.getElementById(`tf${i}_${j}`).textContent=(s?((s.value==="true")===v[1]?"✓ Chính xác. ":"✗ Chưa chính xác. "):"Chưa chọn. ")+`Đáp án: ${v[1]?"Đúng":"Sai"}.`});document.getElementById("tw"+i).classList.add("show")});
+essays.forEach((q,i)=>document.getElementById("ea"+i).classList.add("show"));
+let r=document.getElementById("result");r.innerHTML=`<strong>ĐÃ CHẤM BÀI</strong><p>Trắc nghiệm nhiều lựa chọn: <b>${score}/${mcqs.length}</b> câu đúng (${answered} câu đã trả lời).</p><p>Đúng – Sai: <b>${tfscore}/8</b> ý đúng (${tfanswered}/8 ý đã trả lời).</p><p>Phần tự luận đã hiển thị đáp án tham khảo và hướng dẫn chấm.</p>`;r.classList.add("show");r.scrollIntoView({behavior:"smooth",block:"center"});document.getElementById("grade").textContent="✓ ĐÃ CHẤM BÀI"};
+document.getElementById("reset").onclick=()=>{document.querySelectorAll('input[type="radio"]').forEach(x=>x.checked=false);document.querySelectorAll("textarea").forEach(x=>x.value="");document.querySelectorAll(".opt").forEach(x=>x.classList.remove("good","bad"));document.querySelectorAll(".feedback").forEach(x=>x.textContent="");document.querySelectorAll(".answer").forEach(x=>x.classList.remove("show"));document.getElementById("result").classList.remove("show");document.getElementById("grade").textContent="✓ CHẤM BÀI";done=false;window.scrollTo({top:0,behavior:"smooth"})};
+</script></body></html>
