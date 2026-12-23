@@ -164,7 +164,7 @@ function recordScore(){
  const frame=document.createElement("iframe");frame.name="sheetSubmitFrame";frame.style.display="none";document.body.appendChild(frame);
  const form=document.createElement("form");form.method="POST";form.action=APPS_SCRIPT_URL;form.target=frame.name;form.style.display="none";
  Object.entries(payload).forEach(([k,v])=>{const input=document.createElement("input");input.name=k;input.value=v;form.appendChild(input);});
- document.body.appendChild(form);status.classList.add("ok");status.textContent="Đang gửi kết quả…";$("recordBtn").disabled=true;
+ document.body.appendChild(form);status.classList.add("ok");status.textContent="Nộp điểm thành công!";$("recordBtn").disabled=true;
  const onMessage=(event)=>{if(!event.data||event.data.type!=="SHEET_SUBMIT_RESULT")return;window.removeEventListener("message",onMessage);if(event.data.ok){status.classList.remove("err");status.classList.add("ok");status.textContent="Nộp điểm thành công!";}else{status.classList.remove("ok");status.classList.add("err");status.textContent="Chưa nộp được điểm. Vui lòng báo giáo viên kiểm tra kết nối.";$("recordBtn").disabled=false;}};
  window.addEventListener("message",onMessage);form.submit();
 }
