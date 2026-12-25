@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kiểm tra Tin học 10</title>
+<script src="https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js"></script>
+<style>
+:root{--navy:#102a43;--blue:#1769aa;--light:#eef5fb;--line:#d8e2ec;--ink:#172b4d;--muted:#627d98;--green:#147d54;--red:#b42318}
+*{box-sizing:border-box}body{margin:0;background:#f3f6fa;color:var(--ink);font:15px/1.55 Arial,sans-serif}
+button,input,textarea{font:inherit}button{cursor:pointer;border:0;border-radius:9px;padding:12px 18px;font-weight:700}
+.primary{background:var(--blue);color:#fff}.secondary{background:#e7eef5;color:#243b53}.danger{background:#b42318;color:#fff}
+.wrap{max-width:1050px;margin:0 auto;padding:22px 16px 48px}.brand{color:var(--blue);font-size:13px;font-weight:800;letter-spacing:.08em}
+h1{font-size:clamp(25px,4vw,34px);margin:6px 0 8px}.sub{color:var(--muted);margin:0 0 22px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:15px;padding:22px;margin:16px 0;box-shadow:0 5px 18px #102a4308}
+.field{display:grid;gap:6px;margin:13px 0}.field label{font-weight:700}.field input{width:100%;padding:12px;border:1px solid #bcccdc;border-radius:8px}
+.notice{background:#fff8e6;border:1px solid #f5d58a;padding:12px 14px;border-radius:9px;color:#6b4e16}
+.hidden{display:none!important}.topbar{position:sticky;top:0;z-index:5;background:#102a43;color:#fff;padding:10px 14px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.timer{font-size:22px;font-weight:800;font-variant-numeric:tabular-nums}.progress{font-size:13px;color:#d9eaf7}
+.section-title{display:flex;justify-content:space-between;gap:12px;align-items:center;border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:14px}
+.section-title h2{font-size:20px;margin:0}.point{font-size:13px;color:var(--muted);white-space:nowrap}
+.question{border:1px solid var(--line);border-radius:12px;padding:16px;margin:13px 0;background:#fff}
+.qtitle{font-weight:700;margin-bottom:12px}.option{display:flex;align-items:flex-start;gap:10px;padding:9px 10px;border-radius:8px;margin:4px 0;cursor:pointer}.option:hover{background:#f2f7fc}.option input{margin-top:4px;accent-color:var(--blue)}
+.tfitem{border-top:1px dashed #d9e2ec;padding:11px 0}.tfitem:first-of-type{border-top:0}.tfchoices{display:flex;gap:18px;margin-top:7px}.tfchoices label{display:flex;align-items:center;gap:6px}
+textarea.code{width:100%;min-height:245px;background:#101c2d;color:#e6edf5;border:1px solid #334e68;border-radius:10px;padding:16px;font:14px/1.6 Consolas,monospace;resize:vertical}
+.small{font-size:13px;color:var(--muted)}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.result-score{font-size:40px;font-weight:900;color:var(--blue)}.scoreline{display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding:8px 0}
+#exam{padding:0 0 40px}.examcontent{max-width:1000px;margin:auto;padding:16px}
+body.exam-mode{background:#f4f7fb}body.exam-mode .wrap{max-width:none;padding:0}
+body.exam-mode .brand,body.exam-mode .sub{display:none}
+body.exam-mode .panel{box-shadow:none}
+body.exam-mode .topbar{position:sticky}
+#saveStatus{margin-top:12px;font-weight:700}
+@media(max-width:600px){.panel{padding:15px}.examcontent{padding:9px}.topbar{padding:9px}.timer{font-size:19px}}
+</style>
+</head>
+<body>
+<div id="intro" class="wrap">
+ <div class="brand">TRƯỜNG HỌC SỐ · TIN HỌC 10</div>
+ <h1>Bài kiểm tra Tin học 10</h1>
+ <p class="sub">Thời gian làm bài: 30 phút · Tổng điểm: 10 điểm</p>
+ <div class="panel">
+  <h2>Thông tin học sinh</h2>
+  <div class="field"><label for="studentName">Họ và tên</label><input id="studentName" autocomplete="name" placeholder="Nhập họ và tên"></div>
+  <div class="field"><label for="studentClass">Lớp</label><input id="studentClass" placeholder="Ví dụ: 10A1"></div>
+  <div class="notice"><b>Lưu ý trước khi bắt đầu:</b> Đề gồm 12 câu trắc nghiệm (4 điểm), 4 câu đúng – sai (4 điểm) và 1 bài lập trình Python (2 điểm). Đề được trộn ngẫu nhiên. Khi bắt đầu, trang sẽ yêu cầu toàn màn hình. Rời tab, chuyển cửa sổ hoặc thoát toàn màn hình sẽ tự động nộp bài.</div>
+  <div class="actions"><button class="primary" id="startBtn">Bắt đầu kiểm tra</button></div>
+ </div>
+</div>
+
+<div id="exam" class="hidden">
+ <div class="topbar"><div><b>KIỂM TRA TIN HỌC 10</b><div class="progress" id="studentInfo"></div></div><div class="timer" id="timer">30:00</div></div>
+ <div class="examcontent">
+  <section class="panel">
+   <div class="section-title"><h2>Phần I. Trắc nghiệm nhiều lựa chọn</h2><span class="point">12 câu · 4 điểm</span></div>
+   <div class="small">Mỗi câu chỉ chọn một phương án đúng. Mỗi câu đúng được 1/3 điểm.</div>
+   <div id="mcArea"></div>
+  </section>
+  <section class="panel">
+   <div class="section-title"><h2>Phần II. Trắc nghiệm đúng – sai</h2><span class="point">4 câu · 4 điểm</span></div>
+   <div class="small">Với mỗi ý, chọn Đúng hoặc Sai. Điểm mỗi câu: đúng 1 ý = 0,1; đúng 2 ý = 0,25; đúng 3 ý = 0,5; đúng 4 ý = 1 điểm.</div>
+   <div id="tfArea"></div>
+  </section>
+  <section class="panel">
+   <div class="section-title"><h2>Phần III. Tự luận lập trình Python</h2><span class="point">1 câu · 2 điểm</span></div>
+   <div id="essayTitle" class="qtitle"></div>
+   <div id="essayPrompt" class="notice"></div>
+   <p class="small">Tự viết toàn bộ chương trình. Không có code mẫu. Khi nộp bài, hệ thống chạy Python và kiểm tra các kết quả số được in ra hoặc lưu trong biến.</p>
+   <textarea id="pythonCode" class="code" spellcheck="false" placeholder="Nhập chương trình Python của em tại đây..."></textarea>
+   <div class="actions"><button class="secondary" id="runCodeBtn">Chạy thử chương trình</button><span class="small" id="runHint">Chạy thử không nộp bài và không hiển thị đáp án.</span></div>
+   <pre id="runOutput" class="hidden" style="white-space:pre-wrap;background:#102a43;color:#e6edf5;padding:12px;border-radius:8px"></pre>
+  </section>
+  <div class="actions"><button class="danger" id="submitBtn">Nộp bài kiểm tra</button></div>
+  <p class="small">Nếu hết giờ hoặc trang phát hiện rời màn hình kiểm tra, bài sẽ tự động được nộp.</p>
+ </div>
+</div>
+
+<div id="result" class="wrap hidden">
+ <div class="brand">KẾT QUẢ KIỂM TRA</div>
+ <h1>Đã hoàn thành bài kiểm tra</h1>
+ <div class="panel">
+  <div id="resultName"></div>
+  <div class="result-score" id="totalScore">0/10</div>
+  <div class="muted" style="text-align:center;font-weight:700">TỔNG ĐIỂM BÀI KIỂM TRA</div>
+  <div class="scoreline"><span>Trắc nghiệm nhiều lựa chọn</span><b id="mcScore">0/4</b></div>
+  <div class="scoreline"><span>Trắc nghiệm đúng – sai</span><b id="tfScore">0/4</b></div>
+  <div class="scoreline"><span>Tự luận Python</span><b id="essayScore">0/2</b></div>
+  <div class="scoreline"><span>Thời gian đã sử dụng</span><b id="usedTime"></b></div>
+  <div id="finishReason" class="notice" style="margin-top:14px"></div>
+  <div class="actions"><button class="primary" id="saveBtn">Ghi điểm và nộp cho giáo viên</button><button class="secondary" id="exitBtn">Thoát</button></div>
+  <div id="saveStatus"></div>
+ </div>
+</div>
+
+<script>
+const MC_BANK = [{"topic": "Bài 12 – Đồ họa", "q": "Trong thiết kế đồ họa, hoạt động kết hợp hình ảnh, kiểu chữ và ý tưởng để truyền tải thông tin được gọi là gì?", "options": ["Thiết kế đồ họa", "Xử lí bảng tính", "Lập trình dữ liệu", "Quản trị mạng"], "answer": 0}, {"topic": "Bài 12 – Đồ họa", "q": "Đồ họa vectơ mô tả hình ảnh chủ yếu bằng thành phần nào?", "options": ["Các điểm ảnh cố định", "Các đường nét và hình học được mô tả bằng toán học", "Các ô màu trên lưới", "Các khung hình video"], "answer": 1}, {"topic": "Bài 12 – Đồ họa", "q": "Ưu điểm nổi bật của hình ảnh vectơ khi phóng to là gì?", "options": ["Dung lượng luôn bằng 0", "Màu sắc tự động đổi", "Không bị vỡ hình do phụ thuộc độ phân giải", "Không thể chỉnh sửa"], "answer": 2}, {"topic": "Bài 12 – Đồ họa", "q": "Trong Inkscape, muốn đổi màu tô của một đối tượng đã chọn bằng bảng màu, thao tác thông thường là gì?", "options": ["Giữ Shift rồi nháy ô màu", "Nhấn phím Delete", "Mở trình duyệt web", "Nháy chuột vào ô màu cần chọn"], "answer": 3}, {"topic": "Bài 12 – Đồ họa", "q": "Trong Inkscape, thao tác giữ Shift rồi nháy vào một màu trên bảng màu thường dùng để thay đổi thành phần nào?", "options": ["Màu đường viền (Stroke)", "Màu nền trang", "Độ trong suốt", "Kích thước trang"], "answer": 0}, {"topic": "Bài 12 – Đồ họa", "q": "Đồ họa điểm ảnh (bitmap) được cấu tạo từ thành phần cơ bản nào?", "options": ["Các phương trình đường cong", "Các pixel", "Các lớp văn bản", "Các lệnh Python"], "answer": 1}, {"topic": "Bài 12 – Đồ họa", "q": "Phần mềm nào sau đây phù hợp để tạo và chỉnh sửa đồ họa vectơ?", "options": ["Trình phát nhạc", "Máy tính bỏ túi", "Inkscape", "Phần mềm nén tệp"], "answer": 2}, {"topic": "Bài 13 – Đối tượng đồ họa", "q": "Trong Inkscape, tham số Rounded của hình sao có tác dụng chính nào?", "options": ["Thay số cánh", "Đổi tên đối tượng", "Xóa đường viền", "Làm tròn các đỉnh"], "answer": 3}, {"topic": "Bài 13 – Đối tượng đồ họa", "q": "Tham số Corners của công cụ hình sao quy định điều gì?", "options": ["Số góc hoặc cánh của hình", "Độ trong suốt", "Độ dày đường viền", "Kích thước trang"], "answer": 0}, {"topic": "Bài 13 – Đối tượng đồ họa", "q": "Muốn điều chỉnh độ dày và kiểu nét đứt của đường viền trong Fill and Stroke, chọn trang nào?", "options": ["Fill", "Stroke style", "Stroke paint", "Layers"], "answer": 1}, {"topic": "Bài 13 – Đối tượng đồ họa", "q": "Muốn tạo cung tròn có góc mở trong Inkscape, cần điều chỉnh cặp thuộc tính nào?", "options": ["W và H", "Corners và Rounded", "Start và End", "Opacity và Blur"], "answer": 2}, {"topic": "Bài 13 – Đối tượng đồ họa", "q": "Lệnh Union trong bảng chọn Path có chức năng nào?", "options": ["Cắt phần giao nhau", "Chỉ giữ phần giao nhau", "Xóa toàn bộ hình", "Gộp các hình được chọn thành một hình"], "answer": 3}, {"topic": "Bài 13 – Đối tượng đồ họa", "q": "Lệnh Difference thường được dùng để làm gì?", "options": ["Cắt hình trên khỏi hình dưới theo vùng giao", "Nhân đôi đối tượng", "Tô màu chuyển sắc", "Căn giữa văn bản"], "answer": 0}, {"topic": "Bài 13 – Đối tượng đồ họa", "q": "Giá trị Opacity càng nhỏ thì đối tượng thường có đặc điểm nào?", "options": ["Càng đậm đặc", "Càng trong suốt", "Càng lớn", "Càng nhiều góc"], "answer": 1}, {"topic": "Bài 13 – Đối tượng đồ họa", "q": "Trong Inkscape, muốn thay đổi thứ tự trước sau của đối tượng, cần sử dụng nhóm lệnh nào?", "options": ["Lệnh kiểm tra chính tả", "Lệnh xuất âm thanh", "Lệnh sắp xếp lớp (Raise/Lower)", "Lệnh tìm kiếm"], "answer": 2}, {"topic": "Bài 15 – Hoàn thiện đồ họa", "q": "Muốn xuất sản phẩm Inkscape thành ảnh PNG, thường sử dụng lệnh nào?", "options": ["Edit / Preferences", "Path / Union", "Text / Remove", "File / Export PNG Image"], "answer": 3}, {"topic": "Bài 15 – Hoàn thiện đồ họa", "q": "Trong hộp thoại Export PNG Image, vùng Page có ý nghĩa gì?", "options": ["Xuất vùng trang giấy", "Xuất riêng đối tượng được chọn", "Xuất toàn bộ màn hình máy tính", "Xuất riêng đường viền"], "answer": 0}, {"topic": "Bài 15 – Hoàn thiện đồ họa", "q": "Tùy chọn Drawing trong vùng Export area thường xuất phần nào?", "options": ["Chỉ trang in", "Toàn bộ vùng có hình vẽ", "Chỉ đối tượng đang chọn", "Chỉ nền trong suốt"], "answer": 1}, {"topic": "Bài 15 – Hoàn thiện đồ họa", "q": "Muốn tạo đường viền nét đứt cho một hình trong Inkscape, cần điều chỉnh mục nào?", "options": ["Fill / Blur", "Page / Orientation", "Stroke style / Dashes", "Text / Font"], "answer": 2}, {"topic": "Bài 15 – Hoàn thiện đồ họa", "q": "Khi xuất ảnh chỉ lấy nội dung nằm trong trang in, không lấy hình nháp ngoài trang, nên chọn vùng nào?", "options": ["Drawing", "Selection", "Custom", "Page"], "answer": 3}, {"topic": "Bài 15 – Hoàn thiện đồ họa", "q": "Để lưu bản thiết kế Inkscape có thể tiếp tục chỉnh sửa các đối tượng, nên lưu dưới định dạng nào?", "options": [".svg", ".mp3", " .exe", " .txt"], "answer": 0}, {"topic": "Bài 16 – Python", "q": "Python do ai tạo ra và được công bố lần đầu vào năm nào?", "options": ["Bill Gates, 1995", "Guido van Rossum, 1991", "Dennis Ritchie, 1972", "James Gosling, 2000"], "answer": 1}, {"topic": "Bài 16 – Python", "q": "Để máy tính thực hiện chương trình viết bằng ngôn ngữ lập trình bậc cao, cần có công cụ nào chuyển đổi chương trình?", "options": ["Trình duyệt", "Trình soạn thảo ảnh", "Chương trình dịch", "Phần mềm trình chiếu"], "answer": 2}, {"topic": "Bài 16 – Python", "q": "Trong Python, lệnh print(10 + 7/2) hiển thị kết quả số học nào?", "options": ["13", "17.2", "10", "13.5"], "answer": 3}, {"topic": "Bài 16 – Python", "q": "Câu lệnh nào dưới đây có lỗi cú pháp do dấu nháy kép lồng nhau không hợp lệ?", "options": ["print(\"Bạn tên là \"Lan\"\")", "print('Xin chào')", "print(10 + 2)", "print(\"Python\")"], "answer": 0}, {"topic": "Bài 16 – Python", "q": "Đặc điểm nào phù hợp với ngôn ngữ lập trình bậc cao?", "options": ["Chỉ gồm các bit 0 và 1", "Câu lệnh gần với cách diễn đạt của con người hơn ngôn ngữ máy", "Không cần chương trình dịch trong mọi trường hợp", "Chỉ chạy trên một loại máy tính"], "answer": 1}, {"topic": "Bài 16 – Python", "q": "Môi trường IDLE của Python thường cung cấp hai chế độ làm việc nào?", "options": ["Vẽ và tô màu", "Chụp ảnh và quay phim", "Gõ lệnh trực tiếp và soạn thảo chương trình", "Nén và giải nén"], "answer": 2}, {"topic": "Bài 16 – Python", "q": "Trong chế độ gõ lệnh trực tiếp của IDLE, dấu nhắc thường dùng là ký hiệu nào?", "options": ["###", "///", "***", ">>>"], "answer": 3}, {"topic": "Bài 16 – Python", "q": "Tệp chương trình Python thường có phần mở rộng nào?", "options": [".py", ".png", ".docx", ".mp3"], "answer": 0}, {"topic": "Bài 17 – Biến và lệnh gán", "q": "Tên biến nào sau đây hợp lệ trong Python?", "options": ["2diem", "_diem", "diem-1", "my diem"], "answer": 1}, {"topic": "Bài 17 – Biến và lệnh gán", "q": "Phép toán nào trong Python dùng để lấy thương nguyên của phép chia?", "options": ["/", "%", "//", "**"], "answer": 2}, {"topic": "Bài 17 – Biến và lệnh gán", "q": "Cho a, b = 2, 3 rồi thực hiện a, b = a+b, a-b. Giá trị mới của a và b là gì?", "options": ["a = 5, b = 2", "a = 2, b = 5", "a = -1, b = 5", "a = 5, b = -1"], "answer": 3}, {"topic": "Bài 17 – Biến và lệnh gán", "q": "Biểu thức 2 ** 3 trong Python có giá trị bằng bao nhiêu?", "options": ["8", "6", "9", "5"], "answer": 0}, {"topic": "Bài 17 – Biến và lệnh gán", "q": "Tên nào sau đây không được dùng làm tên biến vì là từ khóa của Python?", "options": ["student", "global", "total1", "diem_so"], "answer": 1}, {"topic": "Bài 17 – Biến và lệnh gán", "q": "Kết quả của biểu thức 17 % 5 là bao nhiêu?", "options": ["3", "5", "2", "12"], "answer": 2}, {"topic": "Bài 17 – Biến và lệnh gán", "q": "Trong Python, lệnh x = 8 có ý nghĩa gì?", "options": ["So sánh x với 8", "In biến x ra màn hình", "Xóa biến x", "Gán giá trị 8 cho biến x"], "answer": 3}, {"topic": "Bài 18 – Vào ra dữ liệu", "q": "Giá trị nhận được từ hàm input() có kiểu dữ liệu mặc định nào?", "options": ["str", "int", "float", "bool"], "answer": 0}, {"topic": "Bài 18 – Vào ra dữ liệu", "q": "Hàm nào thường dùng để kiểm tra kiểu dữ liệu của biến x?", "options": ["int(x)", "type(x)", "input(x)", "print(type)"], "answer": 1}, {"topic": "Bài 18 – Vào ra dữ liệu", "q": "Lệnh nào chuyển xâu \"15.5\" thành số thực?", "options": ["int(\"15.5\")", "str(15.5)", "float(\"15.5\")", "bool(\"15.5\")"], "answer": 2}, {"topic": "Bài 18 – Vào ra dữ liệu", "q": "Muốn nhập chiều dài là số thực từ bàn phím, câu lệnh nào phù hợp?", "options": ["a = input()", "a = int(input())", "a = str(float)", "a = float(input())"], "answer": 3}, {"topic": "Bài 18 – Vào ra dữ liệu", "q": "Kết quả của int(12.8) trong Python là gì?", "options": ["12", "12.8", "13", "Báo lỗi"], "answer": 0}, {"topic": "Bài 18 – Vào ra dữ liệu", "q": "Lệnh nào hiển thị nội dung biến diem ra màn hình?", "options": ["input(diem)", "print(diem)", "type(diem)", "float(diem)"], "answer": 1}, {"topic": "Bài 19 – Rẽ nhánh if", "q": "Biểu thức logic trong Python nhận một trong hai giá trị nào?", "options": ["Yes hoặc No", "0 đến 10", "True hoặc False", "int hoặc str"], "answer": 2}, {"topic": "Bài 19 – Rẽ nhánh if", "q": "Toán tử nào dùng để kiểm tra hai giá trị không bằng nhau?", "options": ["=", "==", "<>", "!="], "answer": 3}, {"topic": "Bài 19 – Rẽ nhánh if", "q": "Biểu thức nào diễn đạt điều kiện x nằm ngoài đoạn [2; 8]?", "options": ["x < 2 or x > 8", "2 <= x <= 8", "x > 2 and x < 8", "x == 2 or 8"], "answer": 0}, {"topic": "Bài 19 – Rẽ nhánh if", "q": "Trong cấu trúc if ... else, nhánh else được thực hiện khi nào?", "options": ["Điều kiện if đúng", "Điều kiện if sai", "Chương trình luôn chạy cả hai nhánh", "Khi chương trình không có biến"], "answer": 1}, {"topic": "Bài 19 – Rẽ nhánh if", "q": "Giá trị của biểu thức (7 % 2 == 1) là gì?", "options": ["False", "1", "True", "2"], "answer": 2}, {"topic": "Bài 19 – Rẽ nhánh if", "q": "Từ khóa nào bắt đầu một cấu trúc rẽ nhánh trong Python?", "options": ["repeat", "for", "def", "if"], "answer": 3}, {"topic": "Bài 19 – Rẽ nhánh if", "q": "Nếu n = 8, điều kiện n % 2 == 0 có kết quả nào?", "options": ["True", "False", "0", "Báo lỗi"], "answer": 0}, {"topic": "Bài 19 – Rẽ nhánh if", "q": "Trong Python, các lệnh thuộc một nhánh if thường được phân biệt bằng cách nào?", "options": ["Viết hoa toàn bộ", "Thụt lề", "Đặt trong dấu ngoặc kép", "Kết thúc bằng dấu chấm phẩy"], "answer": 1}];
+const TF_BANK = [{"context": "Một câu lạc bộ cần thiết kế logo để in ở nhiều kích thước và chỉnh sửa một ảnh chụp tập thể.", "statements": ["Logo vectơ khi phóng to nhiều lần sẽ bị vỡ hình.", "Ảnh chụp số thông thường thuộc đồ họa điểm ảnh.", "Ảnh bitmap phóng to vô hạn vẫn giữ nguyên mọi chi tiết.", "Phần mềm chỉnh sửa ảnh bitmap là công cụ chuyên dụng nhất để tạo logo vectơ."], "answers": [0, 1, 0, 0]}, {"context": "Trong Inkscape, học sinh vẽ ngôi sao trước, sau đó vẽ hình chữ nhật phủ lên trên và điều chỉnh thứ tự lớp.", "statements": ["Trong Inkscape, đối tượng vẽ sau thường nằm phía dưới đối tượng vẽ trước.", "Thanh điều khiển thuộc tính có thể thay đổi tham số của hình sao đang chọn.", "Canvas chỉ cho phép đặt đối tượng bên trong khung trang in.", "Nháy màu trên bảng màu thường đổi màu tô; giữ Shift và nháy màu đổi màu đường viền."], "answers": [0, 1, 0, 1]}, {"context": "Một học sinh tạo hình hoa 10 cánh bằng công cụ hình sao và điều chỉnh Rounded, Spoke ratio.", "statements": ["Corners = 10 quy định hình sao có 5 cánh.", "Rounded giúp làm mềm hoặc bo tròn các đỉnh.", "Spoke ratio là tham số quy định độ trong suốt của đối tượng.", "Thay đổi Spoke ratio có thể làm thay đổi độ dài tương đối của các tia hình sao."], "answers": [0, 1, 0, 1]}, {"context": "Bạn Bình dùng Fill and Stroke để thiết lập màu và hiệu ứng cho một quả cầu minh họa.", "statements": ["Fill và Stroke không thể thiết lập riêng biệt.", "Opacity thể hiện mức độ trong suốt của đối tượng.", "Stroke style là nơi thiết lập kiểu nét và độ dày đường viền.", "Ống hút màu là công cụ bắt buộc để đổi hướng chuyển sắc."], "answers": [0, 1, 1, 0]}, {"context": "Một nhóm học sinh xuất tờ rơi từ Inkscape thành ảnh PNG để gửi lên website trường.", "statements": ["Lệnh Export PNG Image dùng để xuất tệp âm thanh.", "Vùng Page giới hạn ảnh xuất theo trang giấy.", "Vùng Drawing chỉ xuất các đối tượng nằm trong trang in, bỏ mọi phần ngoài trang.", "Tệp SVG thường thuận lợi khi cần tiếp tục chỉnh sửa đối tượng vectơ."], "answers": [0, 1, 0, 1]}, {"context": "Minh vẽ sách và giá sách, phóng to vùng làm việc, tắt Snap rồi nhóm các thành phần.", "statements": ["Phóng to vùng làm việc luôn làm các chi tiết nhỏ khó căn chỉnh hơn.", "Tắt Snap có thể tránh việc đối tượng tự bắt dính vào vị trí không mong muốn.", "Group làm các thành phần được chọn thành một nhóm để thao tác cùng nhau.", "Sau khi Group, luôn có thể đổi riêng màu từng thành phần mà không cần chọn hoặc tách nhóm."], "answers": [0, 1, 1, 0]}, {"context": "Giáo viên giới thiệu ngôn ngữ máy, hợp ngữ và Python trong tiết học đầu tiên.", "statements": ["Ngôn ngữ lập trình bậc cao thường gần với mã máy hơn ngôn ngữ tự nhiên.", "Python là ngôn ngữ mã nguồn mở và có thể chạy trên nhiều hệ điều hành.", "Máy tính trực tiếp thực hiện mã Python mà không cần bất kỳ cơ chế thông dịch hay dịch nào.", "Python chỉ hoạt động trên hệ điều hành Windows."], "answers": [0, 1, 0, 0]}, {"context": "Bạn Minh sử dụng IDLE Shell để thử biểu thức, sau đó mở New File để viết chương trình nhiều dòng.", "statements": ["Chế độ tương tác không thực hiện lệnh ngay sau khi nhấn Enter.", "Cửa sổ soạn thảo cho phép lưu nhiều dòng lệnh thành tệp chương trình.", "Trong cửa sổ soạn thảo, mỗi dòng bắt buộc phải có dấu nhắc >>> ở đầu.", "Python chỉ có thể được soạn thảo bằng IDLE."], "answers": [0, 1, 0, 0]}, {"context": "An gán x = 5, y = \"Tin học 10\", sau đó thử đặt tên biến 123a và global.", "statements": ["Biến x nhận giá trị 5 nhưng có kiểu dữ liệu xâu kí tự.", "Python yêu cầu khai báo kiểu dữ liệu của biến trước khi gán.", "Tên biến không được bắt đầu bằng chữ số.", "global là từ khóa nên không được dùng làm tên biến."], "answers": [0, 0, 1, 1]}, {"context": "Bình thực hiện các phép toán //, %, / và ** trong Python.", "statements": ["Toán tử // thực hiện phép chia thông thường và giữ phần thập phân.", "Toán tử % trả về phần dư của phép chia.", "Phép chia / luôn trả về kết quả kiểu số nguyên.", "Lũy thừa ** được kết hợp từ phải sang trái."], "answers": [0, 1, 0, 1]}, {"context": "An viết chương trình dùng input(), type() và phép so sánh để xử lí dữ liệu nhập.", "statements": ["Hàm input() mặc định trả về dữ liệu kiểu số nguyên.", "Hàm type(x) cho biết kiểu dữ liệu của x.", "Nếu nhập chuỗi số 16 bằng input(), biến nhận được tự động có kiểu int.", "Muốn cộng số 5 với giá trị nhập vào, thường cần chuyển dữ liệu nhập sang kiểu số."], "answers": [0, 1, 0, 1]}, {"context": "Bình thử chuyển đổi các giá trị bằng int() và float() trong cửa sổ Python.", "statements": ["int(12.6) trả về số nguyên 13.", "float(8) tạo ra giá trị số thực 8.0.", "int(\"10.35\") chuyển trực tiếp xâu đó thành số nguyên 10.", "int(\"12+45\") tự tính biểu thức bên trong xâu rồi trả về 57."], "answers": [0, 1, 0, 0]}, {"context": "Một chương trình kiểm tra điều kiện bằng các toán tử and, or, not và phép so sánh.", "statements": ["Toán tử or chỉ trả về True khi cả hai điều kiện đều đúng.", "Toán tử not đảo giá trị logic của biểu thức.", "Chuỗi \"Number\" và \"number\" được xem là bằng nhau trong phép so sánh ==.", "Biểu thức 100 % 4 == 0 có giá trị True."], "answers": [0, 1, 0, 1]}, {"context": "Minh viết chương trình nhập n rồi dùng if n % 2 == 0 để thông báo chẵn hoặc lẻ.", "statements": ["Cấu trúc if ... else luôn thực hiện đồng thời cả hai nhánh.", "Các câu lệnh trong nhánh cần được thụt lề đúng.", "Nếu điều kiện if sai thì cả nhánh if và else đều được thực hiện.", "Nhánh else được thực hiện khi điều kiện if không đúng."], "answers": [0, 1, 0, 1]}, {"context": "Một học sinh lưu chương trình Python vào tệp BaiTap.py và chạy bằng IDLE.", "statements": ["Tệp mã nguồn Python thường có phần mở rộng .docx.", "Chương trình có thể gồm nhiều câu lệnh liên tiếp.", "Python là ngôn ngữ chỉ dùng để viết trò chơi, không dùng trong giáo dục hay khoa học.", "Chương trình dịch hoặc môi trường thực thi giúp máy tính xử lí chương trình Python."], "answers": [0, 1, 0, 1]}, {"context": "Một bài thực hành yêu cầu tách các chữ số của số nguyên N bằng // và %.", "statements": ["Phép chia lấy dư % không thể dùng để xác định chữ số hàng đơn vị.", "Phép chia nguyên // có thể loại bỏ chữ số cuối ở số nguyên dương.", "Biến trong Python chỉ được phép chứa dữ liệu kiểu số nguyên.", "Có thể gán đồng thời nhiều biến trong một câu lệnh."], "answers": [0, 1, 0, 1]}, {"context": "Học sinh viết chương trình nhập chiều dài, chiều rộng rồi tính diện tích hình chữ nhật.", "statements": ["input() có thể nhận dữ liệu người dùng nhập từ bàn phím.", "float(input()) phù hợp khi cần đọc một số thực.", "print() được dùng để nhận dữ liệu từ bàn phím.", "Muốn nhân hai số nhập vào, cần bảo đảm chúng đã được chuyển sang kiểu số."], "answers": [1, 1, 0, 1]}, {"context": "Trong Inkscape, nhóm học sinh tạo đám mây từ nhiều hình tròn chồng lên nhau.", "statements": ["Union có thể gộp nhiều hình thành một hình kết hợp.", "Difference thường dùng để trừ hình phía trên khỏi hình phía dưới.", "Opacity điều chỉnh số lượng cánh của hình sao.", "Start và End có thể dùng để điều chỉnh góc mở của cung tròn."], "answers": [1, 1, 0, 1]}, {"context": "Một thiết kế có nhiều đối tượng nháp nằm ngoài trang in, học sinh cần xuất riêng vùng trang.", "statements": ["Chọn Page giúp xuất nội dung theo vùng trang in.", "Chọn Drawing luôn chỉ xuất đối tượng đang được chọn.", "Định dạng PNG là định dạng ảnh điểm ảnh.", "Định dạng SVG có thể lưu thông tin các đối tượng vectơ."], "answers": [1, 0, 1, 1]}, {"context": "Chương trình xác định giá bán theo số kg cam: dưới 5 kg và từ 5 kg trở lên có đơn giá khác nhau.", "statements": ["Điều kiện if có thể dùng toán tử so sánh như < hoặc >=.", "else là nhánh được thực hiện khi điều kiện if sai.", "Python dùng dấu ngoặc nhọn để xác định phạm vi khối lệnh if.", "Thụt lề có vai trò xác định các câu lệnh thuộc nhánh."], "answers": [1, 1, 0, 1]}];
+const ESSAY_BANK = [{"title": "Bài lập trình 1 – Chu vi và diện tích hình tròn", "prompt": "Cho một biển báo giao thông hình tròn có bán kính R = 6.5 cm. Khai báo biến bán kính R = 6.5 và hằng số số học pi = 3.14. Viết chương trình Python tính chu vi và diện tích của biển báo đó bằng cách sử dụng toán tử lũy thừa **.", "expected": [40.82, 132.665], "labels": ["Chu vi", "Diện tích"]}, {"title": "Bài lập trình 2 – Tách chữ số", "prompt": "Cho số nguyên dương có bốn chữ số N = 1579. Viết chương trình Python sử dụng hai phép toán // và % để tách chữ số hàng chục, hàng đơn vị, hàng trăm và hàng nghìn, lần lượt gán cho các biến a, b, c, d. Xuất các kết quả ra màn hình.", "expected": [7, 9, 5, 1], "labels": ["Hàng chục", "Hàng đơn vị", "Hàng trăm", "Hàng nghìn"]}, {"title": "Bài lập trình 3 – Đổi thời gian", "prompt": "Một sự kiện diễn ra trong tổng cộng t = 3728 giây. Viết chương trình Python đổi khoảng thời gian này thành số giờ, số phút và số giây tương ứng.", "expected": [1, 2, 8], "labels": ["Giờ", "Phút", "Giây"]}, {"title": "Bài lập trình 4 – Khoảng cách hai điểm", "prompt": "Trong mặt phẳng tọa độ Oxy, cho hai điểm A(1.5, 2.0) và B(5.5, 5.0). Viết chương trình Python tính khoảng cách Euclid d giữa hai điểm.", "expected": [5.0], "labels": ["Khoảng cách d"]}, {"title": "Bài lập trình 5 – Công thức Heron", "prompt": "Cho tam giác có ba cạnh a = 13, b = 14, c = 15. Viết chương trình Python tính nửa chu vi p, diện tích S theo công thức Heron, bán kính đường tròn ngoại tiếp R và bán kính đường tròn nội tiếp r.", "expected": [21, 84, 2.7083333333333335, 4], "labels": ["Nửa chu vi p", "Diện tích S", "Bán kính ngoại tiếp R", "Bán kính nội tiếp r"]}, {"title": "Bài lập trình 6 – Số đảo ngược", "prompt": "Cho số nguyên dương có ba chữ số N = 385. Viết chương trình Python tạo số đảo ngược M của N và tính hiệu M - N.", "expected": [583, 198], "labels": ["Số đảo ngược M", "Hiệu M - N"]}, {"title": "Bài lập trình 7 – Đổi tiền ATM", "prompt": "Một khách hàng rút T = 870000 đồng. Máy ATM có các mệnh giá 500000đ, 200000đ, 100000đ và 50000đ, ưu tiên mệnh giá lớn trước. Viết chương trình Python tính số tờ từng loại và số tiền dư còn lại.", "expected": [1, 1, 1, 1, 20000], "labels": ["Số tờ 500000đ", "Số tờ 200000đ", "Số tờ 100000đ", "Số tờ 50000đ", "Tiền dư"]}];
+const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyyQhJxL9_Iqa3oZK4P_L07PgDTznQK9jnXXmEr83yL9ZdAOnqzBeW9fJH5q7xL6JRH/exec";
+const SHEET_URL = "https://docs.google.com/spreadsheets/d/1NveoAuW_LPAPc_1ceAHaCbs9u3Uo0Y7T6woEOjgF8Ug/edit?gid=0#gid=0";
+const $ = id => document.getElementById(id);
+let student={name:"",className:""}, selectedMC=[], selectedTF=[], selectedEssay=null;
+let startedAt=0, deadline=0, timerId=null, finished=false, scores=null, pyodide=null;
+
+function shuffle(arr){const a=[...arr];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function sample(arr,n){return shuffle(arr).slice(0,n);}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+
+async function startExam(){
+ student.name=$("studentName").value.trim();student.className=$("studentClass").value.trim();
+ if(!student.name||!student.className){alert("Vui lòng nhập đầy đủ họ tên và lớp.");return;}
+ try{await document.documentElement.requestFullscreen();}catch(e){alert("Trình duyệt không cho phép bật toàn màn hình. Hãy cho phép rồi nhấn Bắt đầu kiểm tra lại.");return;}
+ selectedMC=sample(MC_BANK,12).map(q=>{const opts=q.options.map((v,i)=>({v,correct:i===q.answer}));return {...q,shuffled:shuffle(opts)};});
+ selectedTF=sample(TF_BANK,4);
+ selectedEssay=ESSAY_BANK[Math.floor(Math.random()*ESSAY_BANK.length)];
+ $("intro").classList.add("hidden");$("exam").classList.remove("hidden");document.body.classList.add("exam-mode");
+ $("studentInfo").textContent=student.name+" · "+student.className;
+ renderQuestions();startedAt=Date.now();deadline=startedAt+30*60*1000;updateTimer();timerId=setInterval(updateTimer,500);
+}
+function renderQuestions(){
+ $("mcArea").innerHTML=selectedMC.map((q,i)=>`<div class="question"><div class="qtitle">Câu ${i+1}. ${esc(q.q)}</div>${q.shuffled.map((o,j)=>`<label class="option"><input type="radio" name="mc${i}" value="${j}"><span>${"ABCD"[j]}. ${esc(o.v)}</span></label>`).join("")}</div>`).join("");
+ $("tfArea").innerHTML=selectedTF.map((q,i)=>`<div class="question"><div class="qtitle">Câu ${i+1}. ${esc(q.context)}</div>${q.statements.map((s,j)=>`<div class="tfitem"><div><b>${"abcd"[j]})</b> ${esc(s)}</div><div class="tfchoices"><label><input type="radio" name="tf${i}_${j}" value="1"> Đúng</label><label><input type="radio" name="tf${i}_${j}" value="0"> Sai</label></div></div>`).join("")}</div>`).join("");
+ $("essayTitle").textContent=selectedEssay.title;$("essayPrompt").textContent=selectedEssay.prompt;
+}
+function updateTimer(){
+ if(finished)return;const left=Math.max(0,Math.ceil((deadline-Date.now())/1000));
+ $("timer").textContent=String(Math.floor(left/60)).padStart(2,"0")+":"+String(left%60).padStart(2,"0");
+ if(left<=0)finishExam("Hết thời gian làm bài.");
+}
+function readAnswers(){
+ const mc=selectedMC.map((q,i)=>{const v=document.querySelector(`input[name="mc${i}"]:checked`);return v?Number(v.value):-1;});
+ const tf=selectedTF.map((q,i)=>q.statements.map((_,j)=>{const v=document.querySelector(`input[name="tf${i}_${j}"]:checked`);return v?Number(v.value)===1:null;}));
+ return {mc,tf};
+}
+function mcPoints(ans){let correct=0;ans.forEach((v,i)=>{if(v>=0&&selectedMC[i].shuffled[v].correct)correct++;});return correct/12*4;}
+function tfPoints(ans){let total=0;const per=[0,0.1,0.25,0.5,1];ans.forEach((vals,i)=>{let n=0;vals.forEach((v,j)=>{if(v!==null&&v===Boolean(selectedTF[i].answers[j]))n++;});total+=per[n];});return total;}
+function format(n){return (Math.round(n*100)/100).toFixed(2).replace(/\.00$/,"");}
+
+async function runPython(code){
+ if(!pyodide)pyodide=await loadPyodide();
+ pyodide.runPython(`import sys\nfrom io import StringIO\n__out=StringIO()\n__err=StringIO()`);
+ pyodide.globals.set("__student_code",code);
+ await pyodide.runPythonAsync(`
+__oldout=sys.stdout
+__olderr=sys.stderr
+sys.stdout=__out
+sys.stderr=__err
+__ns={}
+try:
+    exec(compile(__student_code,"<bai_lam>","exec"),__ns)
+finally:
+    sys.stdout=__oldout
+    sys.stderr=__olderr
+ `);
+ return {output:pyodide.globals.get("__out").getvalue(),namespace:pyodide.globals.get("__ns")};
+}
+function numbersFrom(s){return (s.match(/[-+]?(?:\d+\.?\d*|\.\d+)(?:[eE][-+]?\d+)?/g)||[]).map(Number).filter(Number.isFinite);}
+function near(a,b){return Math.abs(a-b)<=Math.max(0.0001,Math.abs(b)*0.00001);}
+async function gradeEssay(){
+ const code=$("pythonCode").value.trim();if(!code)return 0;
+ const r=await runPython(code);const vals=numbersFrom(r.output);
+ // Điểm được xét từ các kết quả in ra theo thứ tự đề yêu cầu; không dùng code mẫu.
+ let matched=0, cursor=0;
+ for(const expected of selectedEssay.expected){
+   let found=-1;for(let k=cursor;k<vals.length;k++){if(near(vals[k],expected)){found=k;break;}}
+   if(found>=0){matched++;cursor=found+1;}
+ }
+ return matched===selectedEssay.expected.length?2:0;
+}
+$("runCodeBtn").addEventListener("click",async()=>{
+ const code=$("pythonCode").value.trim();if(!code){$("runOutput").textContent="Chưa có mã chương trình."; $("runOutput").classList.remove("hidden");return;}
+ $("runCodeBtn").disabled=true;$("runCodeBtn").textContent="Đang chạy...";
+ try{const r=await runPython(code);$("runOutput").textContent=r.output||"Chương trình chạy xong nhưng không in kết quả."; }
+ catch(e){$("runOutput").textContent="Lỗi chương trình: "+e;}
+ $("runOutput").classList.remove("hidden");$("runCodeBtn").disabled=false;$("runCodeBtn").textContent="Chạy thử chương trình";
+});
+async function finishExam(reason){
+ if(finished)return;finished=true;clearInterval(timerId);
+ $("submitBtn").disabled=true;
+ let essay=0, essayErr="";
+ try{essay=await gradeEssay();}catch(e){essay=0;essayErr=String(e);}
+ const answers=readAnswers(), m=mcPoints(answers.mc), t=tfPoints(answers.tf), total=m+t+essay;
+ scores={mc:m,tf:t,essay,total,reason,essayTitle:selectedEssay.title,used:Math.min(1800,Math.floor((Date.now()-startedAt)/1000))};
+ $("exam").classList.add("hidden");$("result").classList.remove("hidden");document.body.classList.remove("exam-mode");
+ $("resultName").textContent=student.name+" · "+student.className;
+ $("totalScore").textContent=format(total)+"/10";$("mcScore").textContent=format(m)+"/4";$("tfScore").textContent=format(t)+"/4";$("essayScore").textContent=format(essay)+"/2";
+ $("usedTime").textContent=Math.floor(scores.used/60)+" phút "+(scores.used%60)+" giây";
+ $("finishReason").textContent=reason+(essayErr?" Bài Python có lỗi khi chấm nên nhận 0 điểm.":"");
+ if(document.fullscreenElement){try{await document.exitFullscreen();}catch(e){}}
+}
+$("submitBtn").addEventListener("click",()=>finishExam("Học sinh chủ động nộp bài."));
+$("startBtn").addEventListener("click",startExam);
+
+document.addEventListener("visibilitychange",()=>{if(!finished&&startedAt&&document.hidden)finishExam("Phát hiện chuyển tab hoặc ẩn trang kiểm tra.");});
+window.addEventListener("blur",()=>{if(!finished&&startedAt)finishExam("Phát hiện chuyển sang cửa sổ hoặc ứng dụng khác.");});
+document.addEventListener("fullscreenchange",()=>{if(!finished&&startedAt&&!document.fullscreenElement)finishExam("Phát hiện thoát chế độ toàn màn hình.");});
+document.addEventListener("contextmenu",e=>{if(startedAt&&!finished)e.preventDefault();});
+document.addEventListener("copy",e=>{if(startedAt&&!finished)e.preventDefault();});
+document.addEventListener("paste",e=>{if(startedAt&&!finished&&e.target!==$("pythonCode"))e.preventDefault();});
+document.addEventListener("keydown",e=>{
+ if(!startedAt||finished)return;
+ if(e.key==="Escape"||e.key==="F11"||(e.ctrlKey&&(e.key.toLowerCase()==="t"||e.key.toLowerCase()==="w"||e.key.toLowerCase()==="r")))e.preventDefault();
+ if(e.key==="Tab"&&e.target!==$("pythonCode"))e.preventDefault();
+});
+
+$("saveBtn").addEventListener("click",async()=>{
+ const status=$("saveStatus");if(SCRIPT_URL.startsWith("DAN_URL_")){status.textContent="Chưa cấu hình URL triển khai Apps Script. Hãy dán URL Web App vào biến SCRIPT_URL trong tệp HTML.";status.style.color="#b42318";return;}
+ $("saveBtn").disabled=true;status.textContent="Đang gửi điểm đến Google Sheets...";
+ const payload={name:student.name,className:student.className,score:Number(scores.total.toFixed(2)),duration:Math.floor(scores.used/60)+":"+String(scores.used%60).padStart(2,"0"),date:new Date().toISOString(),mcScore:Number(scores.mc.toFixed(2)),tfScore:Number(scores.tf.toFixed(2)),essayScore:Number(scores.essay.toFixed(2))};
+ try{
+   await fetch(SCRIPT_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(payload)});
+   status.textContent="Đã gửi yêu cầu ghi điểm. Hãy kiểm tra Google Sheets để xác nhận dữ liệu đã được ghi.";status.style.color="#147d54";
+ }catch(e){status.textContent="Không gửi được dữ liệu. Kiểm tra kết nối và URL Apps Script: "+e;status.style.color="#b42318";$("saveBtn").disabled=false;}
+});
+$("exitBtn").addEventListener("click",()=>{window.close();setTimeout(()=>{$("saveStatus").textContent="Trình duyệt không cho phép tự đóng tab này. Em có thể đóng tab để kết thúc.";},250);});
+</script>
+</body></html>
